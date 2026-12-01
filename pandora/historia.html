@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuestra historia · Pandora Coffee House</title>
+<meta name="description" content="De tienda de regalos a cafetería: la historia de Pandora en Urdesa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html,body{overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--focus,#f60);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.demo-note{font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:7px 14px;background:#111;color:#eee;position:relative;z-index:200}
+[data-err]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+
+/* VOICE: cálida, de regalo, con un toque de magia
+   IDEA: una caja de regalo que se abre y de adentro sale la cafetería
+   PICTURE: la caja con su moño dorado, rayos de luz y los dulces flotando
+   COLOUR and TYPE: verde petróleo, dorado de cinta, coral; Gloock para los títulos, Figtree
+   LAYOUT: composiciones centradas como una vitrina, bandas de papel de regalo */
+:root{--pe:#1F4A55;--pe2:#12323A;--oro:#D9A94A;--co:#E2574C;--pa:#FBF6EE;--ro:#F6D8CF;--ca:#3A2620;--gr:#6E6460;--focus:#E2574C}
+body{font:17px/1.6 Figtree,system-ui,sans-serif;background:var(--pa);color:var(--ca)}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.05}
+.w{max-width:1160px;margin:0 auto;padding:0 22px}
+.papel{height:16px;background:repeating-linear-gradient(-45deg,var(--pe) 0 14px,var(--oro) 14px 20px,var(--pe) 20px 34px,var(--pa) 34px 38px)}
+.top{position:sticky;top:0;z-index:50;background:var(--pa);border-bottom:1px solid #eadfd0}
+.top .w{display:flex;align-items:center;justify-content:space-between;min-height:74px;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:40px;height:40px}
+.logo b{font:400 27px/1 Gloock,serif;color:var(--pe)}
+.logo small{display:block;font:800 11px/1.3 Figtree,sans-serif;color:var(--oro);letter-spacing:.18em}
+.nav{display:flex;gap:2px}
+.nav a{text-decoration:none;font-weight:600;padding:10px 14px;position:relative}
+.nav a[aria-current]::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:4px;border-radius:2px;background:var(--co)}
+.nav a.ig{background:var(--pe);color:var(--pa);border-radius:999px;margin-left:8px}
+.hb{display:none;width:48px;height:48px;border:0;background:var(--pe);border-radius:50%}
+.hb i{display:block;width:20px;height:2.5px;background:var(--pa);margin:4px auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:999px;text-decoration:none;font-weight:800;border:2px solid transparent;cursor:pointer;font-size:17px}
+.btn.c{background:var(--co);color:#fff}.btn.p{background:var(--pe);color:var(--pa)}.btn.o{border-color:currentColor;background:transparent}
+.btn.g{background:var(--oro);color:var(--pe2)}
+/* HERO */
+.hero{background:radial-gradient(120% 80% at 50% 70%,#2b6a77 0%,var(--pe) 45%,var(--pe2) 100%);color:var(--pa);text-align:center;overflow:hidden;padding:48px 0 60px;position:relative}
+.hero .k{font-weight:800;color:var(--oro);letter-spacing:.04em}
+.hero h1{font-size:clamp(46px,7.4vw,96px);margin:8px auto 0;max-width:14ch;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--oro)}
+.escena{position:relative;width:min(600px,94vw);aspect-ratio:1/1.02;margin:16px auto 0;container-type:inline-size}
+.escena .caja{position:absolute;left:0;right:0;bottom:0;width:100%;overflow:visible}
+.escena .rayos{opacity:0;transform-box:view-box;transform-origin:50% 55.5%;transition:opacity 1s .9s}
+.escena .halo{opacity:0;transition:opacity 1s .8s}
+.escena .tapa{transform-box:fill-box;transform-origin:50% 100%;transition:transform 1s cubic-bezier(.3,1.25,.5,1) .75s}
+.escena .mono{transform-box:fill-box;transform-origin:50% 60%;transition:transform .5s ease-in .45s,opacity .4s .5s}
+.escena.abre .rayos{opacity:1;animation:rayos 18s linear infinite}
+.escena.abre .halo{opacity:1}
+.escena.abre .tapa{transform:translate(-57%,4%) rotate(-76deg)}
+.escena.abre .mono{transform:scale(1.25) rotate(14deg);opacity:0}
+.escena.sacude .caja{animation:sacude .7s ease-in-out}
+@keyframes sacude{20%{transform:rotate(-3deg)}40%{transform:rotate(3deg)}60%{transform:rotate(-2deg)}80%{transform:rotate(2deg)}}
+@keyframes rayos{to{transform:rotate(360deg)}}
+.it{position:absolute;left:50%;top:60%;width:var(--s);transform:translate(-50%,-50%) scale(.15);opacity:0;transition:transform 1s cubic-bezier(.2,1.5,.4,1),opacity .4s;transition-delay:calc(1.05s + var(--i)*.13s);z-index:2;pointer-events:none}
+.it svg{width:100%;animation:flota 3.4s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.5s)}
+.abre .it{opacity:1;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r)) scale(1)}
+@keyframes flota{to{transform:translateY(-8px) rotate(2deg)}}
+.chispa{position:absolute;left:50%;top:58%;width:22px;opacity:0;pointer-events:none}
+.abre .chispa{animation:chispa 1.4s ease-out forwards;animation-delay:calc(1s + var(--i)*.05s)}
+@keyframes chispa{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}30%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.2) rotate(180deg)}}
+.vapor{animation:vapor 2.6s ease-in-out infinite}.vapor.v1{animation-delay:-.8s}.vapor.v2{animation-delay:-1.6s}
+@keyframes vapor{0%{opacity:0;transform:translateY(8px)}40%{opacity:.75}100%{opacity:0;transform:translateY(-14px)}}
+.hero p{font-size:20px;max-width:44ch;margin:6px auto 22px;color:#d6e6e9}
+.hero .bt{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.otra{background:none;border:0;color:var(--oro);font-weight:800;text-decoration:underline;margin-top:16px;min-height:44px}
+/* caja sorpresa */
+.sor{background:var(--ro);padding:90px 0}
+.sor .w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.tit{font-size:clamp(40px,5.4vw,68px);color:var(--pe)}
+.sub{font-size:19px;max-width:48ch;margin:14px 0 26px;color:#5a4a44}
+.ticket{background:var(--pa);border-radius:30px;padding:30px;box-shadow:0 30px 60px -30px rgba(31,74,85,.5);position:relative;min-height:380px;display:grid;place-items:center;text-align:center}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:34px;height:34px;border-radius:50%;background:var(--ro);transform:translateY(-50%)}
+.ticket::before{left:-17px}.ticket::after{right:-17px}
+.mini{width:200px;cursor:pointer;background:none;border:0}
+.mini.sacude{animation:sacude .8s ease-in-out}
+.res{display:none}
+.res.vis{display:block;animation:sale .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes sale{from{opacity:0;transform:scale(.7) translateY(20px)}}
+.res .par{display:flex;justify-content:center;align-items:end;gap:6px}
+.res .par svg{width:150px}
+.res h3{font-size:34px;color:var(--pe);margin-top:10px}
+.res p{color:var(--gr);margin:6px 0 18px}
+/* antes y despues */
+.ad{padding:100px 0}
+.ad .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:52px;align-items:center}
+.comp{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 24px 50px -24px rgba(0,0,0,.45);aspect-ratio:400/320;--p:50%}
+.comp>div{position:absolute;inset:0}.comp svg{position:absolute;inset:0;width:100%;height:100%}
+.comp .despues{clip-path:inset(0 0 0 var(--p))}
+.comp .linea{position:absolute;top:0;bottom:0;left:var(--p);width:4px;background:var(--oro);transform:translateX(-50%)}
+.comp .linea::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;border-radius:50%;background:var(--oro);transform:translate(-50%,-50%);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.comp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.comp .et{position:absolute;bottom:14px;font:800 13px Figtree,sans-serif;background:rgba(18,50,58,.85);color:#fff;padding:6px 12px;border-radius:999px}
+.comp .e1{left:14px}.comp .e2{right:14px}
+/* etiquetas */
+.guarda{background:var(--pe);color:var(--pa);padding:90px 0 110px;overflow:hidden}
+.guarda .tit{color:var(--pa)}
+.cuerda{position:relative;margin-top:40px}
+.cuerda::before{content:"";position:absolute;left:-5%;right:-5%;top:0;height:60px;border-top:3px solid var(--oro);border-radius:50%}
+.tags{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;padding-top:30px}
+.tag{display:block;text-decoration:none;color:var(--ca);background:var(--pa);border-radius:16px 16px 22px 22px;padding:44px 20px 24px;text-align:center;position:relative;transform-origin:50% -30px;transition:transform .4s}
+.tag:nth-child(odd){transform:rotate(-3deg)}.tag:nth-child(even){transform:rotate(3deg);margin-top:20px}
+.tag:hover{transform:rotate(0) translateY(-4px)}
+.tag::before{content:"";position:absolute;top:14px;left:50%;width:16px;height:16px;border-radius:50%;background:var(--pe);transform:translateX(-50%);box-shadow:0 0 0 4px var(--oro)}
+.tag::after{content:"";position:absolute;bottom:100%;left:50%;width:3px;height:34px;background:var(--oro)}
+.tag svg{width:120px;margin:0 auto}
+.tag h3{font-size:26px;color:var(--pe)}
+.tag span{font-size:15px;color:var(--gr)}
+.hash{background:var(--co);color:#fff;text-align:center;padding:70px 0}
+.hash b{display:block;font:400 clamp(54px,11vw,150px)/1 Gloock,serif}
+.hash p{font-size:19px;margin:12px auto 24px;max-width:46ch}
+/* pie */
+.pie{background:var(--pe2);color:#c9dadd}
+.pie .w{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:30px;padding-top:56px;padding-bottom:30px}
+.pie h4{font:400 24px Gloock,serif;color:var(--pa);margin-bottom:8px}
+.pie li{margin:6px 0}.pie a{color:#fff}
+.pie .cr{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:14px}
+/* carta */
+.ch{background:var(--pe);color:var(--pa);padding:64px 0 54px;text-align:center}
+.ch h1{font-size:clamp(50px,7vw,96px)}
+.ch p{max-width:52ch;margin:10px auto 0;color:#cfe0e3;font-size:19px}
+.est{padding:70px 0 40px}
+.repisa{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:end;margin-bottom:70px;scroll-margin-top:100px}
+.repisa:nth-child(even){grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.repisa:nth-child(even) .tabla{order:2}
+.tabla{display:flex;justify-content:space-around;align-items:end;padding:0 20px;border-bottom:18px solid #b5835a;box-shadow:0 14px 0 -6px #8a5a33;position:relative}
+.tabla svg{width:30%;max-width:170px}
+.lista h2{font-size:clamp(36px,4vw,52px);color:var(--pe)}
+.lista ul{margin-top:14px}
+.lista li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed #d8c9b3;font-weight:600;font-size:18px}
+.lista li::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--oro);transform:rotate(45deg);flex:none}
+.lista li small{margin-left:auto;font-weight:800;color:var(--co);font-size:13px}
+.nota{font-size:14px;color:var(--gr)}
+/* historia */
+.hh{padding:60px 0 30px}
+.hh h1{font-size:clamp(48px,7vw,92px);color:var(--pe);max-width:14ch}
+.hh .sub{max-width:60ch}
+.lin{padding:50px 0 90px}
+.cap{display:grid;grid-template-columns:120px minmax(0,1fr);gap:30px;padding:30px 0;border-top:1px solid #e3d6c3}
+.cap .ico{width:120px;height:120px;border-radius:50%;background:var(--ro);display:grid;place-items:center}
+.cap .ico svg{width:80px}
+.cap h3{font-size:34px;color:var(--pe)}
+.cap p{font-size:18px;max-width:60ch;margin-top:6px}
+.cita{background:var(--pe);color:var(--pa);border-radius:30px;padding:46px;font:400 clamp(26px,3vw,38px)/1.25 Gloock,serif;margin-top:40px;position:relative}
+.cita small{display:block;font:600 15px Figtree,sans-serif;color:var(--oro);margin-top:16px}
+/* visitanos */
+.vis{padding:60px 0 100px}
+.vis .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.vis h1{font-size:clamp(48px,6.6vw,88px);color:var(--pe)}
+.estado{display:inline-flex;align-items:center;gap:8px;font-weight:800;padding:8px 16px;border-radius:999px;background:#efe5d6;margin:16px 0}
+.estado::before{content:"";width:10px;height:10px;border-radius:50%;background:#b9a98f}
+.abierto .estado{background:#ddf1e3;color:#1d6b37}.abierto .estado::before{background:#2ea055}
+.horas{width:100%;border-collapse:collapse;margin:10px 0 24px;font-size:18px}
+.horas td{padding:13px 0;border-bottom:1px solid #eadfd0}.horas td:last-child{text-align:right;font-weight:800}
+.vis .mapa svg{border-radius:24px;box-shadow:0 24px 50px -28px rgba(0,0,0,.45)}
+.pin{animation:pin 1.4s ease-in-out infinite alternate}
+@keyframes pin{to{transform:translate(179px,144px)}}
+@media (max-width:900px){
+ .hb{display:block}
+ .nav{position:fixed;inset:0;background:var(--pe);flex-direction:column;justify-content:center;align-items:center;gap:8px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:-1}
+ .nav-open .nav{opacity:1;pointer-events:auto}
+ .nav a{color:var(--pa);font:400 34px Gloock,serif}.nav a.ig{font:800 18px Figtree,sans-serif;background:var(--oro);color:var(--pe2)}
+ .sor .w,.ad .w,.vis .w,.repisa,.repisa:nth-child(even){grid-template-columns:minmax(0,1fr)}
+ .repisa:nth-child(even) .tabla{order:0}
+ .tags{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pie .w{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){.tags{grid-template-columns:minmax(0,1fr)}.tag:nth-child(even){margin-top:0}.cap{grid-template-columns:minmax(0,1fr)}.cap .ico{width:90px;height:90px}.res .par svg{width:120px}.cita{padding:30px}.ticket{padding:24px 18px}}
+</style>
+</head>
+<body class=" pg-historia">
+<div class="demo-note" role="note">Página de muestra · Propuesta de diseño para Pandora Coffee House, hecha por Jaredbro0o. No es la página oficial.</div>
+<header class="top"><div class="w"><a class="logo" href="index.html" aria-label="Pandora Coffee House, inicio"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="16" width="30" height="20" rx="3" fill="#1F4A55"/><rect x="3" y="11" width="34" height="8" rx="3" fill="#2b6a77"/><rect x="17" y="11" width="6" height="25" fill="#D9A94A"/><path d="M20 11 C14 2 7 4 9 9 C10 12 16 12 20 11Z M20 11 C26 2 33 4 31 9 C30 12 24 12 20 11Z" fill="#D9A94A"/></svg><span><b>Pandora</b><small>COFFEE HOUSE</small></span></a>
+<button class="hb" data-navbtn aria-label="Abrir menú" aria-expanded="false"><i></i><i></i><i></i></button>
+<nav class="nav" data-navlinks aria-label="Principal"><a href="index.html">Inicio</a><a href="carta.html">La carta</a><a href="historia.html" aria-current=page>Nuestra historia</a><a href="visitanos.html">Visítanos</a><a class="ig" href="https://www.instagram.com/pandora.coffeehouse/" target="_blank" rel="noopener">Instagram</a></nav></div></header><main><section class="hh"><div class="w"><h1>Una caja que nunca se quedó vacía</h1><p class="sub">Pandora es un negocio de familia: una abuela, su nieta y un local en Urdesa que pasó de vender regalos a servir café. Su historia salió publicada en diario Expreso.</p></div></section>
+<section><div class="w"><div class="comp" id="comp"><div class="antes"><svg viewBox="0 0 400 320" role="img" aria-label="Fachada de Pandora Shop, la tienda de regalos original"><defs>
+<linearGradient id="pCaja" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1b4550"/><stop offset=".5" stop-color="#2b6a77"/><stop offset="1" stop-color="#163a43"/></linearGradient>
+<linearGradient id="pTapa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a8290"/><stop offset="1" stop-color="#1f5560"/></linearGradient>
+<linearGradient id="pCinta" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b88426"/><stop offset=".5" stop-color="#f1cd72"/><stop offset="1" stop-color="#b88426"/></linearGradient>
+<radialGradient id="pLuz" cx="50%" cy="100%" r="80%"><stop offset="0" stop-color="#ffe7a6" stop-opacity=".95"/><stop offset=".5" stop-color="#f4c35a" stop-opacity=".35"/><stop offset="1" stop-color="#f4c35a" stop-opacity="0"/></radialGradient>
+<linearGradient id="pTaza" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9e2d6"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#d8cfc0"/></linearGradient>
+<radialGradient id="pCafe" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#d7a477"/><stop offset=".7" stop-color="#a96a3f"/><stop offset="1" stop-color="#6e3e22"/></radialGradient>
+<linearGradient id="pCroi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c56b"/><stop offset=".6" stop-color="#d98b2e"/><stop offset="1" stop-color="#a85a19"/></linearGradient>
+<linearGradient id="pBizc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3022"/><stop offset="1" stop-color="#3a1d14"/></linearGradient>
+<linearGradient id="pVidrio" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dff1f5" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#cfe6ec" stop-opacity=".55"/></linearGradient>
+<filter id="pSom" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#08262c" flood-opacity=".35"/></filter>
+</defs>
+<rect width="400" height="320" fill="#f6efe2"/><rect y="280" width="400" height="40" fill="#cdbfa8"/>
+<rect x="30" y="40" width="340" height="250" fill="#e9dcc6"/>
+<path d="M20 40 H380 L366 86 H34Z" fill="#e2574c"/><path d="M34 86 q21 18 42 0" fill="#e2574c"/><path d="M76 86 q21 18 42 0" fill="#e2574c"/><path d="M118 86 q21 18 42 0" fill="#e2574c"/><path d="M160 86 q21 18 42 0" fill="#e2574c"/><path d="M202 86 q21 18 42 0" fill="#e2574c"/><path d="M244 86 q21 18 42 0" fill="#e2574c"/><path d="M286 86 q21 18 42 0" fill="#e2574c"/><path d="M328 86 q21 18 42 0" fill="#e2574c"/><rect x="20" y="40" width="22" height="46" fill="#f6d8cf"/><rect x="65" y="40" width="22" height="46" fill="#f6d8cf"/><rect x="110" y="40" width="22" height="46" fill="#f6d8cf"/><rect x="155" y="40" width="22" height="46" fill="#f6d8cf"/><rect x="200" y="40" width="22" height="46" fill="#f6d8cf"/><rect x="245" y="40" width="22" height="46" fill="#f6d8cf"/><rect x="290" y="40" width="22" height="46" fill="#f6d8cf"/><rect x="335" y="40" width="22" height="46" fill="#f6d8cf"/>
+<text x="200" y="128" text-anchor="middle" font-family="Gloock, serif" font-size="30" fill="#1f4a55">Pandora Shop</text>
+<text x="200" y="148" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" fill="#6e6460" letter-spacing="2">REGALOS Y DETALLES</text>
+<rect x="56" y="150" width="226" height="100" fill="#d9eef2" stroke="#8a6a3a" stroke-width="6"/><g transform="translate(70 196)"><rect width="46" height="40" rx="3" fill="#e2574c"/><rect x="20.0" width="6" height="40" fill="#f1cd72"/><rect y="17.0" width="46" height="6" fill="#f1cd72"/></g><g transform="translate(124 206)"><rect width="36" height="30" rx="3" fill="#6aa8b5"/><rect x="15.0" width="6" height="30" fill="#f1cd72"/><rect y="12.0" width="36" height="6" fill="#f1cd72"/></g><g transform="translate(166 188)"><rect width="50" height="48" rx="3" fill="#f6d8cf"/><rect x="22.0" width="6" height="48" fill="#f1cd72"/><rect y="21.0" width="50" height="6" fill="#f1cd72"/></g><g transform="translate(224 200)"><rect width="40" height="36" rx="3" fill="#d9a94a"/><rect x="17.0" width="6" height="36" fill="#f1cd72"/><rect y="15.0" width="40" height="6" fill="#f1cd72"/></g><g transform="translate(84 160)"><rect width="30" height="30" rx="3" fill="#9b6ad1"/><rect x="12.0" width="6" height="30" fill="#f1cd72"/><rect y="12.0" width="30" height="6" fill="#f1cd72"/></g><g transform="translate(190 156)"><rect width="32" height="30" rx="3" fill="#e2574c"/><rect x="13.0" width="6" height="30" fill="#f1cd72"/><rect y="12.0" width="32" height="6" fill="#f1cd72"/></g>
+<rect x="300" y="150" width="52" height="130" fill="#8a6a3a"/><rect x="306" y="156" width="40" height="70" fill="#d9eef2"/><circle cx="340" cy="232" r="3" fill="#f1cd72"/>
+<g transform="translate(250 230)"><circle r="16" fill="#b5835a"/><circle cx="-12" cy="-12" r="7" fill="#b5835a"/><circle cx="12" cy="-12" r="7" fill="#b5835a"/><circle cx="-5" cy="-3" r="2" fill="#3a2620"/><circle cx="5" cy="-3" r="2" fill="#3a2620"/><ellipse cy="5" rx="6" ry="4" fill="#e7c9a6"/></g>
+<path d="M56 150 L282 250" stroke="#fff" stroke-width="10" opacity=".25"/></svg></div><div class="despues"><svg viewBox="0 0 400 320" role="img" aria-label="Fachada actual de Pandora Coffee House"><defs>
+<linearGradient id="pCaja" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1b4550"/><stop offset=".5" stop-color="#2b6a77"/><stop offset="1" stop-color="#163a43"/></linearGradient>
+<linearGradient id="pTapa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a8290"/><stop offset="1" stop-color="#1f5560"/></linearGradient>
+<linearGradient id="pCinta" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b88426"/><stop offset=".5" stop-color="#f1cd72"/><stop offset="1" stop-color="#b88426"/></linearGradient>
+<radialGradient id="pLuz" cx="50%" cy="100%" r="80%"><stop offset="0" stop-color="#ffe7a6" stop-opacity=".95"/><stop offset=".5" stop-color="#f4c35a" stop-opacity=".35"/><stop offset="1" stop-color="#f4c35a" stop-opacity="0"/></radialGradient>
+<linearGradient id="pTaza" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9e2d6"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#d8cfc0"/></linearGradient>
+<radialGradient id="pCafe" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#d7a477"/><stop offset=".7" stop-color="#a96a3f"/><stop offset="1" stop-color="#6e3e22"/></radialGradient>
+<linearGradient id="pCroi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c56b"/><stop offset=".6" stop-color="#d98b2e"/><stop offset="1" stop-color="#a85a19"/></linearGradient>
+<linearGradient id="pBizc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3022"/><stop offset="1" stop-color="#3a1d14"/></linearGradient>
+<linearGradient id="pVidrio" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dff1f5" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#cfe6ec" stop-opacity=".55"/></linearGradient>
+<filter id="pSom" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#08262c" flood-opacity=".35"/></filter>
+</defs>
+<rect width="400" height="320" fill="#f6efe2"/><rect y="280" width="400" height="40" fill="#cdbfa8"/>
+<rect x="30" y="40" width="340" height="250" fill="#1f4a55"/>
+<path d="M20 40 H380 L366 86 H34Z" fill="#d9a94a"/><path d="M34 86 q21 18 42 0" fill="#d9a94a"/><path d="M76 86 q21 18 42 0" fill="#d9a94a"/><path d="M118 86 q21 18 42 0" fill="#d9a94a"/><path d="M160 86 q21 18 42 0" fill="#d9a94a"/><path d="M202 86 q21 18 42 0" fill="#d9a94a"/><path d="M244 86 q21 18 42 0" fill="#d9a94a"/><path d="M286 86 q21 18 42 0" fill="#d9a94a"/><path d="M328 86 q21 18 42 0" fill="#d9a94a"/><rect x="20" y="40" width="22" height="46" fill="#fbf6ee"/><rect x="65" y="40" width="22" height="46" fill="#fbf6ee"/><rect x="110" y="40" width="22" height="46" fill="#fbf6ee"/><rect x="155" y="40" width="22" height="46" fill="#fbf6ee"/><rect x="200" y="40" width="22" height="46" fill="#fbf6ee"/><rect x="245" y="40" width="22" height="46" fill="#fbf6ee"/><rect x="290" y="40" width="22" height="46" fill="#fbf6ee"/><rect x="335" y="40" width="22" height="46" fill="#fbf6ee"/>
+<text x="200" y="128" text-anchor="middle" font-family="Gloock, serif" font-size="30" fill="#fbf6ee">Pandora</text>
+<text x="200" y="148" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" fill="#d9a94a" letter-spacing="2">COFFEE HOUSE</text>
+<rect x="56" y="150" width="226" height="100" fill="#ffe9b8" stroke="#d9a94a" stroke-width="6"/>
+<g fill="#fbf6ee"><circle cx="90" cy="164" r="9"/><circle cx="160" cy="164" r="9"/><circle cx="230" cy="164" r="9"/></g>
+<path d="M90 150 V156 M160 150 V156 M230 150 V156" stroke="#3a2620" stroke-width="2"/>
+<rect x="66" y="222" width="206" height="8" fill="#8a5a33"/>
+<g transform="translate(96 200)"><path d="M-14 0 H14 L11 22 H-11Z" fill="#fff"/><path d="M14 6 C22 6 22 16 13 16" stroke="#fff" stroke-width="3" fill="none"/></g>
+<g transform="translate(150 196)"><rect x="-22" y="16" width="44" height="6" fill="#d9a94a"/><path d="M-18 16 V2 H18 V16Z" fill="#5a3022"/><path d="M-18 2 Q0 -8 18 2" fill="#f6d8cf"/><circle cy="-4" r="4" fill="#e2574c"/></g>
+<g transform="translate(206 204)"><ellipse rx="16" ry="7" fill="#e8b46c"/><ellipse cy="-2" rx="16" ry="7" fill="#f6c56b"/></g>
+<g transform="translate(250 198)"><path d="M-12 0 H12 L9 24 H-9Z" fill="#cfe6ec" opacity=".8"/><rect x="-9" y="8" width="18" height="14" fill="#a9703f"/></g>
+<rect x="300" y="150" width="52" height="130" fill="#12323a"/><rect x="306" y="156" width="40" height="70" fill="#ffe9b8"/><circle cx="340" cy="232" r="3" fill="#d9a94a"/>
+<path d="M56 150 L282 250" stroke="#fff" stroke-width="10" opacity=".2"/>
+<g transform="translate(330 300)"><path d="M-18 -50 H18 L14 0 H-14Z" fill="#fbf6ee" stroke="#3a2620" stroke-width="2"/><text y="-30" text-anchor="middle" font-family="Figtree, sans-serif" font-size="9" font-weight="800" fill="#e2574c">ABIERTO</text><text y="-16" text-anchor="middle" font-family="Figtree, sans-serif" font-size="8" fill="#3a2620">café</text></g></svg></div><div class="linea"></div><span class="et e1">Antes</span><span class="et e2">Hoy</span><input type="range" min="0" max="100" value="50" aria-label="Deslizar para comparar antes y después"></div></div></section>
+<section class="lin"><div class="w"><div class="cap" data-in><div class="ico"><svg class="" viewBox="0 0 200 200" role="img" aria-label="Etiqueta de regalo Shop"><defs>
+<linearGradient id="pCaja" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1b4550"/><stop offset=".5" stop-color="#2b6a77"/><stop offset="1" stop-color="#163a43"/></linearGradient>
+<linearGradient id="pTapa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a8290"/><stop offset="1" stop-color="#1f5560"/></linearGradient>
+<linearGradient id="pCinta" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b88426"/><stop offset=".5" stop-color="#f1cd72"/><stop offset="1" stop-color="#b88426"/></linearGradient>
+<radialGradient id="pLuz" cx="50%" cy="100%" r="80%"><stop offset="0" stop-color="#ffe7a6" stop-opacity=".95"/><stop offset=".5" stop-color="#f4c35a" stop-opacity=".35"/><stop offset="1" stop-color="#f4c35a" stop-opacity="0"/></radialGradient>
+<linearGradient id="pTaza" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9e2d6"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#d8cfc0"/></linearGradient>
+<radialGradient id="pCafe" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#d7a477"/><stop offset=".7" stop-color="#a96a3f"/><stop offset="1" stop-color="#6e3e22"/></radialGradient>
+<linearGradient id="pCroi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c56b"/><stop offset=".6" stop-color="#d98b2e"/><stop offset="1" stop-color="#a85a19"/></linearGradient>
+<linearGradient id="pBizc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3022"/><stop offset="1" stop-color="#3a1d14"/></linearGradient>
+<linearGradient id="pVidrio" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dff1f5" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#cfe6ec" stop-opacity=".55"/></linearGradient>
+<filter id="pSom" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#08262c" flood-opacity=".35"/></filter>
+</defs><g filter="url(#pSom)" transform="rotate(-10 100 100)"><path d="M40 70 H150 L176 100 L150 130 H40 Q30 130 30 120 V80 Q30 70 40 70Z" fill="#fbf6ee" stroke="#d9a94a" stroke-width="3"/>
+<circle cx="154" cy="100" r="7" fill="#1f4a55"/><path d="M161 100 C186 92 194 60 180 40" stroke="#d9a94a" stroke-width="3" fill="none"/>
+<text x="94" y="107" text-anchor="middle" font-family="Gloock, serif" font-size="17" fill="#e2574c">Shop</text></g></svg></div><div><h3>La tienda de la abuela</h3><p>Durante más de 35 años, la abuela tuvo Pandora Shop, una tienda de regalos en Urdesa. Para el barrio era el lugar al que ibas cuando necesitabas el detalle perfecto.</p></div></div><div class="cap" data-in><div class="ico"><svg class="" viewBox="0 0 200 200" role="img" aria-label="Granos de café"><defs>
+<linearGradient id="pCaja" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1b4550"/><stop offset=".5" stop-color="#2b6a77"/><stop offset="1" stop-color="#163a43"/></linearGradient>
+<linearGradient id="pTapa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a8290"/><stop offset="1" stop-color="#1f5560"/></linearGradient>
+<linearGradient id="pCinta" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b88426"/><stop offset=".5" stop-color="#f1cd72"/><stop offset="1" stop-color="#b88426"/></linearGradient>
+<radialGradient id="pLuz" cx="50%" cy="100%" r="80%"><stop offset="0" stop-color="#ffe7a6" stop-opacity=".95"/><stop offset=".5" stop-color="#f4c35a" stop-opacity=".35"/><stop offset="1" stop-color="#f4c35a" stop-opacity="0"/></radialGradient>
+<linearGradient id="pTaza" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9e2d6"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#d8cfc0"/></linearGradient>
+<radialGradient id="pCafe" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#d7a477"/><stop offset=".7" stop-color="#a96a3f"/><stop offset="1" stop-color="#6e3e22"/></radialGradient>
+<linearGradient id="pCroi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c56b"/><stop offset=".6" stop-color="#d98b2e"/><stop offset="1" stop-color="#a85a19"/></linearGradient>
+<linearGradient id="pBizc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3022"/><stop offset="1" stop-color="#3a1d14"/></linearGradient>
+<linearGradient id="pVidrio" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dff1f5" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#cfe6ec" stop-opacity=".55"/></linearGradient>
+<filter id="pSom" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#08262c" flood-opacity=".35"/></filter>
+</defs><g filter="url(#pSom)"><g transform="translate(70.0 90.0) rotate(-20)"><ellipse rx="16" ry="11" fill="#5b3220"/><path d="M-12 0 C-4 -6 4 6 12 0" stroke="#2b140b" stroke-width="2.5" fill="none"/><ellipse cx="-5" cy="-5" rx="5" ry="2" fill="#a2694a" opacity=".6"/></g><g transform="translate(110.0 80.0) rotate(30)"><ellipse rx="16" ry="11" fill="#5b3220"/><path d="M-12 0 C-4 -6 4 6 12 0" stroke="#2b140b" stroke-width="2.5" fill="none"/><ellipse cx="-5" cy="-5" rx="5" ry="2" fill="#a2694a" opacity=".6"/></g><g transform="translate(140.0 110.0) rotate(-50)"><ellipse rx="16" ry="11" fill="#5b3220"/><path d="M-12 0 C-4 -6 4 6 12 0" stroke="#2b140b" stroke-width="2.5" fill="none"/><ellipse cx="-5" cy="-5" rx="5" ry="2" fill="#a2694a" opacity=".6"/></g><g transform="translate(88.0 124.0) rotate(60)"><ellipse rx="16" ry="11" fill="#5b3220"/><path d="M-12 0 C-4 -6 4 6 12 0" stroke="#2b140b" stroke-width="2.5" fill="none"/><ellipse cx="-5" cy="-5" rx="5" ry="2" fill="#a2694a" opacity=".6"/></g><g transform="translate(124.0 136.0) rotate(10)"><ellipse rx="16" ry="11" fill="#5b3220"/><path d="M-12 0 C-4 -6 4 6 12 0" stroke="#2b140b" stroke-width="2.5" fill="none"/><ellipse cx="-5" cy="-5" rx="5" ry="2" fill="#a2694a" opacity=".6"/></g></g></svg></div><div><h3>Urdesa cambió</h3><p>Llegaron oficinas y negocios, y con ellos gente que buscaba una pausa durante el día. La abuela, decidida como siempre, vio la oportunidad y transformó la tienda en una cafetería.</p></div></div><div class="cap" data-in><div class="ico"><svg class="" viewBox="0 0 200 200" role="img" aria-label="Latte con arte de corazón"><defs>
+<linearGradient id="pCaja" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1b4550"/><stop offset=".5" stop-color="#2b6a77"/><stop offset="1" stop-color="#163a43"/></linearGradient>
+<linearGradient id="pTapa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a8290"/><stop offset="1" stop-color="#1f5560"/></linearGradient>
+<linearGradient id="pCinta" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b88426"/><stop offset=".5" stop-color="#f1cd72"/><stop offset="1" stop-color="#b88426"/></linearGradient>
+<radialGradient id="pLuz" cx="50%" cy="100%" r="80%"><stop offset="0" stop-color="#ffe7a6" stop-opacity=".95"/><stop offset=".5" stop-color="#f4c35a" stop-opacity=".35"/><stop offset="1" stop-color="#f4c35a" stop-opacity="0"/></radialGradient>
+<linearGradient id="pTaza" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9e2d6"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#d8cfc0"/></linearGradient>
+<radialGradient id="pCafe" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#d7a477"/><stop offset=".7" stop-color="#a96a3f"/><stop offset="1" stop-color="#6e3e22"/></radialGradient>
+<linearGradient id="pCroi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c56b"/><stop offset=".6" stop-color="#d98b2e"/><stop offset="1" stop-color="#a85a19"/></linearGradient>
+<linearGradient id="pBizc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3022"/><stop offset="1" stop-color="#3a1d14"/></linearGradient>
+<linearGradient id="pVidrio" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dff1f5" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#cfe6ec" stop-opacity=".55"/></linearGradient>
+<filter id="pSom" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#08262c" flood-opacity=".35"/></filter>
+</defs><g filter="url(#pSom)">
+<ellipse cx="100" cy="168" rx="80" ry="16" fill="#e8dfd0"/><ellipse cx="100" cy="164" rx="80" ry="16" fill="#fff"/><ellipse cx="100" cy="164" rx="56" ry="10" fill="#efe8dc"/>
+<path d="M150 96 C182 92 186 136 148 136" stroke="#ece5d9" stroke-width="12" fill="none"/>
+<path d="M38 70 H162 L152 150 Q100 170 48 150Z" fill="url(#pTaza)"/>
+<ellipse cx="100" cy="70" rx="62" ry="15" fill="#f4efe6"/><ellipse cx="100" cy="72" rx="55" ry="11" fill="url(#pCafe)"/>
+<path d="M100 64 C88 64 84 74 92 78 C80 78 82 86 100 84 C118 86 120 78 108 78 C116 74 112 64 100 64Z" fill="#fff4e4" opacity=".95"/>
+<path d="M100 66 V84" stroke="#c89566" stroke-width="2"/>
+<path d="M48 84 Q52 120 58 146" stroke="#fff" stroke-width="5" opacity=".6" fill="none" stroke-linecap="round"/></g></svg></div><div><h3>Nieta y abuela, juntas</h3><p>Hoy las dos comparten la misma idea: que entrar a Pandora sea una experiencia, con productos creados en casa y el cariño de siempre.</p></div></div><div class="cita">Que entrar a Pandora sea como abrir un regalo: nunca sabes qué te espera, pero siempre es algo bueno.<small>La idea detrás de Pandora</small></div></div></section></main><div class="papel"></div><footer class="pie"><div class="w">
+<div><h4>Pandora Coffee House</h4><p>Cafetería familiar en Urdesa, nacida de una tienda de regalos. #PANDORING</p></div>
+<div><h4>Visítanos</h4><ul><li>C.C. Urdesa, local 7A (junto a Sorbetto)</li><li>Lunes a viernes, 9:00 a 20:00</li><li>Sábados, 9:00 a 19:00</li></ul></div>
+<div><h4>Escríbenos</h4><ul><li><a href="https://www.instagram.com/pandora.coffeehouse/" target="_blank" rel="noopener">Instagram @pandora.coffeehouse</a></li><li><a href="https://ig.me/m/pandora.coffeehouse" target="_blank" rel="noopener">Mensaje directo</a></li><li>También en PedidosYa</li></ul></div>
+<div class="cr"><span>© Pandora Coffee House</span><span>Propuesta de diseño por Jaredbro0o</span></div></div></footer>
+<script>
+(function(){
+  // Menú móvil: botón con [data-navbtn] alterna la clase nav-open en <body>
+  document.querySelectorAll('[data-navbtn]').forEach(function(b){
+    b.addEventListener('click',function(){var o=document.body.classList.toggle('nav-open');b.setAttribute('aria-expanded',o);});
+  });
+  document.querySelectorAll('[data-navlinks] a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('nav-open');});});
+  // Aparición al hacer scroll (opcional, cada sitio define .vis)
+  var rv=document.querySelectorAll('[data-in]');
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{threshold:.15});
+    rv.forEach(function(el){io.observe(el);});
+  } else rv.forEach(function(el){el.classList.add('vis');});
+  // Formularios -> mensaje de WhatsApp
+  document.querySelectorAll('form[data-wa]').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var err=f.querySelector('[data-err]'),ok=f.querySelector('[data-ok]'),falta=[],l=[f.dataset.intro||'Hola'];
+      f.querySelectorAll('[data-k]').forEach(function(el){
+        if((el.type==='radio'||el.type==='checkbox')&&!el.checked)return;
+        var v=el.value.trim();
+        if(el.required&&!v)falta.push(el.dataset.k.toLowerCase());
+        if(v)l.push(el.dataset.k+': '+v);
+      });
+      if(falta.length){if(err){err.textContent='Falta completar: '+falta.join(', ')+'.';err.style.display='block';}return;}
+      if(err)err.style.display='none';
+      window.sendWA(f.dataset.wa,l.join('\n'));
+      if(ok)ok.style.display='block';
+    });
+  });
+})();
+window.sendWA=function(w,txt){
+  if(w&&w.indexOf('http')===0){if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(function(){});window.open(w,'_blank','noopener');}
+  else if(w){window.open('https://wa.me/'+w+'?text='+encodeURIComponent(txt),'_blank','noopener');}
+};
+
+(function(){
+  var dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  function hm(x){var h=Math.floor(x),m=Math.round((x-h)*60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');}
+  var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Guayaquil'}));
+  var d=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+  document.querySelectorAll('[data-horario]').forEach(function(el){
+    var p=el.dataset.horario.split(','); // lun..dom
+    function rango(dd){var r=p[(dd+6)%7];if(!r||r==='-')return null;var a=r.split('-').map(Number);return a;}
+    var est=el.querySelector('.estado');if(!est)return;
+    var r=rango(d),ab=r&&h>=r[0]&&h<r[1];
+    el.classList.toggle('abierto',!!ab);
+    if(ab){est.textContent='Abierto ahora · cierra a las '+hm(r[1]);return;}
+    if(r&&h<r[0]){est.textContent='Cerrado · abre hoy a las '+hm(r[0]);return;}
+    for(var i=1;i<8;i++){var dd=(d+i)%7,rr=rango(dd);if(rr){est.textContent='Cerrado · abre el '+(i===1?'mañana':dias[dd])+' a las '+hm(rr[0]);return;}}
+  });
+})();
+(function(){var c=document.getElementById('comp'),r=c.querySelector('input');r.oninput=function(){c.style.setProperty('--p',r.value+'%')};})();</script>
+</body>
+</html>

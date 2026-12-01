@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parrillada J.R. · Parrilladas en vía a Salitre y Mucho Lote 2</title>
+<meta name="description" content="Parrillada J.R.: parrilladas al carbón en vía a Salitre y Mucho Lote 2. Todos los días de 13:00 a 22:00.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html,body{overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--focus,#f60);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.demo-note{font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:7px 14px;background:#111;color:#eee;position:relative;z-index:200}
+[data-err]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+
+/* VOICE: carnicería de barrio seria, orgullosa del corte
+   IDEA: el papel kraft y los sellos de una carnicería, con la barra lateral como la pizarra de precios
+   PICTURE: tabla de parrillada vista desde arriba y el mapa de cortes de la res
+   COLOUR and TYPE: carbón, kraft, rojo carne, brasa; Anton condensada, Barlow
+   LAYOUT: barra lateral fija en escritorio, contenido en bloques de papel */
+:root{--cb:#141110;--cb2:#1f1a17;--kr:#D9C2A0;--kr2:#c9ae86;--rj:#B3261E;--br:#FF6A2B;--cr:#F4EBDD;--focus:#FF6A2B}
+body{font:17px/1.6 Barlow,system-ui,sans-serif;background:var(--cb);color:var(--cr)}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;text-transform:uppercase;letter-spacing:.01em}
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;background:var(--cb2);border-right:1px solid #2e2622;padding:28px 24px;display:flex;flex-direction:column;gap:22px;overflow:auto}
+.side .logo{text-decoration:none;display:block}
+.side .logo b{display:block;font:400 74px/.85 Anton,sans-serif;color:var(--br)}
+.side .logo span{font:700 15px "Barlow Condensed",sans-serif;letter-spacing:.3em;color:var(--kr)}
+.side nav{display:grid;gap:2px}
+.side nav a{font:400 26px/1 Anton,sans-serif;text-transform:uppercase;text-decoration:none;color:#cbbfae;padding:10px 0;border-bottom:1px solid #2e2622;display:flex;justify-content:space-between}
+.side nav a::after{content:"→";font-family:Barlow,sans-serif;opacity:0;transition:opacity .2s,transform .2s;transform:translateX(-6px)}
+.side nav a:hover::after,.side nav a[aria-current]::after{opacity:1;transform:none}
+.side nav a[aria-current]{color:var(--br)}
+.side .hr{font-size:15px;color:#a99d8c}
+.side .hr b{display:block;color:var(--cr);font-size:16px}
+.side .wa{margin-top:auto}
+.hb{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 24px;border-radius:4px;text-decoration:none;font:700 17px Barlow,sans-serif;border:2px solid transparent;cursor:pointer}
+.btn.f{background:var(--br);color:#1a0b04}.btn.r{background:var(--rj);color:#fff}.btn.o{border-color:var(--kr);color:var(--kr);background:transparent}.btn.k{background:var(--cb);color:var(--kr)}
+.btn svg{width:22px;height:22px}
+.main{min-width:0}
+.pad{padding:0 clamp(22px,4vw,64px)}
+/* hero */
+.hero{position:relative;padding:56px 0 30px;overflow:hidden;background:radial-gradient(60% 60% at 70% 55%,rgba(255,106,43,.22),transparent 70%)}
+.hero .g{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:10px;align-items:center}
+.hero h1{font-size:clamp(54px,6.6vw,104px);color:var(--cr)}
+.hero h1 em{font-style:normal;color:var(--br);display:block}
+.hero p{font-size:20px;max-width:36ch;margin:18px 0 26px;color:#cbbfae}
+.hero .bt{display:flex;gap:12px;flex-wrap:wrap}
+.tabla{width:100%}
+.humo{animation:humo 6s ease-in-out infinite alternate}.humo.h1{animation-delay:-2s}.humo.h2{animation-delay:-4s}
+@keyframes humo{from{transform:translateY(20px);opacity:.03}to{transform:translateY(-40px);opacity:.14}}
+.sello{position:absolute;right:clamp(22px,4vw,64px);top:30px;width:130px;height:130px;animation:rota 22s linear infinite}
+@keyframes rota{to{transform:rotate(360deg)}}
+/* kraft */
+.kraft{background:var(--kr);color:#22160f;background-image:radial-gradient(rgba(90,60,30,.08) 1px,transparent 1px);background-size:6px 6px}
+.cortes{padding:80px 0}
+.cortes h2{font-size:clamp(46px,6vw,86px);color:#22160f}
+.cortes .lead{font-size:19px;max-width:54ch;margin:10px 0 30px}
+.cortes .g{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:30px;align-items:center}
+.vaca{width:100%}
+.corte rect{fill:transparent;stroke:#1d1512;stroke-width:2.5;stroke-dasharray:8 6;cursor:pointer;transition:fill .2s}
+.corte text{font:400 19px Anton,sans-serif;fill:#1d1512;pointer-events:none;text-transform:uppercase}
+.corte:hover rect,.corte:focus rect{fill:rgba(179,38,30,.25)}
+.corte.sel rect{fill:var(--rj)}.corte.sel text{fill:#fff}
+.corte:focus{outline:none}
+.ficha{background:#f7efe2;border:3px solid #1d1512;padding:26px;position:relative;box-shadow:8px 8px 0 #1d1512}
+.ficha .et{position:absolute;top:-16px;left:20px;background:var(--rj);color:#fff;font:700 14px "Barlow Condensed",sans-serif;letter-spacing:.12em;padding:4px 12px}
+.ficha h3{font-size:54px;color:var(--rj)}
+.ficha p{margin-top:8px}
+.ficha .jr{border-top:2px dashed #1d1512;margin-top:14px;padding-top:12px;font-weight:600}
+/* ocasiones */
+.oc{padding:84px 0}
+.oc h2{font-size:clamp(44px,5.6vw,80px);margin-bottom:30px}
+.tags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.tg{background:var(--cr);color:#22160f;padding:30px 26px 26px;position:relative;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%)}
+.tg::before{content:"";position:absolute;right:12px;top:12px;width:14px;height:14px;border-radius:50%;background:var(--cb)}
+.tg h3{font-size:36px;color:var(--rj)}
+.tg p{margin-top:8px}
+.tg a{display:inline-block;margin-top:14px;font-weight:800;color:#22160f}
+.calc-b{background:var(--br);color:#1a0b04;padding:64px 0}
+.calc-b .g{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.calc-b h2{font-size:clamp(40px,5vw,70px)}
+.loc{padding:80px 0}
+.loc h2{font-size:clamp(44px,5.6vw,80px);margin-bottom:26px}
+.locs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.lc{border:2px solid #3a302a;padding:28px;background:var(--cb2)}
+.lc h3{font-size:42px;color:var(--kr)}
+.lc .estado{display:inline-block;margin:10px 0;font-weight:700;padding:6px 12px;background:#3a302a;border-radius:3px}
+.abierto .estado{background:#1f4a2b;color:#bdf0c6}
+.lc p{color:#cbbfae}
+.lc .bt{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.pie{border-top:1px solid #2e2622;padding:28px 0 36px;color:#a99d8c;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.pie a{color:var(--cr)}
+.waf{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.waf svg{width:30px;height:30px}
+/* calculadora */
+.ph{padding:56px 0 24px}
+.ph h1{font-size:clamp(56px,8vw,120px)}
+.ph p{font-size:19px;max-width:52ch;color:#cbbfae;margin-top:10px}
+.calc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;padding-bottom:80px}
+.panel{background:var(--cb2);border:2px solid #3a302a;padding:28px}
+.panel h2{font-size:26px;color:var(--kr);margin:18px 0 10px}.panel h2:first-child{margin-top:0}
+.num{font:400 110px/1 Anton,sans-serif;color:var(--br)}
+.num small{font:600 20px Barlow,sans-serif;color:#cbbfae;margin-left:8px}
+input[type=range]{width:100%;accent-color:var(--br);height:34px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{min-height:48px;padding:8px 16px;border:2px solid #3a302a;background:transparent;color:var(--cr);font-weight:700;border-radius:3px}
+.chips button[aria-pressed=true]{background:var(--br);color:#1a0b04;border-color:var(--br)}
+.parr{background:#0b0908;border:2px solid #3a302a;padding:24px;position:relative}
+.parr::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 26px,rgba(255,255,255,.06) 26px 30px);pointer-events:none}
+.fila{display:grid;grid-template-columns:110px minmax(0,1fr) 90px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #2e2622;position:relative}
+.fila b{font:400 22px Anton,sans-serif;text-transform:uppercase}
+.fila .ics{display:flex;flex-wrap:wrap;gap:2px}
+.fila .ic{width:34px;height:30px;animation:pon .3s ease-out both}
+@keyframes pon{from{transform:scale(.3);opacity:0}}
+.fila span{text-align:right;font:400 26px Anton,sans-serif;color:var(--br)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:16px;font:400 30px Anton,sans-serif;text-transform:uppercase}
+.tot span{color:var(--br);font-size:44px}
+.nota{font-size:14px;color:#a99d8c;margin-top:12px}
+/* eventos */
+.paq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:10px 0 60px}
+.pq{padding:28px;border:3px solid #1d1512;background:#f7efe2;color:#22160f}
+.pq.dest{background:var(--rj);color:#fff;border-color:var(--rj)}
+.pq h3{font-size:40px}
+.pq .per{font:700 15px "Barlow Condensed",sans-serif;letter-spacing:.12em;margin:4px 0 14px}
+.pq li{padding:7px 0;border-bottom:1px dashed currentColor}
+.form{display:grid;gap:14px;background:var(--cb2);border:2px solid #3a302a;padding:28px}
+.form label{display:block;font-weight:700;margin-bottom:6px}
+.form input,.form select,.form textarea{width:100%;min-height:50px;border:2px solid #3a302a;background:#0f0c0b;color:var(--cr);padding:10px 14px;border-radius:3px;font-size:16px}
+.form .dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form [data-err]{color:#ff9f86;font-weight:700}.form [data-ok]{display:none;background:#1f4a2b;padding:12px}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;padding-bottom:80px}
+.ev ul.inc li{padding:10px 0;border-bottom:1px solid #2e2622;display:flex;gap:10px}
+.ev ul.inc li::before{content:"✓";color:var(--br);font-weight:800}
+@media (max-width:1000px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .side{position:sticky;top:0;height:auto;flex-direction:row;align-items:center;justify-content:space-between;padding:12px 20px;z-index:50;overflow:visible}
+ .side .logo b{font-size:40px;display:inline}.side .logo span{margin-left:8px}
+ .side .hr,.side .wa{display:none}
+ .hb{display:block;width:48px;height:48px;border:2px solid var(--kr);background:transparent;border-radius:4px}
+ .hb i{display:block;width:22px;height:3px;background:var(--kr);margin:4px auto}
+ .side nav{position:fixed;inset:0;background:var(--cb);padding:100px 28px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:-1;align-content:start}
+ .nav-open .side nav{opacity:1;pointer-events:auto}
+ .side nav a{font-size:42px}
+ .hero .g,.cortes .g,.calc,.ev{grid-template-columns:minmax(0,1fr)}
+ .sello{display:none}
+}
+@media (max-width:700px){.corte text{font-size:22px}.tags,.locs,.paq{grid-template-columns:minmax(0,1fr)}.form .dos{grid-template-columns:minmax(0,1fr)}.fila{grid-template-columns:80px minmax(0,1fr) 70px}.fila .ic{width:26px;height:24px}}
+</style>
+</head>
+<body class=" pg-index">
+<div class="demo-note" role="note">Página de muestra · Propuesta de diseño para Parrillada J.R., hecha por Jaredbro0o. No es la página oficial.</div>
+<div class="app"><aside class="side"><a class="logo" href="index.html" aria-label="Parrillada J.R., inicio"><b>J.R.</b><span>PARRILLADA</span></a>
+<button class="hb" data-navbtn aria-label="Abrir menú" aria-expanded="false"><i></i><i></i><i></i></button>
+<nav data-navlinks aria-label="Principal"><a href="index.html" aria-current=page>Inicio</a><a href="calculadora.html">Calcula</a><a href="eventos.html">Eventos</a><a href="locales.html">Locales</a></nav>
+<div class="hr"><b>Todos los días</b>13:00 a 22:00<br>Vía a Salitre y Mucho Lote 2</div>
+<a class="btn f wa" href="https://wa.me/593988876432?text=Hola%20J.R.%2C%20quiero%20pedir%20una%20parrillada" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg> Pedir</a></aside>
+<div class="main"><main>
+<section class="hero"><div class="pad"><svg class="sello" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="cir" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs><circle cx="100" cy="100" r="96" fill="none" stroke="#D9C2A0" stroke-width="3"/><circle cx="100" cy="100" r="56" fill="#B3261E"/><text font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="21" letter-spacing="5" fill="#D9C2A0"><textPath href="#cir">AL CARBÓN · DOS LOCALES · TODOS LOS DÍAS ·</textPath></text><text x="100" y="114" text-anchor="middle" font-family="Anton, sans-serif" font-size="40" fill="#F4EBDD">J.R.</text></svg><div class="g"><div><h1>Fuego lento, <em>sabor J.R.</em></h1>
+<p>Parrilladas para compartir en vía a Salitre y Mucho Lote 2. En el local, a domicilio o en tu evento.</p>
+<div class="bt"><a class="btn f" href="calculadora.html">Calcula tu parrillada</a><a class="btn o" href="eventos.html">Cotizar un evento</a></div></div><svg class="tabla" viewBox="0 0 760 520" role="img" aria-label="Tabla de parrillada vista desde arriba con picaña, chorizos, costillas, pollo y chimichurri"><defs>
+<linearGradient id="jTabla" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a6a3e"/><stop offset="1" stop-color="#6b4424"/></linearGradient>
+<radialGradient id="jPica" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#d9827a"/><stop offset=".55" stop-color="#b8524a"/><stop offset=".8" stop-color="#7a3420"/><stop offset="1" stop-color="#4a1d0e"/></radialGradient>
+<linearGradient id="jGrasa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe7c4"/><stop offset="1" stop-color="#d9a86a"/></linearGradient>
+<linearGradient id="jChor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9452c"/><stop offset=".6" stop-color="#8f2614"/><stop offset="1" stop-color="#5a150a"/></linearGradient>
+<linearGradient id="jCost" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a3a1a"/><stop offset="1" stop-color="#4a1b08"/></linearGradient>
+<linearGradient id="jPollo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0b65a"/><stop offset="1" stop-color="#b86a1e"/></linearGradient>
+<filter id="jSom" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity=".5"/></filter>
+<filter id="jHumo"><feGaussianBlur stdDeviation="10"/></filter>
+<filter id="jVeta"><feTurbulence type="fractalNoise" baseFrequency=".008 .25" numOctaves="3" seed="9"/><feColorMatrix values="0 0 0 0 .15  0 0 0 0 .08  0 0 0 0 .03  0 0 0 .5 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+</defs>
+<g filter="url(#jSom)"><rect x="40" y="60" width="680" height="420" rx="40" fill="url(#jTabla)"/><rect x="40" y="60" width="680" height="420" rx="40" fill="#000" filter="url(#jVeta)"/>
+<rect x="62" y="82" width="636" height="376" rx="26" fill="none" stroke="#5a3418" stroke-width="6" opacity=".6"/><circle cx="690" cy="270" r="14" fill="#3a2010"/></g>
+<g transform="translate(220 170) rotate(-8)" filter="url(#jSom)"><rect x="-80" y="-42" width="10" height="16" rx="5" fill="#f3e4c8"/><rect x="-46" y="-42" width="10" height="16" rx="5" fill="#f3e4c8"/><rect x="-12" y="-42" width="10" height="16" rx="5" fill="#f3e4c8"/><rect x="22" y="-42" width="10" height="16" rx="5" fill="#f3e4c8"/><rect x="56" y="-42" width="10" height="16" rx="5" fill="#f3e4c8"/><path d="M-92 -30 H86 C96 -30 98 -20 96 -10 L90 34 C88 42 80 44 72 44 H-80 C-90 44 -96 38 -96 28 L-98 -20 C-98 -26 -96 -30 -92 -30Z" fill="url(#jCost)"/>
+<path d="M-72 -26 V40" stroke="#2a0b02" stroke-width="3" opacity=".5"/><path d="M-38 -26 V40" stroke="#2a0b02" stroke-width="3" opacity=".5"/><path d="M-4 -26 V40" stroke="#2a0b02" stroke-width="3" opacity=".5"/><path d="M30 -26 V40" stroke="#2a0b02" stroke-width="3" opacity=".5"/><path d="M64 -26 V40" stroke="#2a0b02" stroke-width="3" opacity=".5"/>
+<path d="M-90 -20 C-40 -30 40 -30 90 -20" stroke="#c46a3a" stroke-width="6" fill="none" opacity=".6"/><path d="M-80 10 C-30 0 30 2 82 12" stroke="#b33a14" stroke-width="10" fill="none" opacity=".5"/></g><g transform="translate(430 160) rotate(14) scale(1)" filter="url(#jSom)"><path d="M-46 -26 C-20 -38 30 -36 48 -20 C58 0 50 26 20 30 C-14 34 -52 24 -54 0 C-56 -14 -52 -22 -46 -26Z" fill="url(#jPica)"/>
+<path d="M-46 -26 C-20 -38 30 -36 48 -20 L44 -12 C24 -26 -20 -28 -42 -16Z" fill="url(#jGrasa)"/>
+<path d="M-30 4 C-10 -4 14 -2 30 8" stroke="#e8a59c" stroke-width="2" fill="none" opacity=".6"/><path d="M-20 16 C0 10 20 14 34 20" stroke="#e8a59c" stroke-width="1.5" fill="none" opacity=".5"/></g><g transform="translate(500 190) rotate(24) scale(0.95)" filter="url(#jSom)"><path d="M-46 -26 C-20 -38 30 -36 48 -20 C58 0 50 26 20 30 C-14 34 -52 24 -54 0 C-56 -14 -52 -22 -46 -26Z" fill="url(#jPica)"/>
+<path d="M-46 -26 C-20 -38 30 -36 48 -20 L44 -12 C24 -26 -20 -28 -42 -16Z" fill="url(#jGrasa)"/>
+<path d="M-30 4 C-10 -4 14 -2 30 8" stroke="#e8a59c" stroke-width="2" fill="none" opacity=".6"/><path d="M-20 16 C0 10 20 14 34 20" stroke="#e8a59c" stroke-width="1.5" fill="none" opacity=".5"/></g><g transform="translate(570 222) rotate(34) scale(0.9)" filter="url(#jSom)"><path d="M-46 -26 C-20 -38 30 -36 48 -20 C58 0 50 26 20 30 C-14 34 -52 24 -54 0 C-56 -14 -52 -22 -46 -26Z" fill="url(#jPica)"/>
+<path d="M-46 -26 C-20 -38 30 -36 48 -20 L44 -12 C24 -26 -20 -28 -42 -16Z" fill="url(#jGrasa)"/>
+<path d="M-30 4 C-10 -4 14 -2 30 8" stroke="#e8a59c" stroke-width="2" fill="none" opacity=".6"/><path d="M-20 16 C0 10 20 14 34 20" stroke="#e8a59c" stroke-width="1.5" fill="none" opacity=".5"/></g>
+<g transform="translate(260 300) rotate(6)" filter="url(#jSom)"><rect x="-75.0" y="-17" width="150" height="34" rx="17" fill="url(#jChor)"/>
+<g stroke="#220602" stroke-width="6" stroke-linecap="round" opacity=".6"><path d="M-51.0 -13 l-10 26"/><path d="M-21.0 -13 l-10 26"/><path d="M9.0 -13 l-10 26"/><path d="M39.0 -13 l-10 26"/></g>
+<path d="M-61.0 -9 H61.0" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".3"/><circle cx="-78.0" r="5" fill="#5a150a"/><circle cx="78.0" r="5" fill="#5a150a"/></g><g transform="translate(290 360) rotate(2)" filter="url(#jSom)"><rect x="-70.0" y="-17" width="140" height="34" rx="17" fill="url(#jChor)"/>
+<g stroke="#220602" stroke-width="6" stroke-linecap="round" opacity=".6"><path d="M-46.0 -13 l-10 26"/><path d="M-16.0 -13 l-10 26"/><path d="M14.0 -13 l-10 26"/></g>
+<path d="M-56.0 -9 H56.0" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".3"/><circle cx="-73.0" r="5" fill="#5a150a"/><circle cx="73.0" r="5" fill="#5a150a"/></g><g transform="translate(470 340) rotate(-12)" filter="url(#jSom)"><path d="M-40 -30 C-10 -48 40 -40 52 -10 C62 16 40 40 6 40 C-30 42 -58 20 -56 -4 C-56 -16 -50 -24 -40 -30Z" fill="url(#jPollo)"/>
+<g stroke="#6a3008" stroke-width="5" stroke-linecap="round" opacity=".55"><path d="M-30 -20 l-8 30"/><path d="M-4 -30 l-8 44"/><path d="M22 -26 l-8 42"/></g><ellipse cx="-14" cy="-18" rx="14" ry="5" fill="#ffd89a" opacity=".6"/></g><g transform="translate(610 380)" filter="url(#jSom)"><circle r="40" fill="#e9e2d6"/><circle r="34" fill="#c9bfae"/><circle r="31" fill="#7f8f2a"/><circle r="31" fill="#a3a838" opacity=".5"/><ellipse cx="5.4" cy="7.7" rx="3.5" ry="1.8" fill="#3f7a1e" transform="rotate(176)"/><ellipse cx="19.5" cy="7.7" rx="3.5" ry="1.8" fill="#3f7a1e" transform="rotate(135)"/><ellipse cx="-20.7" cy="-1.1" rx="3.5" ry="1.8" fill="#3f7a1e" transform="rotate(63)"/><ellipse cx="6.6" cy="12.8" rx="3.5" ry="1.8" fill="#3f7a1e" transform="rotate(28)"/><ellipse cx="-5.6" cy="11.8" rx="3.5" ry="1.8" fill="#3f7a1e" transform="rotate(97)"/><ellipse cx="1.9" cy="2.4" rx="3.5" ry="1.8" fill="#3f7a1e" transform="rotate(3)"/><ellipse cx="10.2" cy="-2.9" rx="3.5" ry="1.8" fill="#3f7a1e" transform="rotate(46)"/><ellipse cx="18.3" cy="8.5" rx="3.5" ry="1.8" fill="#3f7a1e" transform="rotate(40)"/><ellipse cx="11.5" cy="-13.7" rx="3.5" ry="1.8" fill="#3f7a1e" transform="rotate(158)"/><ellipse cx="5.2" cy="-11.9" rx="3.5" ry="1.8" fill="#3f7a1e" transform="rotate(0)"/><ellipse cx="20.8" cy="-15.8" rx="3.5" ry="1.8" fill="#3f7a1e" transform="rotate(55)"/><ellipse cx="20.2" cy="-10.7" rx="3.5" ry="1.8" fill="#3f7a1e" transform="rotate(42)"/><ellipse cx="-9.3" cy="14.8" rx="3.5" ry="1.8" fill="#3f7a1e" transform="rotate(138)"/><ellipse cx="16.5" cy="4.0" rx="3.5" ry="1.8" fill="#3f7a1e" transform="rotate(46)"/><ellipse cx="19.4" cy="6.1" rx="3.5" ry="1.8" fill="#3f7a1e" transform="rotate(98)"/><ellipse cx="-8.9" cy="-4.4" rx="3.5" ry="1.8" fill="#3f7a1e" transform="rotate(42)"/><ellipse cx="19.2" cy="-7.6" rx="3.5" ry="1.8" fill="#3f7a1e" transform="rotate(84)"/><ellipse cx="-8.7" cy="3.3" rx="3.5" ry="1.8" fill="#3f7a1e" transform="rotate(0)"/><ellipse cx="4.2" cy="6.6" rx="3.5" ry="1.8" fill="#3f7a1e" transform="rotate(16)"/><ellipse cx="-8.4" cy="10.2" rx="3.5" ry="1.8" fill="#3f7a1e" transform="rotate(123)"/><ellipse cx="8.6" cy="-10.1" rx="3.5" ry="1.8" fill="#3f7a1e" transform="rotate(120)"/><ellipse cx="9.0" cy="-14.2" rx="3.5" ry="1.8" fill="#3f7a1e" transform="rotate(5)"/><ellipse cx="19.8" cy="-4.6" rx="3.5" ry="1.8" fill="#3f7a1e" transform="rotate(103)"/><ellipse cx="-21.2" cy="9.2" rx="3.5" ry="1.8" fill="#3f7a1e" transform="rotate(93)"/><ellipse cx="-5.4" cy="10.9" rx="3.5" ry="1.8" fill="#3f7a1e" transform="rotate(115)"/><ellipse cx="-19.9" cy="-10.2" rx="3.5" ry="1.8" fill="#3f7a1e" transform="rotate(50)"/><ellipse cx="-16.8" cy="-8.1" rx="3.5" ry="1.8" fill="#3f7a1e" transform="rotate(118)"/><ellipse cx="-6.8" cy="-4.6" rx="3.5" ry="1.8" fill="#3f7a1e" transform="rotate(134)"/><ellipse cx="-11.0" cy="-1.2" rx="3.5" ry="1.8" fill="#3f7a1e" transform="rotate(150)"/><ellipse cx="10.9" cy="9.5" rx="3.5" ry="1.8" fill="#3f7a1e" transform="rotate(75)"/><circle cx="-18.5" cy="12.5" r="1.6" fill="#d23a1a"/><circle cx="-16.4" cy="-4.5" r="1.6" fill="#d23a1a"/><circle cx="4.4" cy="11.7" r="1.6" fill="#d23a1a"/><circle cx="-6.4" cy="11.9" r="1.6" fill="#d23a1a"/><circle cx="1.8" cy="-5.3" r="1.6" fill="#d23a1a"/><circle cx="-7.3" cy="-9.0" r="1.6" fill="#d23a1a"/><circle cx="-16.9" cy="-9.8" r="1.6" fill="#d23a1a"/><circle cx="7.6" cy="13.9" r="1.6" fill="#d23a1a"/><circle cx="-13.5" cy="-12.6" r="1.6" fill="#d23a1a"/><circle cx="19.5" cy="0.9" r="1.6" fill="#d23a1a"/><ellipse cx="-10" cy="-14" rx="10" ry="4" fill="#fff" opacity=".35"/></g>
+<g transform="translate(140 400) rotate(-20)" filter="url(#jSom)"><rect x="-6" y="-70" width="12" height="80" rx="4" fill="#cfd4d8"/><rect x="-9" y="8" width="18" height="60" rx="6" fill="#1d1d1d"/></g>
+<g transform="translate(110 130)"><circle r="20" fill="#f2d35b"/><circle r="15" fill="#f7e38a"/><path d="M0 -15 V15 M-15 0 H15 M-10 -10 L10 10 M10 -10 L-10 10" stroke="#e8c84a" stroke-width="2"/></g>
+<circle class="humo h0" cx="180" cy="120" r="50" fill="#fff" opacity=".1" filter="url(#jHumo)"/><circle class="humo h1" cx="270" cy="120" r="56" fill="#fff" opacity=".1" filter="url(#jHumo)"/><circle class="humo h2" cx="360" cy="120" r="62" fill="#fff" opacity=".1" filter="url(#jHumo)"/><circle class="humo h0" cx="450" cy="120" r="68" fill="#fff" opacity=".1" filter="url(#jHumo)"/><circle class="humo h1" cx="540" cy="120" r="74" fill="#fff" opacity=".1" filter="url(#jHumo)"/><circle class="humo h2" cx="630" cy="120" r="80" fill="#fff" opacity=".1" filter="url(#jHumo)"/></svg></div></div></section>
+<section class="cortes kraft"><div class="pad"><h2>Conoce cada corte</h2><p class="lead">Toca una parte de la res y te contamos qué corte es y cómo lo preparamos en J.R.</p>
+<div class="g"><svg class="vaca" viewBox="0 0 700 420" role="group" aria-label="Mapa de cortes de la res. Toca un corte para ver cómo lo preparamos.">
+<defs><clipPath id="jVaca"><path d="M118 120 C140 96 180 90 230 92 C320 86 420 86 500 92 C560 92 600 100 612 130 C622 170 618 230 600 270 C590 296 560 312 520 314 L470 314 C440 318 300 318 250 314 L200 314 C160 314 130 300 120 270 C110 230 108 160 118 120Z"/></clipPath></defs>
+<g class="patas" fill="#ead9bb" stroke="#1d1512" stroke-width="4"><path d="M180 300 L176 392 H210 L214 300Z"/><path d="M240 300 L238 392 H270 L272 300Z"/><path d="M500 300 L504 392 H538 L536 300Z"/><path d="M556 290 L566 392 H598 L590 280Z"/></g>
+<g fill="#1d1512"><rect x="174" y="388" width="38" height="10" rx="3"/><rect x="236" y="388" width="36" height="10" rx="3"/><rect x="502" y="388" width="38" height="10" rx="3"/><rect x="564" y="388" width="36" height="10" rx="3"/></g>
+<path d="M610 128 C640 150 646 210 636 250" stroke="#1d1512" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M636 250 l-8 22 l14 -6 l6 14 l2 -24z" fill="#1d1512"/>
+<path d="M118 120 C140 96 180 90 230 92 C320 86 420 86 500 92 C560 92 600 100 612 130 C622 170 618 230 600 270 C590 296 560 312 520 314 L470 314 C440 318 300 318 250 314 L200 314 C160 314 130 300 120 270 C110 230 108 160 118 120Z" fill="#ead9bb"/><g class="corte" data-c="cogote" tabindex="0" role="button" aria-label="Cogote"><rect x="112" y="96" width="66" height="180" clip-path="url(#jVaca)"/><text x="145.0" y="193.0" text-anchor="middle">Cogote</text></g><g class="corte" data-c="aguja" tabindex="0" role="button" aria-label="Aguja"><rect x="178" y="96" width="96" height="92" clip-path="url(#jVaca)"/><text x="226.0" y="149.0" text-anchor="middle">Aguja</text></g><g class="corte" data-c="brazo" tabindex="0" role="button" aria-label="Brazo"><rect x="178" y="188" width="96" height="48" clip-path="url(#jVaca)"/><text x="226.0" y="219.0" text-anchor="middle">Brazo</text></g><g class="corte" data-c="pecho" tabindex="0" role="button" aria-label="Pecho"><rect x="112" y="236" width="162" height="80" clip-path="url(#jVaca)"/><text x="193.0" y="283.0" text-anchor="middle">Pecho</text></g><g class="corte" data-c="costilla" tabindex="0" role="button" aria-label="Costilla"><rect x="274" y="96" width="112" height="108" clip-path="url(#jVaca)"/><text x="330.0" y="157.0" text-anchor="middle">Costilla</text></g><g class="corte" data-c="lomo" tabindex="0" role="button" aria-label="Lomo"><rect x="386" y="96" width="100" height="108" clip-path="url(#jVaca)"/><text x="436.0" y="157.0" text-anchor="middle">Lomo</text></g><g class="corte" data-c="falda" tabindex="0" role="button" aria-label="Falda"><rect x="274" y="204" width="212" height="112" clip-path="url(#jVaca)"/><text x="380.0" y="267.0" text-anchor="middle">Falda</text></g><g class="corte" data-c="picana" tabindex="0" role="button" aria-label="Picaña"><rect x="486" y="96" width="120" height="74" clip-path="url(#jVaca)"/><text x="546.0" y="140.0" text-anchor="middle">Picaña</text></g><g class="corte" data-c="pierna" tabindex="0" role="button" aria-label="Pierna"><rect x="486" y="170" width="130" height="146" clip-path="url(#jVaca)"/><text x="551.0" y="250.0" text-anchor="middle">Pierna</text></g>
+<path d="M118 120 C140 96 180 90 230 92 C320 86 420 86 500 92 C560 92 600 100 612 130 C622 170 618 230 600 270 C590 296 560 312 520 314 L470 314 C440 318 300 318 250 314 L200 314 C160 314 130 300 120 270 C110 230 108 160 118 120Z" fill="none" stroke="#1d1512" stroke-width="5"/>
+<g stroke="#1d1512" stroke-width="5" fill="#ead9bb"><path d="M120 120 C96 96 52 98 40 130 C30 160 34 200 50 216 C66 230 96 226 110 214 C122 196 126 150 120 120Z"/></g>
+<path d="M60 104 C46 82 54 64 70 60 M98 102 C110 82 104 64 90 58" stroke="#1d1512" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M70 104 C60 96 48 100 44 110" stroke="#1d1512" stroke-width="4" fill="#ead9bb"/>
+<circle cx="74" cy="148" r="6" fill="#1d1512"/><ellipse cx="52" cy="204" rx="16" ry="11" fill="#d8b9a0" stroke="#1d1512" stroke-width="3"/><circle cx="46" cy="204" r="2.5" fill="#1d1512"/><circle cx="58" cy="204" r="2.5" fill="#1d1512"/>
+</svg><div class="ficha" aria-live="polite"><span class="et">CORTE J.R.</span><h3 id="cn">Picaña</h3><p id="cd"></p><p class="jr" id="cj"></p>
+<p style="margin-top:16px"><a class="btn r" id="cp" href="#" target="_blank" rel="noopener">Pedir este corte</a></p></div></div></div></section>
+<section class="oc"><div class="pad"><h2>Para cada ocasión</h2><div class="tags">
+<div class="tg"><h3>En el local</h3><p>Dos locales para venir con la familia o la gallada y pedir al centro de la mesa.</p><a href="locales.html">Ver locales</a></div>
+<div class="tg"><h3>A domicilio</h3><p>La parrillada llega caliente a tu casa. Pide por WhatsApp y listo.</p><a href="https://wa.me/593988876432?text=Hola%20J.R.%2C%20quiero%20una%20parrillada%20a%20domicilio" target="_blank" rel="noopener">Pedir ahora</a></div>
+<div class="tg"><h3>Eventos</h3><p>Cumpleaños, reuniones de empresa y fiestas: llevamos la parrilla.</p><a href="eventos.html">Cotizar</a></div></div></div></section>
+<section class="calc-b"><div class="pad"><div class="g"><h2>¿Cuánta carne pido?</h2><a class="btn k" href="calculadora.html">Usar la calculadora</a></div></div></section>
+<section class="loc"><div class="pad"><h2>Dos fuegos encendidos</h2><div class="locs"><div class="lc" data-horario="13-22,13-22,13-22,13-22,13-22,13-22,13-22"><h3>Vía a Salitre</h3><span class="estado">Horario</span><p>Plaza Milán, km 12,5 vía a Salitre<br>Todos los días, 13:00 a 22:00</p><div class="bt"><a class="btn o" href="https://www.google.com/maps/search/Parrillada+JR+Plaza+Milan+via+a+Salitre" target="_blank" rel="noopener">Cómo llegar</a><a class="btn f" href="https://wa.me/593988876432?text=Hola%20J.R.%20V%C3%ADa%20a%20Salitre%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg> Pedir aquí</a></div></div><div class="lc" data-horario="13-22,13-22,13-22,13-22,13-22,13-22,13-22"><h3>Mucho Lote 2</h3><span class="estado">Horario</span><p>Urb. Victoria del Río, calle 28 N-E<br>Todos los días, 13:00 a 22:00</p><div class="bt"><a class="btn o" href="https://www.google.com/maps/search/Victoria+del+Rio+Mucho+Lote+2+Guayaquil" target="_blank" rel="noopener">Cómo llegar</a><a class="btn f" href="https://wa.me/593988876432?text=Hola%20J.R.%20Mucho%20Lote%202%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg> Pedir aquí</a></div></div></div></div></section></main><div class="pad"><div class="pie"><span>© Parrillada J.R. · <a href="https://www.instagram.com/parrilladajr/" target="_blank" rel="noopener">@parrilladajr</a></span><span>Propuesta de diseño por Jaredbro0o</span></div></div></div></div>
+<a class="waf" href="https://wa.me/593988876432?text=Hola%20J.R." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></a>
+<script>
+(function(){
+  // Menú móvil: botón con [data-navbtn] alterna la clase nav-open en <body>
+  document.querySelectorAll('[data-navbtn]').forEach(function(b){
+    b.addEventListener('click',function(){var o=document.body.classList.toggle('nav-open');b.setAttribute('aria-expanded',o);});
+  });
+  document.querySelectorAll('[data-navlinks] a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('nav-open');});});
+  // Aparición al hacer scroll (opcional, cada sitio define .vis)
+  var rv=document.querySelectorAll('[data-in]');
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{threshold:.15});
+    rv.forEach(function(el){io.observe(el);});
+  } else rv.forEach(function(el){el.classList.add('vis');});
+  // Formularios -> mensaje de WhatsApp
+  document.querySelectorAll('form[data-wa]').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var err=f.querySelector('[data-err]'),ok=f.querySelector('[data-ok]'),falta=[],l=[f.dataset.intro||'Hola'];
+      f.querySelectorAll('[data-k]').forEach(function(el){
+        if((el.type==='radio'||el.type==='checkbox')&&!el.checked)return;
+        var v=el.value.trim();
+        if(el.required&&!v)falta.push(el.dataset.k.toLowerCase());
+        if(v)l.push(el.dataset.k+': '+v);
+      });
+      if(falta.length){if(err){err.textContent='Falta completar: '+falta.join(', ')+'.';err.style.display='block';}return;}
+      if(err)err.style.display='none';
+      window.sendWA(f.dataset.wa,l.join('\n'));
+      if(ok)ok.style.display='block';
+    });
+  });
+})();
+window.sendWA=function(w,txt){
+  if(w&&w.indexOf('http')===0){if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(function(){});window.open(w,'_blank','noopener');}
+  else if(w){window.open('https://wa.me/'+w+'?text='+encodeURIComponent(txt),'_blank','noopener');}
+};
+
+(function(){
+  var dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  function hm(x){var h=Math.floor(x),m=Math.round((x-h)*60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');}
+  var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Guayaquil'}));
+  var d=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+  document.querySelectorAll('[data-horario]').forEach(function(el){
+    var p=el.dataset.horario.split(','); // lun..dom
+    function rango(dd){var r=p[(dd+6)%7];if(!r||r==='-')return null;var a=r.split('-').map(Number);return a;}
+    var est=el.querySelector('.estado');if(!est)return;
+    var r=rango(d),ab=r&&h>=r[0]&&h<r[1];
+    el.classList.toggle('abierto',!!ab);
+    if(ab){est.textContent='Abierto ahora · cierra a las '+hm(r[1]);return;}
+    if(r&&h<r[0]){est.textContent='Cerrado · abre hoy a las '+hm(r[0]);return;}
+    for(var i=1;i<8;i++){var dd=(d+i)%7,rr=rango(dd);if(rr){est.textContent='Cerrado · abre el '+(i===1?'mañana':dias[dd])+' a las '+hm(rr[0]);return;}}
+  });
+})();
+(function(){var D={"cogote": {"n": "Cogote", "d": "Cuello de la res, con mucho colágeno.", "j": "Lo cocinamos lento hasta que se deshace: ideal para guisos y para el arroz de los domingos."}, "aguja": {"n": "Aguja", "d": "Corte veteado de la parte alta del lomo delantero.", "j": "A la parrilla queda jugosa y con sabor intenso. Pídela en la parrillada familiar."}, "brazo": {"n": "Brazo", "d": "Paleta de la res, firme y magra.", "j": "Va en cortes finos, marinada con ajo y comino."}, "pecho": {"n": "Pecho", "d": "Parte baja delantera, con capas de grasa.", "j": "Al carbón lento se vuelve suave y ahumado."}, "costilla": {"n": "Costilla", "d": "La estrella de la parrilla.", "j": "Se asa con hueso a fuego lento y se termina con la salsa de la casa."}, "lomo": {"n": "Lomo", "d": "El corte más tierno de la res.", "j": "Lomo fino al punto que pidas, con chimichurri a un lado."}, "falda": {"n": "Falda", "d": "Corte largo de la barriga, muy sabroso.", "j": "Marinada y asada rápido a fuego alto, cortada contra la fibra."}, "picana": {"n": "Picaña", "d": "Corte triangular con su capa de grasa.", "j": "Sale en lonjas gruesas con la grasa dorada. Una de las más pedidas."}, "pierna": {"n": "Pierna", "d": "Parte trasera, magra y rendidora.", "j": "En bistec a la plancha de carbón o en churrasco con huevo."}};function sel(k){document.querySelectorAll('.corte').forEach(function(c){c.classList.toggle('sel',c.dataset.c===k)});var d=D[k];
+document.getElementById('cn').textContent=d.n;document.getElementById('cd').textContent=d.d;document.getElementById('cj').textContent=d.j;
+document.getElementById('cp').href='https://wa.me/593988876432?text='+encodeURIComponent('Hola J.R., quiero pedir '+d.n.toLowerCase()+' a la parrilla');}
+document.querySelectorAll('.corte').forEach(function(c){c.addEventListener('click',function(){sel(c.dataset.c)});c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(c.dataset.c)}})});sel('picana');})();</script>
+</body>
+</html>

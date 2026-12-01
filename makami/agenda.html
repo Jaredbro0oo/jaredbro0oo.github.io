@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agendar cita · Makami Medi-Spa</title>
+<meta name="description" content="Centro estético en Mucho Lote, Guayaquil: podología, cosmetología, belleza y nutrición.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{line-height:1.6;font-size:18px}
+img,svg{max-width:100%;display:block}
+h1,h2,h3{overflow-wrap:break-word}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus,#e63);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 24px}
+.demo{font-size:13.5px;text-align:center;padding:7px 16px;background:#1a1a1a;color:#f2f2f2}
+.demo a{color:#fff}
+header.site{position:sticky;top:0;z-index:50}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+header.site nav ul{display:flex;gap:6px;list-style:none;align-items:center}
+header.site nav a{display:inline-block;padding:10px 14px;text-decoration:none;border-radius:999px}
+.menu-btn{display:none;background:none;border:0;width:48px;height:48px;cursor:pointer;border-radius:12px}
+.menu-btn span{display:block;width:24px;height:2.5px;margin:5px auto;background:currentColor;border-radius:2px;transition:transform .2s,opacity .2s}
+body.nav-open .menu-btn span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+body.nav-open .menu-btn span:nth-child(2){opacity:0}
+body.nav-open .menu-btn span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:700;border:2px solid transparent;cursor:pointer;text-align:center}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.grid{display:grid;gap:28px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+section{padding:84px 0}
+.form{display:grid;gap:16px}
+.form label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.form input,.form select,.form textarea{width:100%;min-height:48px;padding:12px 16px;border-radius:14px;border:1.5px solid rgba(0,0,0,.18);background:#fff;color:#222}
+.form .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.form .err{color:#b3261e;font-size:15px;display:none}
+.form .ok{display:none;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.05)}
+footer.site{padding:48px 0 36px;font-size:15px}
+footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+footer.site h4{font-size:16px;margin-bottom:10px}
+footer.site ul{list-style:none}
+footer.site li{margin:6px 0}
+footer.site .cred{margin-top:32px;padding-top:18px;border-top:1px solid rgba(127,127,127,.3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;opacity:.8}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.wa-float svg{width:30px;height:30px}
+@media (max-width:900px){
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:minmax(0,1fr)}
+  footer.site .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  body{font-size:17px}
+  .wrap{padding:0 18px}
+  section{padding:60px 0}
+  .menu-btn{display:block}
+  header.site nav{position:fixed;inset:var(--navtop,110px) 0 auto 0;max-height:0;overflow:hidden;transition:max-height .3s ease}
+  body.nav-open header.site nav{max-height:80vh;overflow:auto}
+  header.site nav ul{flex-direction:column;align-items:stretch;gap:0;padding:10px 18px 20px}
+  header.site nav a{display:block;padding:14px 12px;border-radius:12px}
+  .g2,.g4,.form .row{grid-template-columns:minmax(0,1fr)}
+}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+body{animation:entra .45s ease-out both}
+@keyframes entra{from{opacity:0}to{opacity:1}}
+.familia{padding:26px 0;font-size:15px}
+.familia .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center}
+.familia a{padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:700;border:1.5px solid currentColor}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+:root{--oliva:#5E6236;--olivaOsc:#43462A;--salvia:#E3E7D3;--oro:#C29A42;--hueso:#FAF8F1;--tinta:#2E2F22;--focus:#C29A42}
+body{font-family:"Nunito Sans",system-ui,sans-serif;color:var(--tinta);background:var(--hueso)}
+h1,h2,h3{font-family:"Marcellus",serif;font-weight:400;line-height:1.06}
+header.site{background:var(--hueso);border-bottom:1px solid #e6e2d2}
+header.site nav{background:var(--hueso)}
+.logo{text-decoration:none;display:flex;flex-direction:column;line-height:1}
+.logo span{font-family:"Marcellus";font-size:30px;color:var(--oliva);letter-spacing:.04em}
+.logo small{font-size:12px;color:var(--oro);margin-top:4px;font-weight:700;letter-spacing:.06em}
+header.site nav a{font-weight:600;color:var(--olivaOsc)}
+header.site nav a[aria-current]{background:var(--salvia)}
+.btn.main{background:var(--oliva);color:#fff}
+.btn.main:hover{background:var(--olivaOsc)}
+.btn.alt{border-color:var(--oliva);color:var(--oliva)}
+.hero{position:relative;padding-top:80px;padding-bottom:70px;overflow:hidden}
+.hero h1{font-size:clamp(48px,7vw,96px);color:var(--olivaOsc);max-width:13ch}
+.hero p{font-size:21px;max-width:40ch;margin:24px 0 32px}
+.piedras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:56px}
+.piedra{background:#fff;border:1px solid #e6e2d2;padding:28px 22px;text-decoration:none;display:flex;flex-direction:column;gap:10px;border-radius:46% 54% 40% 60% / 38% 40% 60% 62%;min-height:210px;justify-content:center;align-items:center;text-align:center;transition:background .2s}
+.piedra:nth-child(2){border-radius:58% 42% 55% 45% / 45% 55% 45% 55%}
+.piedra:nth-child(3){border-radius:42% 58% 48% 52% / 55% 40% 60% 45%}
+.piedra:nth-child(4){border-radius:55% 45% 40% 60% / 40% 60% 40% 60%}
+.piedra:hover{background:var(--salvia)}
+.piedra svg{width:46px;height:46px;stroke:var(--oro);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.piedra h3{font-size:24px;color:var(--oliva)}
+.hoja{position:absolute;right:-60px;top:20px;width:min(42vw,460px);opacity:.16;z-index:-1}
+.franja{background:var(--oliva);color:#F4F1E4}
+.franja .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.franja h2{font-size:clamp(34px,4.6vw,56px)}
+.franja p{color:#dcdcc5}
+.titulo{font-size:clamp(42px,6vw,78px);color:var(--olivaOsc);margin-bottom:14px}
+.sub{font-size:20px;max-width:50ch;margin-bottom:42px}
+.serv{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center;padding:44px 0;border-top:1px solid #e6e2d2}
+.serv .marco{aspect-ratio:4/3;border-radius:40px;background:var(--salvia);display:grid;place-items:center}
+.serv .marco svg{width:30%;stroke:var(--oliva);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.serv h2{font-size:42px;color:var(--oliva)}
+.serv .lema{color:var(--oro);font-weight:700;margin:6px 0 12px}
+.panel{background:#fff;border:1px solid #e6e2d2;border-radius:32px;padding:36px}
+.tipos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tipos label{margin:0;cursor:pointer;position:relative}
+.tipos input{position:absolute;opacity:0;width:1px;height:1px}
+.tipos span{display:block;padding:14px;border:1.5px solid #ddd8c4;border-radius:16px;text-align:center;font-weight:600;background:#fff}
+.tipos input:checked+span{background:var(--salvia);border-color:var(--oliva);color:var(--olivaOsc)}
+.tipos input:focus-visible+span{outline:3px solid var(--oro);outline-offset:2px}
+footer.site{background:var(--olivaOsc);color:#e3e2cf}
+footer.site h4{color:var(--oro)}
+@media (max-width:900px){.piedras{grid-template-columns:repeat(2,minmax(0,1fr))}.franja .wrap,.serv{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:420px){.piedra{min-height:170px;padding:20px 14px}.piedra h3{font-size:20px}.panel{padding:24px}}
+</style>
+</head>
+<body class="p-agenda">
+<div class="demo" role="note">Página de muestra · Propuesta de diseño para Makami Medi-Spa, hecha por Jaredbro0o. No es la página oficial.</div>
+<header class="site"><div class="wrap bar">
+<a class="logo" href="index.html"><span>Makami</span><small>Medi-Spa · Podología estética</small></a>
+<button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+<nav id="nav" aria-label="Principal"><ul><li><a href="index.html">Inicio</a></li><li><a href="servicios.html">Servicios</a></li><li><a href="agenda.html" aria-current="page">Agendar cita</a></li><li><a href="contacto.html">Contacto</a></li></ul></nav>
+</div></header>
+<main>
+
+<section><div class="wrap" style="max-width:760px">
+  <h1 class="titulo">Agenda tu cita</h1>
+  <p class="sub">Elige el servicio y el día. Te confirmamos la hora por WhatsApp.</p>
+  <form class="form panel" data-wa="593985575670" data-intro="Hola Makami, quisiera agendar una cita" novalidate>
+    <fieldset style="border:0"><legend style="font-weight:700;font-size:15px;margin-bottom:8px">Servicio</legend>
+      <div class="tipos"><label><input type="radio" name="s" value="Podología" data-k="Servicio" data-key="podologia" checked><span>Podología</span></label><label><input type="radio" name="s" value="Cosmetología" data-k="Servicio" data-key="cosmetologia"><span>Cosmetología</span></label><label><input type="radio" name="s" value="Belleza" data-k="Servicio" data-key="belleza"><span>Belleza</span></label><label><input type="radio" name="s" value="Nutrición" data-k="Servicio" data-key="nutricion"><span>Nutrición</span></label></div>
+    </fieldset>
+    <div><label for="n">Nombre</label><input id="n" data-k="Nombre" required autocomplete="name"></div>
+    <div class="row"><div><label for="f">Día</label><input id="f" type="date" data-k="Día" required></div>
+    <div><label for="h">Horario</label><select id="h" data-k="Horario"><option>Mañana</option><option>Tarde</option></select></div></div>
+    <p class="err" role="alert"></p>
+    <button class="btn main" type="submit">Enviar por WhatsApp</button>
+    <div class="ok" role="status">Listo, se abrió WhatsApp con tu cita. Te confirmamos la hora en breve.</div>
+  </form>
+</div></section>
+
+</main>
+
+<footer class="site"><div class="wrap">
+<div class="cols">
+<div><p style="font-family:Marcellus;font-size:30px;color:#fff">Makami</p><p>Centro estético de belleza, podología, nutrición y cosmetología.</p></div>
+<div><h4>Visítanos</h4><p>Mucho Lote, Guayaquil.</p></div>
+<div><h4>Contacto</h4><ul><li><a href="https://wa.me/593985575670" target="_blank" rel="noopener">WhatsApp 098 557 5670</a></li><li><a href="https://www.instagram.com/makami_spa/" target="_blank" rel="noopener">Instagram @makami_spa</a></li></ul></div>
+</div>
+<div class="cred"><span>© Makami Medi-Spa</span><span>Propuesta de diseño por Jaredbro0o</span></div>
+</div></footer>
+<a class="wa-float" href="https://wa.me/593985575670?text=Hola%20Makami%2C%20quisiera%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></a>
+<script>
+(function(){
+  var b=document.querySelector('.menu-btn');
+  function setTop(){var h=document.querySelector('header.site');if(h)document.documentElement.style.setProperty('--navtop',h.getBoundingClientRect().bottom+'px');}
+  if(b){b.addEventListener('click',function(){setTop();var o=document.body.classList.toggle('nav-open');b.setAttribute('aria-expanded',o);});
+    document.querySelectorAll('header.site nav a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('nav-open');b.setAttribute('aria-expanded','false');});});}
+  // Animación al hacer scroll
+  var rv=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    rv.forEach(function(el){io.observe(el);});
+  } else rv.forEach(function(el){el.classList.add('in');});
+  // Formularios que arman un mensaje de WhatsApp
+  document.querySelectorAll('form[data-wa]').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var err=f.querySelector('.err'),ok=f.querySelector('.ok'),falta=[],lineas=[f.dataset.intro||'Hola'];
+      f.querySelectorAll('[data-k]').forEach(function(el){
+        var v=(el.type==='radio')?(el.checked?el.value:null):el.value.trim();
+        if(el.type==='radio'&&!el.checked)return;
+        if(el.required&&!v)falta.push(el.dataset.k.toLowerCase());
+        if(v)lineas.push(el.dataset.k+': '+v);
+      });
+      if(falta.length){err.textContent='Falta: '+falta.join(', ')+'.';err.style.display='block';return;}
+      err.style.display='none';
+      if(f.dataset.wa){window.open('https://wa.me/'+f.dataset.wa+'?text='+encodeURIComponent(lineas.join('\n')),'_blank','noopener');}
+      else if(navigator.clipboard){navigator.clipboard.writeText(lineas.join('\n')).catch(function(){});}
+      if(ok)ok.style.display='block';
+    });
+  });
+})();
+(function(){var k=new URLSearchParams(location.search).get('s');if(!k)return;var o=document.querySelector('input[data-key="'+k+'"]');if(o)o.checked=true;})();</script>
+</body>
+</html>

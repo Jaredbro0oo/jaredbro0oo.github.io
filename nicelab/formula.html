@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crea tu fórmula · Nice Lab</title>
+<meta name="description" content="Crea tu helado de nitrógeno: formato, sabores y topping, y pídelo por delivery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html,body{overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--focus,#f60);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.demo-note{font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:7px 14px;background:#111;color:#eee;position:relative;z-index:200}
+[data-err]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+
+/* VOICE: científico loco y juguetón, con humo y colores
+   IDEA: un laboratorio donde el helado se congela a −196 °C con nitrógeno líquido
+   PICTURE: matraz que vierte nitrógeno sobre un bol y la niebla que se derrama
+   COLOUR and TYPE: tinta violeta, morado Nice Lab, menta, rosa chicle, amarillo; Unbounded, Space Grotesk
+   LAYOUT: papel cuadriculado de cuaderno de laboratorio, tablas periódicas y fichas de fórmula */
+:root{--ti:#1B1033;--mo:#6B2FD6;--li:#B79CFF;--me:#5FF2C3;--rs:#FF6FB5;--am:#FFE45E;--hi:#F4F1FF;--focus:#5FF2C3}
+body{font:17px/1.6 "Space Grotesk",system-ui,sans-serif;background:var(--hi);color:var(--ti)}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;font-weight:900;line-height:1.02}
+.w{max-width:1180px;margin:0 auto;padding:0 22px}
+.cuad{background-image:linear-gradient(rgba(107,47,214,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(107,47,214,.09) 1px,transparent 1px);background-size:28px 28px}
+.oscuro{background:var(--ti);color:var(--hi);background-image:linear-gradient(rgba(183,156,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(183,156,255,.08) 1px,transparent 1px);background-size:28px 28px}
+.top{position:sticky;top:0;z-index:50;background:var(--ti);color:var(--hi)}
+.top .w{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .el{width:46px;height:46px;border:2.5px solid var(--me);border-radius:8px;display:grid;place-items:center;font:700 19px Unbounded,sans-serif;color:var(--me);position:relative}
+.logo .el::before{content:"7";position:absolute;top:1px;left:4px;font:500 9px "Space Grotesk",sans-serif}
+.logo b{font:900 22px Unbounded,sans-serif;letter-spacing:-.01em}
+.nav{display:flex;gap:4px;align-items:center}
+.nav a{text-decoration:none;font-weight:700;padding:10px 14px;border-radius:999px}
+.nav a[aria-current]{background:var(--mo)}
+.nav a.dl{background:var(--me);color:var(--ti);margin-left:6px}
+.hb{display:none;width:48px;height:48px;border:0;background:var(--mo);border-radius:12px}
+.hb i{display:block;width:20px;height:2.5px;background:#fff;margin:4px auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 26px;border-radius:999px;text-decoration:none;font:700 17px "Space Grotesk",sans-serif;border:2.5px solid var(--ti);cursor:pointer;box-shadow:0 5px 0 var(--ti);transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ti)}
+.btn.m{background:var(--me);color:var(--ti)}.btn.r{background:var(--rs);color:var(--ti)}.btn.p{background:var(--mo);color:#fff}.btn.b{background:#fff;color:var(--ti)}
+.oscuro .btn{border-color:#000;box-shadow:0 5px 0 #000}
+.btn svg{width:22px;height:22px}
+/* hero */
+.hero{padding:50px 0 40px;overflow:hidden}
+.hero .g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:center}
+.hero .k{display:inline-block;font-weight:700;background:var(--mo);padding:6px 14px;border-radius:999px;font-size:15px}
+.hero h1{font-size:clamp(50px,7.4vw,104px);margin:14px 0 6px;letter-spacing:-.02em}
+.hero h1 span{color:var(--me);display:block}
+.hero p{font-size:20px;max-width:38ch;color:#d9d0f5;margin:12px 0 26px}
+.hero .bt{display:flex;gap:14px;flex-wrap:wrap}
+.lab{width:100%}
+.nb{animation:nb 5s ease-in-out infinite alternate}.nb.n1{animation-delay:-1.2s}.nb.n2{animation-delay:-2.4s}.nb.n3{animation-delay:-3.6s}
+@keyframes nb{from{transform:translate(-14px,6px);opacity:.35}to{transform:translate(16px,-18px);opacity:.85}}
+.matraz{animation:vierte 4s ease-in-out infinite alternate;transform-origin:220px 120px}
+@keyframes vierte{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.chorro{stroke-dasharray:12 10;animation:chorro .6s linear infinite}
+@keyframes chorro{to{stroke-dashoffset:-22}}
+.mol{animation:mol 6s ease-in-out infinite alternate}
+@keyframes mol{to{transform:translateY(-14px) rotate(10deg)}}
+.bola{animation:bola 2.6s ease-in-out infinite alternate}
+@keyframes bola{to{transform:translateY(-6px)}}
+/* cómo funciona */
+.como{padding:90px 0}
+.tit{font-size:clamp(38px,5vw,66px);letter-spacing:-.02em}
+.sub{font-size:19px;max-width:56ch;margin:12px 0 40px}
+.pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:p}
+.paso{background:#fff;border:2.5px solid var(--ti);border-radius:24px;padding:28px;box-shadow:6px 6px 0 var(--ti)}
+.paso::before{counter-increment:p;content:"Paso " counter(p);display:inline-block;font:700 14px "Space Grotesk",sans-serif;background:var(--am);border:2px solid var(--ti);border-radius:999px;padding:4px 12px;margin-bottom:14px}
+.paso h3{font-size:26px;margin-bottom:8px}
+.paso b{color:var(--mo)}
+/* formatos */
+.fmt{padding:90px 0}
+.fmts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.fm{background:var(--li);border-radius:28px;padding:16px 16px 22px;text-align:center;border:2.5px solid var(--ti)}
+.fm:nth-child(2){background:#ffc4e1}.fm:nth-child(3){background:#c9fbe9}.fm:nth-child(4){background:#fff2a8}
+.pv{aspect-ratio:300/360}
+.fm h3{font-size:clamp(15px,1.8vw,22px);margin-top:4px;overflow-wrap:anywhere}
+.fm p{font-size:15px}
+/* fórmula teaser */
+.ft{padding:90px 0}
+.ft .g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.ft h2{font-size:clamp(40px,5.4vw,72px);letter-spacing:-.02em}
+.ft h2 span{color:var(--rs)}
+.ft p{font-size:19px;color:#d9d0f5;margin:14px 0 26px;max-width:44ch}
+/* tabla periódica */
+.tp{padding:90px 0}
+.tabla{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.elem{aspect-ratio:1/1.1;border:2.5px solid var(--ti);border-radius:16px;background:#fff;padding:10px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;cursor:pointer;transition:transform .2s,background .2s;color:var(--ti)}
+.elem small{font-weight:700;font-size:14px}
+.elem b{font:900 clamp(30px,4vw,52px)/1 Unbounded,sans-serif}
+.elem span{font-size:14px;font-weight:700}
+.elem:nth-child(6n+1){background:#e4d9ff}.elem:nth-child(6n+2){background:#ffd6ea}.elem:nth-child(6n+3){background:#d3fbef}.elem:nth-child(6n+4){background:#fff3b3}.elem:nth-child(6n+5){background:#dfe9ff}.elem:nth-child(6n+6){background:#ffe0cc}
+.elem:hover,.elem[aria-pressed=true]{transform:translateY(-6px);box-shadow:0 6px 0 var(--ti)}
+.elem[aria-pressed=true]{background:var(--mo)!important;color:#fff}
+.info{margin-top:20px;background:var(--ti);color:var(--hi);border-radius:24px;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.info h3{font-size:28px;color:var(--me)}
+.info p{color:#d9d0f5}
+/* delivery */
+.del{background:var(--rs);padding:70px 0;border-top:2.5px solid var(--ti);border-bottom:2.5px solid var(--ti)}
+.del .g{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.del h2{font-size:clamp(36px,5vw,64px);letter-spacing:-.02em}
+.pie{padding:44px 0 30px}
+.pie .w{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:28px}
+.pie h4{font:900 18px Unbounded,sans-serif;color:var(--me);margin-bottom:8px}
+.pie li{margin:5px 0}.pie a{color:#fff}
+.pie .cr{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;font-size:14px;color:#b9b0d6}
+.waf{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;border:2.5px solid var(--ti)}
+.waf svg{width:30px;height:30px}
+/* fórmula */
+.fo{padding:44px 0 90px}
+.fo .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.fo h1{font-size:clamp(40px,5.6vw,76px);letter-spacing:-.02em}
+.mesa{position:sticky;top:96px;background:var(--ti);border-radius:30px;padding:24px;color:var(--hi)}
+.mesa .pv{max-width:340px;margin:0 auto}
+.ficha{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;background:var(--hi);color:var(--ti);border-radius:18px;padding:14px;margin-top:12px}
+.ficha .el{width:96px;height:96px;border:3px solid var(--ti);border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;padding:6px 8px;background:var(--me)}
+.ficha .el small{font-weight:700;font-size:12px}.ficha .el b{font:900 34px/1 Unbounded,sans-serif}
+.ficha h3{font-size:20px}.ficha p{font-size:14px}
+.paso2{margin:18px 0}
+.paso2 h2{font:700 15px "Space Grotesk",sans-serif;text-transform:none;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.paso2 h2 i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--mo);color:#fff;display:grid;place-items:center;font-size:14px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops button{min-height:46px;padding:8px 16px;border-radius:999px;border:2px solid var(--ti);background:#fff;font-weight:700;display:inline-flex;gap:8px;align-items:center}
+.ops button i{width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(0,0,0,.25)}
+.ops button[aria-pressed=true]{background:var(--ti);color:#fff}
+.campo{display:block;margin:12px 0}
+.campo span{display:block;font-weight:700;margin-bottom:6px}
+.campo input{width:100%;min-height:52px;border:2px solid var(--ti);border-radius:14px;padding:10px 14px;font-size:16px}
+/* menú */
+.mh{padding:50px 0 20px}
+.mh h1{font-size:clamp(48px,7vw,96px);letter-spacing:-.02em}
+.rack{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;background:#fff;border:2.5px solid var(--ti);border-radius:26px;padding:24px 18px;box-shadow:6px 6px 0 var(--ti)}
+.rack div{text-align:center;font-weight:700;font-size:14px}
+.rack svg{height:150px;margin:0 auto}
+.lst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:30px 0 80px}
+.lst>div{background:#fff;border:2.5px solid var(--ti);border-radius:24px;padding:26px}
+.lst h2{font-size:26px;margin-bottom:10px}
+.lst li{padding:9px 0;border-bottom:2px dashed #ddd3f5;font-weight:500}
+.nota{font-size:14px;opacity:.7}
+@media (max-width:980px){
+ .hb{display:block}
+ .nav{position:fixed;inset:0;background:var(--mo);flex-direction:column;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;z-index:-1}
+ .nav-open .nav{opacity:1;pointer-events:auto}.nav a{font:900 30px Unbounded,sans-serif}
+ .hero .g,.ft .g,.fo .g{grid-template-columns:minmax(0,1fr)}
+ .pasos,.fmts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tabla{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .rack{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .mesa{position:relative;top:0}
+ .pie .w{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){.pasos,.lst{grid-template-columns:minmax(0,1fr)}.fmts{grid-template-columns:repeat(2,minmax(0,1fr))}.tabla{grid-template-columns:repeat(2,minmax(0,1fr))}.rack svg{height:110px}}
+</style>
+</head>
+<body class=" pg-formula">
+<div class="demo-note" role="note">Página de muestra · Propuesta de diseño para Nice Lab, hecha por Jaredbro0o. No es la página oficial.</div>
+<header class="top"><div class="w"><a class="logo" href="index.html" aria-label="Nice Lab, inicio"><span class="el">Nl</span><b>Nice Lab</b></a>
+<button class="hb" data-navbtn aria-label="Abrir menú" aria-expanded="false"><i></i><i></i><i></i></button>
+<nav class="nav" data-navlinks aria-label="Principal"><a href="index.html">Inicio</a><a href="menu.html">Nice menú</a><a href="formula.html" aria-current=page>Crea tu fórmula</a><a href="locales.html">Locales</a><a class="dl" href="https://wa.me/593958787783?text=Hola%20Nice%20Lab%2C%20quiero%20pedir%20a%20domicilio" target="_blank" rel="noopener">Delivery</a></nav></div></header><main class="fo cuad"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="nVid" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".4" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient>
+<radialGradient id="nNiebla" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="nMetal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c93b8"/><stop offset=".45" stop-color="#f4f1ff"/><stop offset="1" stop-color="#7d7399"/></linearGradient>
+<linearGradient id="nWaffle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c06a"/><stop offset="1" stop-color="#c98a2e"/></linearGradient>
+<linearGradient id="nBrownie" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3022"/><stop offset="1" stop-color="#2e160e"/></linearGradient>
+<filter id="nBlur"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="nSom" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#1B1033" flood-opacity=".35"/></filter>
+</defs></svg><div class="w"><div class="g"><div class="mesa"><div class="pv" id="pv"></div>
+<div class="ficha"><div class="el"><small id="fn">42</small><b id="fs">Nl</b></div><div><h3 id="ft">Fórmula sin nombre</h3><p id="fd"></p></div></div></div>
+<div><h1>Crea tu fórmula</h1><p style="font-size:19px;margin-top:8px">Cuatro pasos y tu helado está listo para el laboratorio.</p><div class="paso2"><h2><i>1</i>Formato</h2><div class="ops" data-g="fm"><button type="button" data-v="vaso" data-n="Vaso" aria-pressed="true">Vaso</button><button type="button" data-v="nitrowaffle" data-n="Nitrowaffle" aria-pressed="false">Nitrowaffle</button><button type="button" data-v="bubble" data-n="Bubble waffle" aria-pressed="false">Bubble waffle</button><button type="button" data-v="brownice" data-n="Brownice" aria-pressed="false">Brownice</button></div></div><div class="paso2"><h2><i>2</i>Primer sabor</h2><div class="ops" data-g="c1"><button type="button" data-v="#f8ecc2" data-n="Vainilla" aria-pressed="false"><i style=background:#f8ecc2></i>Vainilla</button><button type="button" data-v="#6b3a22" data-n="Chocolate" aria-pressed="false"><i style=background:#6b3a22></i>Chocolate</button><button type="button" data-v="#ff8fb1" data-n="Fresa" aria-pressed="false"><i style=background:#ff8fb1></i>Fresa</button><button type="button" data-v="#cfc8c0" data-n="Oreo" aria-pressed="false"><i style=background:#cfc8c0></i>Oreo</button><button type="button" data-v="#ffd23f" data-n="Maracuyá" aria-pressed="false"><i style=background:#ffd23f></i>Maracuyá</button><button type="button" data-v="#7a2f8f" data-n="Mora" aria-pressed="false"><i style=background:#7a2f8f></i>Mora</button><button type="button" data-v="#a9d18e" data-n="Pistacho" aria-pressed="false"><i style=background:#a9d18e></i>Pistacho</button><button type="button" data-v="#8a5230" data-n="Nutella" aria-pressed="false"><i style=background:#8a5230></i>Nutella</button></div></div><div class="paso2"><h2><i>3</i>Segundo sabor</h2><div class="ops" data-g="c2"><button type="button" data-v="#f8ecc2" data-n="Vainilla" aria-pressed="false"><i style=background:#f8ecc2></i>Vainilla</button><button type="button" data-v="#6b3a22" data-n="Chocolate" aria-pressed="false"><i style=background:#6b3a22></i>Chocolate</button><button type="button" data-v="#ff8fb1" data-n="Fresa" aria-pressed="true"><i style=background:#ff8fb1></i>Fresa</button><button type="button" data-v="#cfc8c0" data-n="Oreo" aria-pressed="false"><i style=background:#cfc8c0></i>Oreo</button><button type="button" data-v="#ffd23f" data-n="Maracuyá" aria-pressed="false"><i style=background:#ffd23f></i>Maracuyá</button><button type="button" data-v="#7a2f8f" data-n="Mora" aria-pressed="false"><i style=background:#7a2f8f></i>Mora</button><button type="button" data-v="#a9d18e" data-n="Pistacho" aria-pressed="false"><i style=background:#a9d18e></i>Pistacho</button><button type="button" data-v="#8a5230" data-n="Nutella" aria-pressed="false"><i style=background:#8a5230></i>Nutella</button></div></div><div class="paso2"><h2><i>4</i>Topping</h2><div class="ops" data-g="tp"><button type="button" data-v="chispas" data-n="Chispas de colores" aria-pressed="true">Chispas de colores</button><button type="button" data-v="salsa" data-n="Salsa de chocolate" aria-pressed="false">Salsa de chocolate</button><button type="button" data-v="galleta" data-n="Galleta triturada" aria-pressed="false">Galleta triturada</button><button type="button" data-v="frutas" data-n="Frutas" aria-pressed="false">Frutas</button><button type="button" data-v="malvas" data-n="Marshmallows" aria-pressed="false">Marshmallows</button></div></div>
+<label class="campo"><span>Nombre de tu fórmula</span><input id="nm" maxlength="24" placeholder="Ej: Explosión morada"></label>
+<a class="btn p" id="pide" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg> Pedir mi fórmula</a>
+<p class="nota" style="margin-top:14px">Sabores y toppings de ejemplo para la propuesta. Nice Lab confirma disponibilidad en cada local.</p></div></div></div></main><footer class="pie oscuro"><div class="w"><div><a class="logo" href="index.html"><span class="el">Nl</span><b>Nice Lab</b></a><p style="margin-top:10px;color:#d9d0f5">Helados de nitrógeno con muchos sabores y locura infinita. Guayaquil.</p></div>
+<div><h4>Locales</h4><ul><li>Urdesa · Guayarte · Vía a la Costa</li><li>Navona · Villa Club · Sur</li><li><a href="locales.html">Ver todos</a></li></ul></div>
+<div><h4>Síguenos</h4><ul><li><a href="https://www.instagram.com/nice.lab/" target="_blank" rel="noopener">Instagram @nice.lab</a></li><li><a href="https://www.tiktok.com/@nice.lab" target="_blank" rel="noopener">TikTok @nice.lab</a></li><li><a href="https://wa.me/593958787783?text=Hola%20Nice%20Lab" target="_blank" rel="noopener">Delivery 095 878 7783</a></li></ul></div>
+<div class="cr"><span>© Nice Lab</span><span>Propuesta de diseño por Jaredbro0o</span></div></div></footer>
+<a class="waf" href="https://wa.me/593958787783?text=Hola%20Nice%20Lab%2C%20quiero%20pedir%20a%20domicilio" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></a>
+<script>
+(function(){
+  // Menú móvil: botón con [data-navbtn] alterna la clase nav-open en <body>
+  document.querySelectorAll('[data-navbtn]').forEach(function(b){
+    b.addEventListener('click',function(){var o=document.body.classList.toggle('nav-open');b.setAttribute('aria-expanded',o);});
+  });
+  document.querySelectorAll('[data-navlinks] a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('nav-open');});});
+  // Aparición al hacer scroll (opcional, cada sitio define .vis)
+  var rv=document.querySelectorAll('[data-in]');
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{threshold:.15});
+    rv.forEach(function(el){io.observe(el);});
+  } else rv.forEach(function(el){el.classList.add('vis');});
+  // Formularios -> mensaje de WhatsApp
+  document.querySelectorAll('form[data-wa]').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var err=f.querySelector('[data-err]'),ok=f.querySelector('[data-ok]'),falta=[],l=[f.dataset.intro||'Hola'];
+      f.querySelectorAll('[data-k]').forEach(function(el){
+        if((el.type==='radio'||el.type==='checkbox')&&!el.checked)return;
+        var v=el.value.trim();
+        if(el.required&&!v)falta.push(el.dataset.k.toLowerCase());
+        if(v)l.push(el.dataset.k+': '+v);
+      });
+      if(falta.length){if(err){err.textContent='Falta completar: '+falta.join(', ')+'.';err.style.display='block';}return;}
+      if(err)err.style.display='none';
+      window.sendWA(f.dataset.wa,l.join('\n'));
+      if(ok)ok.style.display='block';
+    });
+  });
+})();
+window.sendWA=function(w,txt){
+  if(w&&w.indexOf('http')===0){if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(function(){});window.open(w,'_blank','noopener');}
+  else if(w){window.open('https://wa.me/'+w+'?text='+encodeURIComponent(txt),'_blank','noopener');}
+};
+
+(function(){
+  var dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  function hm(x){var h=Math.floor(x),m=Math.round((x-h)*60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');}
+  var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Guayaquil'}));
+  var d=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+  document.querySelectorAll('[data-horario]').forEach(function(el){
+    var p=el.dataset.horario.split(','); // lun..dom
+    function rango(dd){var r=p[(dd+6)%7];if(!r||r==='-')return null;var a=r.split('-').map(Number);return a;}
+    var est=el.querySelector('.estado');if(!est)return;
+    var r=rango(d),ab=r&&h>=r[0]&&h<r[1];
+    el.classList.toggle('abierto',!!ab);
+    if(ab){est.textContent='Abierto ahora · cierra a las '+hm(r[1]);return;}
+    if(r&&h<r[0]){est.textContent='Cerrado · abre hoy a las '+hm(r[0]);return;}
+    for(var i=1;i<8;i++){var dd=(d+i)%7,rr=rango(dd);if(rr){est.textContent='Cerrado · abre el '+(i===1?'mañana':dias[dd])+' a las '+hm(rr[0]);return;}}
+  });
+})();
+
+function bolas(c1,c2,cx,cy,s){return '<g transform="translate('+cx+' '+cy+') scale('+s+')"><circle cx="-26" cy="6" r="40" fill="'+c1+'"/><circle cx="28" cy="4" r="38" fill="'+c2+'"/><circle cx="0" cy="-26" r="40" fill="'+c1+'"/><ellipse cx="-14" cy="-44" rx="14" ry="7" fill="#fff" opacity=".45"/><path d="M-60 24 C-40 40 40 40 62 22" stroke="'+c2+'" stroke-width="10" fill="none" stroke-linecap="round"/></g>'}
+function capaTop(t,cx,cy){var o='',i,c=['#fff','#FFE45E','#6B2FD6','#FF6FB5','#5FF2C3'];
+if(t==='chispas'){for(i=0;i<26;i++)o+='<rect x="'+(cx-50+((i*37)%100))+'" y="'+(cy-70+((i*53)%70))+'" width="10" height="3.5" rx="1.7" fill="'+c[i%5]+'" transform="rotate('+(i*47%180)+' '+(cx-45+((i*37)%100))+' '+(cy-68+((i*53)%70))+')"/>';}
+if(t==='salsa'){o='<path d="M'+(cx-58)+' '+(cy-40)+' C'+(cx-30)+' '+(cy-80)+' '+(cx+20)+' '+(cy-80)+' '+(cx+56)+' '+(cy-40)+' v16 a6 6 0 0 1 -12 0 v-6 C'+(cx+20)+' '+(cy-60)+' '+(cx-20)+' '+(cy-60)+' '+(cx-40)+' '+(cy-30)+' v20 a6 6 0 0 1 -12 0Z" fill="#3b1f14"/>';}
+if(t==='galleta'){for(i=0;i<16;i++)o+='<path d="M'+(cx-50+((i*29)%100))+' '+(cy-66+((i*41)%60))+' l8 -3 l5 6 l-7 5z" fill="'+(i%2?'#2b2420':'#f4efe6')+'"/>';}
+if(t==='frutas'){o='<g><circle cx="'+(cx-30)+'" cy="'+(cy-62)+'" r="11" fill="#d7263d"/><circle cx="'+(cx+4)+'" cy="'+(cy-78)+'" r="9" fill="#3a2a6a"/><circle cx="'+(cx+30)+'" cy="'+(cy-58)+'" r="10" fill="#7cb342"/><circle cx="'+(cx+30)+'" cy="'+(cy-58)+'" r="6" fill="#c5e1a5"/></g>';}
+if(t==='malvas'){for(i=0;i<7;i++)o+='<rect x="'+(cx-50+i*15)+'" y="'+(cy-70+((i*23)%40))+'" width="14" height="12" rx="4" fill="'+(i%2?'#fff':'#ffc4e1')+'"/>';}
+return o}
+function producto(fm,c1,c2,tp){var b='',y=150;
+if(fm==='vaso'){b='<path d="M70 190 H230 L214 330 H86Z" fill="#fff"/><path d="M70 190 H230 L226 220 H74Z" fill="#6B2FD6"/><text x="150" y="276" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="22" fill="#6B2FD6">NL</text>';y=170;}
+if(fm==='nitrowaffle'){b='<path d="M40 230 C40 150 260 150 260 230 L240 300 C200 330 100 330 60 300Z" fill="url(#nWaffle)"/>';for(var i=0;i<6;i++)b+='<path d="M'+(60+i*36)+' 190 L'+(80+i*30)+' 310" stroke="#b5762e" stroke-width="3" opacity=".6"/>';y=190;}
+if(fm==='bubble'){b='<path d="M90 190 L210 190 L170 340 H130Z" fill="url(#nWaffle)"/>';for(var j=0;j<4;j++)for(var k=0;k<3-Math.floor(j/2);k++)b+='<circle cx="'+(122+k*28+j*4)+'" cy="'+(208+j*30)+'" r="12" fill="#f6d08a" stroke="#c98a2e" stroke-width="2"/>';y=165;}
+if(fm==='brownice'){b='<rect x="60" y="210" width="180" height="90" rx="10" fill="url(#nBrownie)"/><rect x="60" y="210" width="180" height="16" rx="8" fill="#6b3a22"/><g fill="#2a120a"><circle cx="90" cy="250" r="5"/><circle cx="150" cy="270" r="6"/><circle cx="200" cy="244" r="5"/></g>';y=180;}
+return '<svg viewBox="0 0 300 360" role="img" aria-label="Tu fórmula de helado">'+""+'<ellipse cx="150" cy="346" rx="110" ry="12" fill="#1B1033" opacity=".25"/><g filter="url(#nSom)">'+b+bolas(c1,c2,150,y,1)+capaTop(tp,150,y)+'</g></svg>'}
+(function(){var st={fm:'vaso',c1:'#B79CFF',c2:'#ff8fb1',tp:'chispas'},nm={fm:'Vaso',c1:'Vainilla',c2:'Fresa',tp:'Chispas de colores'};
+var S=[["Vainilla", "#f8ecc2"], ["Chocolate", "#6b3a22"], ["Fresa", "#ff8fb1"], ["Oreo", "#cfc8c0"], ["Maracuyá", "#ffd23f"], ["Mora", "#7a2f8f"], ["Pistacho", "#a9d18e"], ["Nutella", "#8a5230"]];st.c1=S[0][1];st.c2=S[2][1];nm.c1=S[0][0];nm.c2=S[2][0];
+function h(s){var x=0;for(var i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i))%997;return x;}
+function upd(){document.getElementById('pv').innerHTML=producto(st.fm,st.c1,st.c2,st.tp);var n=document.getElementById('nm').value.trim();
+var d=nm.fm+' · '+nm.c1+' + '+nm.c2+' · '+nm.tp;document.getElementById('fd').textContent=d;document.getElementById('ft').textContent=n||'Fórmula sin nombre';
+var k=h(d+n);document.getElementById('fn').textContent=k;document.getElementById('fs').textContent=(nm.c1[0]+nm.c2[0].toLowerCase());
+document.getElementById('pide').href='https://wa.me/593958787783?text='+encodeURIComponent('Hola Nice Lab, quiero mi fórmula'+(n?' «'+n+'»':'')+': '+d);}
+document.querySelectorAll('.ops').forEach(function(g){g.querySelectorAll('button').forEach(function(b){if(g.dataset.g==='c1')b.setAttribute('aria-pressed',b.dataset.v===st.c1);if(g.dataset.g==='c2')b.setAttribute('aria-pressed',b.dataset.v===st.c2);
+b.onclick=function(){g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});st[g.dataset.g]=b.dataset.v;nm[g.dataset.g]=b.dataset.n;upd();}})});
+document.getElementById('nm').oninput=upd;upd();})();</script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mr Brook Barber Shop &amp; Spa · Urdesa y La Joya</title>
+<meta name="description" content="Mr Brook Barber Shop &amp; Spa: cortes, barba, color, faciales y más en Urdesa y La Joya, Guayaquil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html,body{overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--focus,#f60);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.demo-note{font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:7px 14px;background:#111;color:#eee;position:relative;z-index:200}
+[data-err]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+
+/* VOICE: barbería pirata con humor, segura y canchera
+   IDEA: la bandera pirata del logo, el poste de barbero y un mapa del tesoro donde cada isla es un servicio
+   PICTURE: emblema de calavera barbuda con ancla, poste girando y el mapa de pergamino
+   COLOUR and TYPE: negro, hueso, latón, rojo barbero, azul de mar; Pirata One, Barlow Condensed
+   LAYOUT: bandas negras con detalles de latón, el mapa como pieza central */
+:root{--ng:#0E0E0F;--ng2:#18181a;--hu:#EDE4D3;--la:#C49A4A;--rj:#C1272D;--az:#1C3B4A;--pg:#E8D7B0;--focus:#C49A4A}
+body{font:17px/1.6 Barlow,system-ui,sans-serif;background:var(--ng);color:var(--hu)}
+h1,h2,h3{font-family:"Pirata One",Georgia,serif;font-weight:400;line-height:1.02}
+.w{max-width:1180px;margin:0 auto;padding:0 22px}
+.top{position:sticky;top:0;z-index:50;background:rgba(14,14,15,.94);border-bottom:2px solid var(--la)}
+.top .w{display:flex;align-items:center;justify-content:space-between;min-height:74px;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:44px;height:48px}
+.logo b{font:400 30px/1 "Pirata One",serif}
+.logo small{display:block;font:600 12px "Barlow Condensed",sans-serif;letter-spacing:.24em;color:var(--la)}
+.nav{display:flex;gap:4px;align-items:center}
+.nav a{font:600 18px "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:10px 14px}
+.nav a[aria-current]{color:var(--la);border-bottom:3px solid var(--la)}
+.nav a.rs{background:var(--rj);color:#fff;border-radius:4px;margin-left:6px}
+.hb{display:none;width:48px;height:48px;border:2px solid var(--la);background:transparent;border-radius:4px}
+.hb i{display:block;width:22px;height:2.5px;background:var(--la);margin:4px auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 26px;border-radius:4px;text-decoration:none;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;border:2px solid transparent;cursor:pointer}
+.btn.r{background:var(--rj);color:#fff}.btn.l{background:var(--la);color:var(--ng)}.btn.o{border-color:var(--hu);color:var(--hu);background:transparent}
+.btn svg{width:22px;height:22px}
+/* hero */
+.hero{padding:50px 0 70px;position:relative;overflow:hidden;background:radial-gradient(60% 70% at 72% 50%,rgba(196,154,74,.16),transparent 70%)}
+.hero .g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:30px;align-items:center}
+.hero .k{font:600 16px "Barlow Condensed",sans-serif;letter-spacing:.3em;color:var(--la)}
+.hero h1{font-size:clamp(46px,6.6vw,96px);margin:12px 0 10px;text-wrap:balance}
+.hero h1 span{color:var(--rj)}
+.hero p{font-size:20px;max-width:42ch;color:#cfc6b6;margin-bottom:26px}
+.hero .bt{display:flex;gap:12px;flex-wrap:wrap}
+.hero .der{display:flex;align-items:center;justify-content:center;gap:24px}
+.emblema{width:min(320px,70vw)}
+.ancla{animation:none}
+.poste{display:flex;flex-direction:column;align-items:center;height:340px}
+.poste .tapa{width:46px;height:30px;border-radius:23px 23px 6px 6px;background:linear-gradient(90deg,#8a6526,#f0cf85,#8a6526)}
+.poste .tapa.b{border-radius:6px 6px 23px 23px}
+.poste .vidrio{width:34px;flex:1;border-radius:4px;overflow:hidden;position:relative;box-shadow:inset 6px 0 10px rgba(255,255,255,.4),inset -6px 0 10px rgba(0,0,0,.4)}
+.poste .rayas{position:absolute;left:0;right:0;top:-120px;bottom:0;background:repeating-linear-gradient(-35deg,#C1272D 0 16px,#fff 16px 32px,#1f4fa8 32px 48px,#fff 48px 64px);animation:poste 2.2s linear infinite}
+@keyframes poste{to{transform:translateY(91.5px)}}
+.sig{display:inline-flex;gap:8px;align-items:baseline;margin-top:22px;color:#cfc6b6}
+.sig b{font:400 34px "Pirata One",serif;color:var(--la)}
+/* mapa */
+.tesoro{background:var(--az);padding:90px 0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:14px 14px}
+.tit{font-size:clamp(46px,6vw,84px)}
+.sub{font-size:19px;color:#cfc6b6;max-width:54ch;margin:10px 0 34px}
+.tesoro .g{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:28px;align-items:center}
+.mapa{width:100%;filter:drop-shadow(0 30px 30px rgba(0,0,0,.45))}
+.isla{cursor:pointer}.isla text{font:400 19px "Pirata One",serif;fill:#3a2a14}
+.isla .x{opacity:0;transition:opacity .2s}
+.isla:hover path,.isla:focus path{fill:#e8d28f}
+.isla.sel .x{opacity:1}.isla.sel text{fill:var(--rj)}
+.isla:focus{outline:none}
+.ruta{animation:ruta 30s linear infinite}
+@keyframes ruta{to{stroke-dashoffset:-400}}
+.carta{background:var(--pg);color:#2a1d0c;padding:28px;border-radius:6px;position:relative;box-shadow:0 20px 40px rgba(0,0,0,.4);transform:rotate(1.5deg)}
+.carta::before{content:"";position:absolute;inset:8px;border:2px dashed #6b4a24;border-radius:4px;pointer-events:none}
+.carta small{font:600 14px "Barlow Condensed",sans-serif;letter-spacing:.24em;color:#6b4a24}
+.carta h3{font-size:44px;color:var(--rj)}
+.carta p{margin:8px 0 18px}
+/* estilos */
+.est{padding:90px 0}
+.cabezas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.cb{background:var(--ng2);border:1.5px solid #2c2c2e;border-radius:10px;padding:14px 12px 18px;text-align:center;transition:border-color .2s,transform .2s}
+.cb:hover{border-color:var(--la);transform:translateY(-4px)}
+.cb svg{background:radial-gradient(circle at 50% 40%,#2a2a2e,#141416);border-radius:50%;margin-bottom:10px}
+.cb h3{font-size:28px;color:var(--la)}
+.cb p{font-size:14px;color:#b9b0a1}
+/* sedes */
+.sedes{padding:90px 0;border-top:2px solid #2c2c2e}
+.sds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.sd{border:2px solid var(--la);padding:30px;position:relative;background:var(--ng2)}
+.sd::before,.sd::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--la);border-radius:50%;background:var(--ng)}
+.sd::before{top:-10px;left:-10px}.sd::after{bottom:-10px;right:-10px}
+.sd h3{font-size:50px}
+.sd .estado{display:inline-block;font:600 16px "Barlow Condensed",sans-serif;letter-spacing:.08em;padding:4px 12px;background:#2c2c2e;margin:8px 0}
+.abierto .estado{background:#1f4a2b;color:#c6f2cf}
+.sd table{width:100%;border-collapse:collapse;margin:10px 0 18px;color:#cfc6b6}.sd td{padding:6px 0;border-bottom:1px dashed #3a3a3e}.sd td:last-child{text-align:right;color:var(--hu);font-weight:600}
+.sd .bt{display:flex;gap:10px;flex-wrap:wrap}
+.pie{border-top:2px solid var(--la);padding:40px 0}
+.pie .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;color:#b9b0a1;font-size:14px}
+.pie a{color:var(--hu)}
+.waf{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.waf svg{width:30px;height:30px}
+/* reservar */
+.rv{padding:56px 0 90px}
+.rv .g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
+.rv h1{font-size:clamp(52px,7vw,100px)}
+.form{display:grid;gap:14px;background:var(--pg);color:#2a1d0c;padding:30px;border-radius:6px;position:relative}
+.form::before{content:"";position:absolute;inset:8px;border:2px dashed #6b4a24;pointer-events:none;border-radius:4px}
+.form label{display:block;font:600 16px "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.form input,.form select,.form textarea{width:100%;min-height:52px;border:2px solid #6b4a24;border-radius:4px;padding:10px 14px;background:#fbf4e2;font-size:16px;position:relative}
+.form .dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form [data-err]{color:var(--rj);font-weight:600}.form [data-ok]{display:none;background:#e6efd9;padding:12px;border-radius:4px}
+.form .btn{position:relative}
+.nota{font-size:14px;color:#b9b0a1}
+.sh{padding:56px 0 20px}.sh h1{font-size:clamp(52px,7vw,100px)}
+@media (max-width:980px){
+ .hb{display:block}
+ .nav{position:fixed;inset:0;background:var(--ng);flex-direction:column;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;z-index:-1}
+ .nav-open .nav{opacity:1;pointer-events:auto}.nav a{font-size:34px}
+ .hero .g,.tesoro .g,.rv .g{grid-template-columns:minmax(0,1fr)}
+ .hero .der{order:-1}.poste{height:240px}.emblema{width:min(230px,56vw)}
+ .cabezas{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:620px){.cabezas{grid-template-columns:repeat(2,minmax(0,1fr))}.sds{grid-template-columns:minmax(0,1fr)}.form .dos{grid-template-columns:minmax(0,1fr)}.isla text{font-size:24px}}
+</style>
+</head>
+<body class=" pg-index">
+<div class="demo-note" role="note">Página de muestra · Propuesta de diseño para Mr Brook Barber Shop &amp; Spa, hecha por Jaredbro0o. No es la página oficial.</div>
+<header class="top"><div class="w"><a class="logo" href="index.html" aria-label="Mr Brook, inicio"><svg viewBox="0 0 60 66" aria-hidden="true"><path d="M30 2 V64 M12 10 H48" stroke="#C49A4A" stroke-width="4"/><path d="M14 28 C12 8 48 8 46 28 C46 36 42 40 38 42 V48 H22 V42 C18 40 14 36 14 28Z" fill="#EDE4D3"/><path d="M12 16 C18 4 42 4 48 16Z" fill="#0E0E0F" stroke="#EDE4D3" stroke-width="1.5"/><ellipse cx="23" cy="27" rx="5" ry="6" fill="#0E0E0F"/><ellipse cx="37" cy="27" rx="5" ry="6" fill="#0E0E0F"/><path d="M14 38 C16 54 26 62 30 62 C34 62 44 54 46 38 C40 44 20 44 14 38Z" fill="#EDE4D3" opacity=".9"/></svg><span><b>Mr Brook</b><small>BARBER SHOP &amp; SPA</small></span></a>
+<button class="hb" data-navbtn aria-label="Abrir menú" aria-expanded="false"><i></i><i></i><i></i></button>
+<nav class="nav" data-navlinks aria-label="Principal"><a href="index.html" aria-current=page>Inicio</a><a href="servicios.html">Servicios</a><a href="cortes.html">Cortes</a><a class="rs" href="reservar.html">Reservar</a></nav></div></header><main>
+<section class="hero"><div class="w"><div class="g"><div><p class="k">BARBER SHOP &amp; SPA · GUAYAQUIL</p>
+<h1>Si estás feo y solo, con nosotros <span>únicamente estarás solo.</span></h1>
+<p>Cortes, barba, color y spa para el capitán y para la tripulación. En Urdesa y en La Joya, todos los días.</p>
+<div class="bt"><a class="btn r" href="reservar.html">Agendar mi cita</a><a class="btn o" href="servicios.html">Ver servicios</a></div>
+<div class="sig"><b>+23 mil</b><span>piratas nos siguen en <a href="https://www.instagram.com/mrbrook.bs/" target="_blank" rel="noopener" style="color:inherit">Instagram</a></span></div></div>
+<div class="der"><div class="poste" aria-hidden="true"><i class="tapa"></i><div class="vidrio"><div class="rayas"></div></div><i class="tapa b"></i></div><svg class="emblema" viewBox="0 0 300 320" role="img" aria-label="Emblema pirata de barbería con calavera, barba y ancla"><defs><filter id="mSom" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000" flood-opacity=".45"/></filter>
+<filter id="mPap"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="4" seed="3"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .12  0 0 0 .35 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<linearGradient id="mLaton" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6526"/><stop offset=".5" stop-color="#f0cf85"/><stop offset="1" stop-color="#8a6526"/></linearGradient></defs>
+<g transform="translate(150 150)"><g class="ancla" stroke="url(#mLaton)" stroke-width="12" fill="none" stroke-linecap="round"><path d="M0 -150 V150"/><circle cy="-150" r="18"/><path d="M-60 -110 H60"/><path d="M-120 70 C-110 140 110 140 120 70"/><path d="M-120 70 l-14 22 M-120 70 l24 6 M120 70 l14 22 M120 70 l-24 6"/></g>
+<g filter="url(#mSom)"><path d="M-70 -30 C-74 -100 74 -100 70 -30 C70 0 58 14 46 22 V40 H-46 V22 C-58 14 -70 0 -70 -30Z" fill="#EDE4D3"/>
+<path d="M-74 -64 C-60 -116 60 -116 74 -64 C40 -80 -40 -80 -74 -64Z" fill="#141414"/><path d="M-90 -60 H90" stroke="#141414" stroke-width="12" stroke-linecap="round"/>
+<path d="M-12 -98 l12 -14 l12 14 l-12 10z" fill="#C49A4A"/>
+<ellipse cx="-28" cy="-32" rx="18" ry="20" fill="#141414"/><ellipse cx="28" cy="-32" rx="18" ry="20" fill="#141414"/><path d="M0 -10 l-8 16 h16z" fill="#141414"/>
+<path d="M-62 4 C-60 60 -30 104 0 112 C30 104 60 60 62 4 C40 22 20 26 0 26 C-20 26 -40 22 -62 4Z" fill="#141414"/>
+<path d="M-30 14 C-20 4 -8 6 0 12 C8 6 20 4 30 14 C20 20 10 18 0 16 C-10 18 -20 20 -30 14Z" fill="#EDE4D3"/>
+<path d="M-40 36 q4 14 0 26" stroke="#2c2c2c" stroke-width="2.5" fill="none"/><path d="M-24 46 q4 14 0 26" stroke="#2c2c2c" stroke-width="2.5" fill="none"/><path d="M-8 52 q4 14 0 26" stroke="#2c2c2c" stroke-width="2.5" fill="none"/><path d="M8 52 q4 14 0 26" stroke="#2c2c2c" stroke-width="2.5" fill="none"/><path d="M24 46 q4 14 0 26" stroke="#2c2c2c" stroke-width="2.5" fill="none"/><path d="M40 36 q4 14 0 26" stroke="#2c2c2c" stroke-width="2.5" fill="none"/><path d="M-30 70 q4 14 0 26" stroke="#2c2c2c" stroke-width="2.5" fill="none"/><path d="M-12 80 q4 14 0 26" stroke="#2c2c2c" stroke-width="2.5" fill="none"/><path d="M6 82 q4 14 0 26" stroke="#2c2c2c" stroke-width="2.5" fill="none"/><path d="M22 72 q4 14 0 26" stroke="#2c2c2c" stroke-width="2.5" fill="none"/>
+</g></g></svg></div></div></div></section>
+<section class="tesoro"><div class="w"><h2 class="tit">El mapa del tesoro</h2><p class="sub">Cada isla es un servicio. Toca una y descubre qué te espera en Mr Brook.</p>
+<div class="g"><svg class="mapa" viewBox="0 0 760 560" role="group" aria-label="Mapa del tesoro de servicios. Toca una isla para ver el servicio."><defs><filter id="mSom" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000" flood-opacity=".45"/></filter>
+<filter id="mPap"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="4" seed="3"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .12  0 0 0 .35 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<linearGradient id="mLaton" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6526"/><stop offset=".5" stop-color="#f0cf85"/><stop offset="1" stop-color="#8a6526"/></linearGradient></defs>
+<path d="M14 20 Q190 6 380 18 T746 14 Q754 280 744 546 Q560 556 380 544 T16 548 Q6 280 14 20Z" fill="#e8d7b0"/><path d="M14 20 Q190 6 380 18 T746 14 Q754 280 744 546 Q560 556 380 544 T16 548 Q6 280 14 20Z" fill="#000" filter="url(#mPap)"/>
+<path d="M245 371 q8 -6 16 0 q8 6 16 0" stroke="#7a9aa8" stroke-width="2" fill="none" opacity=".6"/><path d="M72 328 q8 -6 16 0 q8 6 16 0" stroke="#7a9aa8" stroke-width="2" fill="none" opacity=".6"/><path d="M737 278 q8 -6 16 0 q8 6 16 0" stroke="#7a9aa8" stroke-width="2" fill="none" opacity=".6"/><path d="M261 321 q8 -6 16 0 q8 6 16 0" stroke="#7a9aa8" stroke-width="2" fill="none" opacity=".6"/><path d="M33 111 q8 -6 16 0 q8 6 16 0" stroke="#7a9aa8" stroke-width="2" fill="none" opacity=".6"/><path d="M397 135 q8 -6 16 0 q8 6 16 0" stroke="#7a9aa8" stroke-width="2" fill="none" opacity=".6"/><path d="M497 478 q8 -6 16 0 q8 6 16 0" stroke="#7a9aa8" stroke-width="2" fill="none" opacity=".6"/><path d="M380 485 q8 -6 16 0 q8 6 16 0" stroke="#7a9aa8" stroke-width="2" fill="none" opacity=".6"/><path d="M156 408 q8 -6 16 0 q8 6 16 0" stroke="#7a9aa8" stroke-width="2" fill="none" opacity=".6"/><path d="M373 429 q8 -6 16 0 q8 6 16 0" stroke="#7a9aa8" stroke-width="2" fill="none" opacity=".6"/><path d="M252 401 q8 -6 16 0 q8 6 16 0" stroke="#7a9aa8" stroke-width="2" fill="none" opacity=".6"/><path d="M310 362 q8 -6 16 0 q8 6 16 0" stroke="#7a9aa8" stroke-width="2" fill="none" opacity=".6"/><path d="M115 191 q8 -6 16 0 q8 6 16 0" stroke="#7a9aa8" stroke-width="2" fill="none" opacity=".6"/><path d="M156 124 q8 -6 16 0 q8 6 16 0" stroke="#7a9aa8" stroke-width="2" fill="none" opacity=".6"/><path d="M202 365 q8 -6 16 0 q8 6 16 0" stroke="#7a9aa8" stroke-width="2" fill="none" opacity=".6"/><path d="M126 88 q8 -6 16 0 q8 6 16 0" stroke="#7a9aa8" stroke-width="2" fill="none" opacity=".6"/><path d="M579 388 q8 -6 16 0 q8 6 16 0" stroke="#7a9aa8" stroke-width="2" fill="none" opacity=".6"/><path d="M165 372 q8 -6 16 0 q8 6 16 0" stroke="#7a9aa8" stroke-width="2" fill="none" opacity=".6"/><path d="M543 73 q8 -6 16 0 q8 6 16 0" stroke="#7a9aa8" stroke-width="2" fill="none" opacity=".6"/><path d="M493 508 q8 -6 16 0 q8 6 16 0" stroke="#7a9aa8" stroke-width="2" fill="none" opacity=".6"/><path d="M384 255 q8 -6 16 0 q8 6 16 0" stroke="#7a9aa8" stroke-width="2" fill="none" opacity=".6"/><path d="M611 477 q8 -6 16 0 q8 6 16 0" stroke="#7a9aa8" stroke-width="2" fill="none" opacity=".6"/><path d="M604 315 q8 -6 16 0 q8 6 16 0" stroke="#7a9aa8" stroke-width="2" fill="none" opacity=".6"/><path d="M605 322 q8 -6 16 0 q8 6 16 0" stroke="#7a9aa8" stroke-width="2" fill="none" opacity=".6"/><path d="M443 94 q8 -6 16 0 q8 6 16 0" stroke="#7a9aa8" stroke-width="2" fill="none" opacity=".6"/><path d="M475 329 q8 -6 16 0 q8 6 16 0" stroke="#7a9aa8" stroke-width="2" fill="none" opacity=".6"/><path d="M90 90 C150 120 240 80 360 110 S520 120 560 170 S640 300 610 340 S480 280 420 300 S260 360 220 330 S120 400 110 440 S260 500 330 470 S500 520 560 470" stroke="#6b4a24" stroke-width="3" stroke-dasharray="10 9" fill="none" class="ruta"/><g class="isla" data-i="corte" tabindex="0" role="button" aria-label="Isla del Corte"><path d="M201.5 150.0 Q201.3 157.4 200.3 171.7 Q185.4 177.5 175.4 185.0 Q163.6 187.5 143.6 187.3 Q129.8 174.7 127.6 167.4 Q119.1 163.2 119.1 150.0 Q127.3 145.1 128.2 132.9 Q141.7 130.0 147.4 121.2 Q166.9 121.3 175.7 114.3 Q180.7 127.8 191.5 133.0 Q196.4 144.6 201.5 150.0Z" fill="#c9b07a" stroke="#6b4a24" stroke-width="2.5" transform="translate(0 4)" opacity=".5"/><path d="M201.5 150.0 Q201.3 157.4 200.3 171.7 Q185.4 177.5 175.4 185.0 Q163.6 187.5 143.6 187.3 Q129.8 174.7 127.6 167.4 Q119.1 163.2 119.1 150.0 Q127.3 145.1 128.2 132.9 Q141.7 130.0 147.4 121.2 Q166.9 121.3 175.7 114.3 Q180.7 127.8 191.5 133.0 Q196.4 144.6 201.5 150.0Z" fill="#dcc48a" stroke="#6b4a24" stroke-width="2.5"/><g transform="translate(174 140)"><path d="M0 0 C2 -16 0 -28 -4 -36" stroke="#6b4a24" stroke-width="3" fill="none"/><path d="M-4 -36 C-16 -40 -24 -34 -26 -28 M-4 -36 C8 -44 18 -40 20 -32 M-4 -36 C-6 -48 0 -52 6 -50" stroke="#3f6b2a" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+<text x="160" y="212" text-anchor="middle">Isla del Corte</text><g class="x" transform="translate(152 156)"><path d="M-9 -9 L9 9 M9 -9 L-9 9" stroke="#C1272D" stroke-width="5" stroke-linecap="round"/></g></g><g class="isla" data-i="barba" tabindex="0" role="button" aria-label="Bahía de la Barba"><path d="M407.4 110.0 Q402.5 122.7 396.2 129.5 Q380.5 137.2 373.5 140.7 Q359.1 137.2 346.2 141.6 Q332.3 135.3 325.6 128.5 Q320.5 118.8 321.3 110.0 Q320.7 97.3 317.6 87.2 Q326.4 80.2 343.9 73.4 Q357.4 68.9 377.2 70.8 Q385.1 77.9 400.4 88.3 Q398.8 101.0 407.4 110.0Z" fill="#c9b07a" stroke="#6b4a24" stroke-width="2.5" transform="translate(0 4)" opacity=".5"/><path d="M407.4 110.0 Q402.5 122.7 396.2 129.5 Q380.5 137.2 373.5 140.7 Q359.1 137.2 346.2 141.6 Q332.3 135.3 325.6 128.5 Q320.5 118.8 321.3 110.0 Q320.7 97.3 317.6 87.2 Q326.4 80.2 343.9 73.4 Q357.4 68.9 377.2 70.8 Q385.1 77.9 400.4 88.3 Q398.8 101.0 407.4 110.0Z" fill="#dcc48a" stroke="#6b4a24" stroke-width="2.5"/>
+<text x="360" y="172" text-anchor="middle">Bahía de la Barba</text><g class="x" transform="translate(352 116)"><path d="M-9 -9 L9 9 M9 -9 L-9 9" stroke="#C1272D" stroke-width="5" stroke-linecap="round"/></g></g><g class="isla" data-i="ondas" tabindex="0" role="button" aria-label="Arrecife de Rizos"><path d="M615.0 170.0 Q604.3 184.0 595.6 189.2 Q590.2 201.0 575.6 205.5 Q555.8 211.2 543.1 208.5 Q535.0 199.9 529.8 186.2 Q521.0 183.8 520.8 170.0 Q520.6 161.3 517.8 147.3 Q527.3 141.5 543.7 132.8 Q560.4 135.3 575.1 135.6 Q581.9 146.9 592.0 152.8 Q601.6 158.9 615.0 170.0Z" fill="#c9b07a" stroke="#6b4a24" stroke-width="2.5" transform="translate(0 4)" opacity=".5"/><path d="M615.0 170.0 Q604.3 184.0 595.6 189.2 Q590.2 201.0 575.6 205.5 Q555.8 211.2 543.1 208.5 Q535.0 199.9 529.8 186.2 Q521.0 183.8 520.8 170.0 Q520.6 161.3 517.8 147.3 Q527.3 141.5 543.7 132.8 Q560.4 135.3 575.1 135.6 Q581.9 146.9 592.0 152.8 Q601.6 158.9 615.0 170.0Z" fill="#dcc48a" stroke="#6b4a24" stroke-width="2.5"/><g transform="translate(574 160)"><path d="M0 0 C2 -16 0 -28 -4 -36" stroke="#6b4a24" stroke-width="3" fill="none"/><path d="M-4 -36 C-16 -40 -24 -34 -26 -28 M-4 -36 C8 -44 18 -40 20 -32 M-4 -36 C-6 -48 0 -52 6 -50" stroke="#3f6b2a" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+<text x="560" y="232" text-anchor="middle">Arrecife de Rizos</text><g class="x" transform="translate(552 176)"><path d="M-9 -9 L9 9 M9 -9 L-9 9" stroke="#C1272D" stroke-width="5" stroke-linecap="round"/></g></g><g class="isla" data-i="platino" tabindex="0" role="button" aria-label="Puerto Platinado"><path d="M649.6 340.0 Q648.1 345.9 650.2 361.7 Q630.1 370.4 621.9 367.2 Q605.1 365.6 597.4 368.8 Q585.6 363.8 579.4 356.5 Q565.2 347.9 561.0 340.0 Q564.8 333.7 571.8 319.4 Q577.7 311.2 595.5 306.9 Q608.4 316.0 621.5 313.8 Q634.1 316.8 646.4 320.4 Q650.1 327.8 649.6 340.0Z" fill="#c9b07a" stroke="#6b4a24" stroke-width="2.5" transform="translate(0 4)" opacity=".5"/><path d="M649.6 340.0 Q648.1 345.9 650.2 361.7 Q630.1 370.4 621.9 367.2 Q605.1 365.6 597.4 368.8 Q585.6 363.8 579.4 356.5 Q565.2 347.9 561.0 340.0 Q564.8 333.7 571.8 319.4 Q577.7 311.2 595.5 306.9 Q608.4 316.0 621.5 313.8 Q634.1 316.8 646.4 320.4 Q650.1 327.8 649.6 340.0Z" fill="#dcc48a" stroke="#6b4a24" stroke-width="2.5"/>
+<text x="610" y="402" text-anchor="middle">Puerto Platinado</text><g class="x" transform="translate(602 346)"><path d="M-9 -9 L9 9 M9 -9 L-9 9" stroke="#C1272D" stroke-width="5" stroke-linecap="round"/></g></g><g class="isla" data-i="trenzas" tabindex="0" role="button" aria-label="Cabo Trenzas"><path d="M457.1 300.0 Q454.2 307.5 457.4 320.1 Q443.5 327.3 436.7 338.1 Q415.0 335.7 404.3 335.8 Q390.4 330.0 386.4 318.1 Q379.5 303.1 370.3 300.0 Q377.0 284.8 377.2 276.9 Q391.9 274.5 407.2 270.8 Q419.0 266.0 434.8 266.3 Q444.2 269.3 455.1 281.1 Q460.4 285.9 457.1 300.0Z" fill="#c9b07a" stroke="#6b4a24" stroke-width="2.5" transform="translate(0 4)" opacity=".5"/><path d="M457.1 300.0 Q454.2 307.5 457.4 320.1 Q443.5 327.3 436.7 338.1 Q415.0 335.7 404.3 335.8 Q390.4 330.0 386.4 318.1 Q379.5 303.1 370.3 300.0 Q377.0 284.8 377.2 276.9 Q391.9 274.5 407.2 270.8 Q419.0 266.0 434.8 266.3 Q444.2 269.3 455.1 281.1 Q460.4 285.9 457.1 300.0Z" fill="#dcc48a" stroke="#6b4a24" stroke-width="2.5"/>
+<text x="420" y="362" text-anchor="middle">Cabo Trenzas</text><g class="x" transform="translate(412 306)"><path d="M-9 -9 L9 9 M9 -9 L-9 9" stroke="#C1272D" stroke-width="5" stroke-linecap="round"/></g></g><g class="isla" data-i="alisado" tabindex="0" role="button" aria-label="Isla del Alisado"><path d="M272.5 330.0 Q257.2 339.3 252.9 347.7 Q238.6 357.4 233.1 359.8 Q217.6 365.1 206.4 361.0 Q198.7 349.1 190.0 346.2 Q179.6 335.1 181.1 330.0 Q187.4 316.3 184.8 311.1 Q195.2 303.1 206.1 298.3 Q219.4 298.9 236.5 292.3 Q247.4 301.7 265.1 305.8 Q270.8 323.1 272.5 330.0Z" fill="#c9b07a" stroke="#6b4a24" stroke-width="2.5" transform="translate(0 4)" opacity=".5"/><path d="M272.5 330.0 Q257.2 339.3 252.9 347.7 Q238.6 357.4 233.1 359.8 Q217.6 365.1 206.4 361.0 Q198.7 349.1 190.0 346.2 Q179.6 335.1 181.1 330.0 Q187.4 316.3 184.8 311.1 Q195.2 303.1 206.1 298.3 Q219.4 298.9 236.5 292.3 Q247.4 301.7 265.1 305.8 Q270.8 323.1 272.5 330.0Z" fill="#dcc48a" stroke="#6b4a24" stroke-width="2.5"/>
+<text x="220" y="392" text-anchor="middle">Isla del Alisado</text><g class="x" transform="translate(212 336)"><path d="M-9 -9 L9 9 M9 -9 L-9 9" stroke="#C1272D" stroke-width="5" stroke-linecap="round"/></g></g><g class="isla" data-i="facial" tabindex="0" role="button" aria-label="Cayo Facial"><path d="M156.6 440.0 Q159.0 452.2 154.0 463.7 Q136.5 473.2 123.9 471.7 Q107.2 467.7 95.3 473.5 Q77.6 461.7 70.8 461.1 Q66.7 445.8 57.2 440.0 Q64.4 432.7 66.4 416.5 Q88.2 418.3 98.0 412.7 Q109.2 414.1 122.1 412.4 Q139.0 418.6 147.9 419.6 Q149.7 432.9 156.6 440.0Z" fill="#c9b07a" stroke="#6b4a24" stroke-width="2.5" transform="translate(0 4)" opacity=".5"/><path d="M156.6 440.0 Q159.0 452.2 154.0 463.7 Q136.5 473.2 123.9 471.7 Q107.2 467.7 95.3 473.5 Q77.6 461.7 70.8 461.1 Q66.7 445.8 57.2 440.0 Q64.4 432.7 66.4 416.5 Q88.2 418.3 98.0 412.7 Q109.2 414.1 122.1 412.4 Q139.0 418.6 147.9 419.6 Q149.7 432.9 156.6 440.0Z" fill="#dcc48a" stroke="#6b4a24" stroke-width="2.5"/><g transform="translate(124 430)"><path d="M0 0 C2 -16 0 -28 -4 -36" stroke="#6b4a24" stroke-width="3" fill="none"/><path d="M-4 -36 C-16 -40 -24 -34 -26 -28 M-4 -36 C8 -44 18 -40 20 -32 M-4 -36 C-6 -48 0 -52 6 -50" stroke="#3f6b2a" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+<text x="110" y="502" text-anchor="middle">Cayo Facial</text><g class="x" transform="translate(102 446)"><path d="M-9 -9 L9 9 M9 -9 L-9 9" stroke="#C1272D" stroke-width="5" stroke-linecap="round"/></g></g><g class="isla" data-i="cejas" tabindex="0" role="button" aria-label="Faro de Cejas"><path d="M368.6 470.0 Q364.4 484.5 364.3 488.5 Q352.8 503.1 347.2 509.3 Q335.8 504.7 315.9 502.1 Q312.0 498.3 296.3 488.1 Q287.1 476.2 278.3 470.0 Q285.4 465.0 293.4 450.3 Q306.5 443.6 318.7 444.3 Q328.6 443.8 341.4 443.9 Q348.8 448.8 363.6 451.9 Q360.5 464.8 368.6 470.0Z" fill="#c9b07a" stroke="#6b4a24" stroke-width="2.5" transform="translate(0 4)" opacity=".5"/><path d="M368.6 470.0 Q364.4 484.5 364.3 488.5 Q352.8 503.1 347.2 509.3 Q335.8 504.7 315.9 502.1 Q312.0 498.3 296.3 488.1 Q287.1 476.2 278.3 470.0 Q285.4 465.0 293.4 450.3 Q306.5 443.6 318.7 444.3 Q328.6 443.8 341.4 443.9 Q348.8 448.8 363.6 451.9 Q360.5 464.8 368.6 470.0Z" fill="#dcc48a" stroke="#6b4a24" stroke-width="2.5"/>
+<text x="330" y="532" text-anchor="middle">Faro de Cejas</text><g class="x" transform="translate(322 476)"><path d="M-9 -9 L9 9 M9 -9 L-9 9" stroke="#C1272D" stroke-width="5" stroke-linecap="round"/></g></g><g class="isla" data-i="unas" tabindex="0" role="button" aria-label="Islote de Uñas"><path d="M599.9 470.0 Q597.3 477.5 591.1 486.7 Q588.5 489.5 574.8 503.7 Q565.2 497.5 546.9 499.9 Q535.8 492.5 516.6 493.4 Q509.9 481.7 513.9 470.0 Q523.2 456.9 522.3 449.7 Q532.9 442.6 543.7 432.9 Q555.1 437.5 572.6 441.4 Q581.0 444.0 601.2 447.8 Q603.7 457.0 599.9 470.0Z" fill="#c9b07a" stroke="#6b4a24" stroke-width="2.5" transform="translate(0 4)" opacity=".5"/><path d="M599.9 470.0 Q597.3 477.5 591.1 486.7 Q588.5 489.5 574.8 503.7 Q565.2 497.5 546.9 499.9 Q535.8 492.5 516.6 493.4 Q509.9 481.7 513.9 470.0 Q523.2 456.9 522.3 449.7 Q532.9 442.6 543.7 432.9 Q555.1 437.5 572.6 441.4 Q581.0 444.0 601.2 447.8 Q603.7 457.0 599.9 470.0Z" fill="#dcc48a" stroke="#6b4a24" stroke-width="2.5"/>
+<text x="560" y="532" text-anchor="middle">Islote de Uñas</text><g class="x" transform="translate(552 476)"><path d="M-9 -9 L9 9 M9 -9 L-9 9" stroke="#C1272D" stroke-width="5" stroke-linecap="round"/></g></g><g transform="translate(680 90)"><circle r="40" fill="none" stroke="#6b4a24" stroke-width="2"/><path d="M0 -48 L8 0 L0 48 L-8 0Z" fill="#6b4a24"/><path d="M-48 0 L0 -8 L48 0 L0 8Z" fill="#6b4a24" opacity=".7"/><text y="-54" text-anchor="middle" font-family="Pirata One" font-size="18" fill="#6b4a24">N</text></g>
+<g transform="translate(470 60)" font-family="Pirata One" fill="#6b4a24" font-size="22"><text>Mar de Urdesa</text></g></svg><div class="carta" id="ci" aria-live="polite"></div></div></div></section>
+<section class="est"><div class="w"><h2 class="tit">¿Qué corte te queda?</h2><p class="sub">Algunos de los estilos que más salen de nuestras sillas.</p><div class="cabezas"><a class="cb" href="cortes.html" style="text-decoration:none;color:inherit"><svg viewBox="0 0 200 200" role="img" aria-label="Corte fade">
+<path d="M40 200 C44 170 70 160 100 160 C130 160 156 170 160 200Z" fill="#1C3B4A"/><path d="M84 150 H116 V172 C110 178 90 178 84 172Z" fill="#c68a5e"/>
+<ellipse cx="54" cy="100" rx="9" ry="14" fill="#c68a5e"/><ellipse cx="146" cy="100" rx="9" ry="14" fill="#c68a5e"/>
+<path d="M58 80 C56 40 144 40 142 80 C144 130 128 158 100 160 C72 158 56 130 58 80Z" fill="#c68a5e"/>
+<g fill="#1a1410"><ellipse cx="82" cy="98" rx="5" ry="6"/><ellipse cx="118" cy="98" rx="5" ry="6"/></g><path d="M72 86 h18 M110 86 h18" stroke="#1a1410" stroke-width="5" stroke-linecap="round"/>
+<path d="M100 104 v16 h-6" stroke="#9a6440" stroke-width="3" fill="none"/><path d="M62 112 C66 150 86 166 100 168 C114 166 134 150 138 112 C126 124 112 128 100 128 C88 128 74 124 62 112Z" fill="#1a1410"/><path d="M84 124 C92 118 108 118 116 124" stroke="#1a1410" stroke-width="6"/><path d="M90 136 q10 6 20 0" stroke="#7a3a2a" stroke-width="3" fill="none"/><path d="M58 70 C60 30 140 30 142 70 C130 56 70 56 58 70Z" fill="#1a1410"/><path d="M56 72 C56 92 60 100 62 104 M144 72 C144 92 140 100 138 104" stroke="#4a3a30" stroke-width="6" opacity=".45"/></svg><h3>Fade</h3></a><a class="cb" href="cortes.html" style="text-decoration:none;color:inherit"><svg viewBox="0 0 200 200" role="img" aria-label="Corte crop">
+<path d="M40 200 C44 170 70 160 100 160 C130 160 156 170 160 200Z" fill="#1C3B4A"/><path d="M84 150 H116 V172 C110 178 90 178 84 172Z" fill="#c68a5e"/>
+<ellipse cx="54" cy="100" rx="9" ry="14" fill="#c68a5e"/><ellipse cx="146" cy="100" rx="9" ry="14" fill="#c68a5e"/>
+<path d="M58 80 C56 40 144 40 142 80 C144 130 128 158 100 160 C72 158 56 130 58 80Z" fill="#c68a5e"/>
+<g fill="#1a1410"><ellipse cx="82" cy="98" rx="5" ry="6"/><ellipse cx="118" cy="98" rx="5" ry="6"/></g><path d="M72 86 h18 M110 86 h18" stroke="#1a1410" stroke-width="5" stroke-linecap="round"/>
+<path d="M100 104 v16 h-6" stroke="#9a6440" stroke-width="3" fill="none"/><path d="M90 136 q10 6 20 0" stroke="#7a3a2a" stroke-width="3" fill="none"/><path d="M56 74 C54 34 146 34 144 74 C120 62 112 76 96 64 C84 74 72 64 56 74Z" fill="#1a1410"/><path d="M70 46 l4 -8" stroke="#3a2e26" stroke-width="3"/><path d="M82 46 l4 -8" stroke="#3a2e26" stroke-width="3"/><path d="M94 46 l4 -8" stroke="#3a2e26" stroke-width="3"/><path d="M106 46 l4 -8" stroke="#3a2e26" stroke-width="3"/><path d="M118 46 l4 -8" stroke="#3a2e26" stroke-width="3"/><path d="M130 46 l4 -8" stroke="#3a2e26" stroke-width="3"/></svg><h3>Crop texturizado</h3></a><a class="cb" href="cortes.html" style="text-decoration:none;color:inherit"><svg viewBox="0 0 200 200" role="img" aria-label="Corte pompadour">
+<path d="M40 200 C44 170 70 160 100 160 C130 160 156 170 160 200Z" fill="#1C3B4A"/><path d="M84 150 H116 V172 C110 178 90 178 84 172Z" fill="#c68a5e"/>
+<ellipse cx="54" cy="100" rx="9" ry="14" fill="#c68a5e"/><ellipse cx="146" cy="100" rx="9" ry="14" fill="#c68a5e"/>
+<path d="M58 80 C56 40 144 40 142 80 C144 130 128 158 100 160 C72 158 56 130 58 80Z" fill="#c68a5e"/>
+<g fill="#1a1410"><ellipse cx="82" cy="98" rx="5" ry="6"/><ellipse cx="118" cy="98" rx="5" ry="6"/></g><path d="M72 86 h18 M110 86 h18" stroke="#1a1410" stroke-width="5" stroke-linecap="round"/>
+<path d="M100 104 v16 h-6" stroke="#9a6440" stroke-width="3" fill="none"/><path d="M62 112 C66 150 86 166 100 168 C114 166 134 150 138 112 C126 124 112 128 100 128 C88 128 74 124 62 112Z" fill="#1a1410"/><path d="M84 124 C92 118 108 118 116 124" stroke="#1a1410" stroke-width="6"/><path d="M90 136 q10 6 20 0" stroke="#7a3a2a" stroke-width="3" fill="none"/><path d="M56 78 C48 30 90 8 130 18 C150 24 152 44 144 76 C130 56 120 50 100 50 C80 50 66 58 56 78Z" fill="#1a1410"/><path d="M80 26 C100 16 124 18 140 30" stroke="#4a3a30" stroke-width="4" fill="none"/></svg><h3>Pompadour</h3></a><a class="cb" href="cortes.html" style="text-decoration:none;color:inherit"><svg viewBox="0 0 200 200" role="img" aria-label="Corte ondas">
+<path d="M40 200 C44 170 70 160 100 160 C130 160 156 170 160 200Z" fill="#1C3B4A"/><path d="M84 150 H116 V172 C110 178 90 178 84 172Z" fill="#c68a5e"/>
+<ellipse cx="54" cy="100" rx="9" ry="14" fill="#c68a5e"/><ellipse cx="146" cy="100" rx="9" ry="14" fill="#c68a5e"/>
+<path d="M58 80 C56 40 144 40 142 80 C144 130 128 158 100 160 C72 158 56 130 58 80Z" fill="#c68a5e"/>
+<g fill="#1a1410"><ellipse cx="82" cy="98" rx="5" ry="6"/><ellipse cx="118" cy="98" rx="5" ry="6"/></g><path d="M72 86 h18 M110 86 h18" stroke="#1a1410" stroke-width="5" stroke-linecap="round"/>
+<path d="M100 104 v16 h-6" stroke="#9a6440" stroke-width="3" fill="none"/><path d="M90 136 q10 6 20 0" stroke="#7a3a2a" stroke-width="3" fill="none"/><path d="M56 74 C56 36 144 36 144 74 C130 64 70 64 56 74Z" fill="#1a1410"/><path d="M64 50 q6 -6 12 0" stroke="#4a3a30" stroke-width="2.5" fill="none"/><path d="M72 56 q6 -6 12 0" stroke="#4a3a30" stroke-width="2.5" fill="none"/><path d="M80 50 q6 -6 12 0" stroke="#4a3a30" stroke-width="2.5" fill="none"/><path d="M88 56 q6 -6 12 0" stroke="#4a3a30" stroke-width="2.5" fill="none"/><path d="M96 50 q6 -6 12 0" stroke="#4a3a30" stroke-width="2.5" fill="none"/><path d="M104 56 q6 -6 12 0" stroke="#4a3a30" stroke-width="2.5" fill="none"/><path d="M112 50 q6 -6 12 0" stroke="#4a3a30" stroke-width="2.5" fill="none"/><path d="M120 56 q6 -6 12 0" stroke="#4a3a30" stroke-width="2.5" fill="none"/><path d="M128 50 q6 -6 12 0" stroke="#4a3a30" stroke-width="2.5" fill="none"/></svg><h3>Ondas 360</h3></a><a class="cb" href="cortes.html" style="text-decoration:none;color:inherit"><svg viewBox="0 0 200 200" role="img" aria-label="Corte trenzas">
+<path d="M40 200 C44 170 70 160 100 160 C130 160 156 170 160 200Z" fill="#1C3B4A"/><path d="M84 150 H116 V172 C110 178 90 178 84 172Z" fill="#c68a5e"/>
+<ellipse cx="54" cy="100" rx="9" ry="14" fill="#c68a5e"/><ellipse cx="146" cy="100" rx="9" ry="14" fill="#c68a5e"/>
+<path d="M58 80 C56 40 144 40 142 80 C144 130 128 158 100 160 C72 158 56 130 58 80Z" fill="#c68a5e"/>
+<g fill="#1a1410"><ellipse cx="82" cy="98" rx="5" ry="6"/><ellipse cx="118" cy="98" rx="5" ry="6"/></g><path d="M72 86 h18 M110 86 h18" stroke="#1a1410" stroke-width="5" stroke-linecap="round"/>
+<path d="M100 104 v16 h-6" stroke="#9a6440" stroke-width="3" fill="none"/><path d="M62 112 C66 150 86 166 100 168 C114 166 134 150 138 112 C126 124 112 128 100 128 C88 128 74 124 62 112Z" fill="#1a1410"/><path d="M84 124 C92 118 108 118 116 124" stroke="#1a1410" stroke-width="6"/><path d="M90 136 q10 6 20 0" stroke="#7a3a2a" stroke-width="3" fill="none"/><path d="M56 74 C56 36 144 36 144 74 C130 64 70 64 56 74Z" fill="#1a1410"/><path d="M70 70 C68 56 72 46 74 38" stroke="#5a4636" stroke-width="5" fill="none" stroke-dasharray="4 3"/><path d="M85 70 C83 56 87 46 89 38" stroke="#5a4636" stroke-width="5" fill="none" stroke-dasharray="4 3"/><path d="M100 70 C98 56 102 46 104 38" stroke="#5a4636" stroke-width="5" fill="none" stroke-dasharray="4 3"/><path d="M115 70 C113 56 117 46 119 38" stroke="#5a4636" stroke-width="5" fill="none" stroke-dasharray="4 3"/><path d="M130 70 C128 56 132 46 134 38" stroke="#5a4636" stroke-width="5" fill="none" stroke-dasharray="4 3"/></svg><h3>Trenzas</h3></a><a class="cb" href="cortes.html" style="text-decoration:none;color:inherit"><svg viewBox="0 0 200 200" role="img" aria-label="Corte platino">
+<path d="M40 200 C44 170 70 160 100 160 C130 160 156 170 160 200Z" fill="#1C3B4A"/><path d="M84 150 H116 V172 C110 178 90 178 84 172Z" fill="#c68a5e"/>
+<ellipse cx="54" cy="100" rx="9" ry="14" fill="#c68a5e"/><ellipse cx="146" cy="100" rx="9" ry="14" fill="#c68a5e"/>
+<path d="M58 80 C56 40 144 40 142 80 C144 130 128 158 100 160 C72 158 56 130 58 80Z" fill="#c68a5e"/>
+<g fill="#1a1410"><ellipse cx="82" cy="98" rx="5" ry="6"/><ellipse cx="118" cy="98" rx="5" ry="6"/></g><path d="M72 86 h18 M110 86 h18" stroke="#1a1410" stroke-width="5" stroke-linecap="round"/>
+<path d="M100 104 v16 h-6" stroke="#9a6440" stroke-width="3" fill="none"/><path d="M90 136 q10 6 20 0" stroke="#7a3a2a" stroke-width="3" fill="none"/><path d="M56 74 C54 34 146 34 144 74 C120 62 112 76 96 64 C84 74 72 64 56 74Z" fill="#efe6cf"/><path d="M56 76 C56 92 60 100 62 104 M144 76 C144 92 140 100 138 104" stroke="#2a221c" stroke-width="6" opacity=".7"/></svg><h3>Platinado</h3></a></div></div></section>
+<section class="sedes"><div class="w"><h2 class="tit">Dos puertos</h2><p class="sub">Escoge la sede que te quede más cerca y agenda por WhatsApp.</p><div class="sds"><div class="sd" data-horario="10-19.75,10-19.75,10-19.75,10-19.75,10-19.75,10-19.75,10-17.5"><h3>Urdesa</h3><span class="estado">Horario</span><p style="color:#cfc6b6">Av. Víctor Emilio Estrada, Urdesa</p>
+<table><tbody><tr><td>Lunes a sábado</td><td>10:00 – 19:45</td></tr><tr><td>Domingo</td><td>10:00 – 17:30</td></tr></tbody></table>
+<div class="bt"><a class="btn l" href="https://maps.app.goo.gl/YJSu6tXVWctEnFk49" target="_blank" rel="noopener">Cómo llegar</a><a class="btn r" href="https://wa.me/593969012964?text=Hola%20Mr%20Brook%20Urdesa%2C%20quiero%20agendar%20una%20cita" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg> Agendar</a></div></div>
+<div class="sd"><h3>La Joya</h3><span class="estado" style="background:#2c2c2e">Consulta el horario</span><p style="color:#cfc6b6">Sede La Joya</p>
+<table><tbody><tr><td>Citas</td><td>Por WhatsApp</td></tr><tr><td>Dirección exacta</td><td>Por confirmar</td></tr></tbody></table>
+<div class="bt"><a class="btn r" href="https://wa.me/message/UC2TTGZTJAXOB1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg> Agendar en La Joya</a></div></div></div></div></section>
+</main><footer class="pie"><div class="w"><span>© Mr Brook Barber Shop &amp; Spa · <a href="https://www.instagram.com/mrbrook.bs/" target="_blank" rel="noopener">@mrbrook.bs</a></span><span>Urdesa y La Joya · Guayaquil</span><span>Propuesta de diseño por Jaredbro0o</span></div></footer>
+<a class="waf" href="https://wa.me/593969012964?text=Hola%20Mr%20Brook%2C%20quiero%20agendar%20una%20cita" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></a>
+<script>
+(function(){
+  // Menú móvil: botón con [data-navbtn] alterna la clase nav-open en <body>
+  document.querySelectorAll('[data-navbtn]').forEach(function(b){
+    b.addEventListener('click',function(){var o=document.body.classList.toggle('nav-open');b.setAttribute('aria-expanded',o);});
+  });
+  document.querySelectorAll('[data-navlinks] a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('nav-open');});});
+  // Aparición al hacer scroll (opcional, cada sitio define .vis)
+  var rv=document.querySelectorAll('[data-in]');
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{threshold:.15});
+    rv.forEach(function(el){io.observe(el);});
+  } else rv.forEach(function(el){el.classList.add('vis');});
+  // Formularios -> mensaje de WhatsApp
+  document.querySelectorAll('form[data-wa]').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var err=f.querySelector('[data-err]'),ok=f.querySelector('[data-ok]'),falta=[],l=[f.dataset.intro||'Hola'];
+      f.querySelectorAll('[data-k]').forEach(function(el){
+        if((el.type==='radio'||el.type==='checkbox')&&!el.checked)return;
+        var v=el.value.trim();
+        if(el.required&&!v)falta.push(el.dataset.k.toLowerCase());
+        if(v)l.push(el.dataset.k+': '+v);
+      });
+      if(falta.length){if(err){err.textContent='Falta completar: '+falta.join(', ')+'.';err.style.display='block';}return;}
+      if(err)err.style.display='none';
+      window.sendWA(f.dataset.wa,l.join('\n'));
+      if(ok)ok.style.display='block';
+    });
+  });
+})();
+window.sendWA=function(w,txt){
+  if(w&&w.indexOf('http')===0){if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(function(){});window.open(w,'_blank','noopener');}
+  else if(w){window.open('https://wa.me/'+w+'?text='+encodeURIComponent(txt),'_blank','noopener');}
+};
+
+(function(){
+  var dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  function hm(x){var h=Math.floor(x),m=Math.round((x-h)*60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');}
+  var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Guayaquil'}));
+  var d=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+  document.querySelectorAll('[data-horario]').forEach(function(el){
+    var p=el.dataset.horario.split(','); // lun..dom
+    function rango(dd){var r=p[(dd+6)%7];if(!r||r==='-')return null;var a=r.split('-').map(Number);return a;}
+    var est=el.querySelector('.estado');if(!est)return;
+    var r=rango(d),ab=r&&h>=r[0]&&h<r[1];
+    el.classList.toggle('abierto',!!ab);
+    if(ab){est.textContent='Abierto ahora · cierra a las '+hm(r[1]);return;}
+    if(r&&h<r[0]){est.textContent='Cerrado · abre hoy a las '+hm(r[0]);return;}
+    for(var i=1;i<8;i++){var dd=(d+i)%7,rr=rango(dd);if(rr){est.textContent='Cerrado · abre el '+(i===1?'mañana':dias[dd])+' a las '+hm(rr[0]);return;}}
+  });
+})();
+(function(){var I={"corte": ["Isla del Corte", "Cortes clásicos y modernos: fade, crop texturizado, tijera y degradados a la medida."], "barba": ["Bahía de la Barba", "Perfilado, arreglo y afeitado de barba con toalla caliente."], "ondas": ["Arrecife de Rizos", "Rizos, ondulaciones y ondas definidas."], "platino": ["Puerto Platinado", "Mechas, platinados y tinturados de color."], "trenzas": ["Cabo Trenzas", "Trenzas pegadas, sueltas y diseños."], "alisado": ["Isla del Alisado", "Alisados y tratamientos capilares para un pelo sano."], "facial": ["Cayo Facial", "Faciales y limpiezas para la piel del capitán."], "cejas": ["Faro de Cejas", "Pestañas y cejas: diseño y perfilado."], "unas": ["Islote de Uñas", "Manicure y cuidado de uñas."]},c=document.getElementById('ci');if(!c)return;
+function sel(k){document.querySelectorAll('.isla').forEach(function(e){e.classList.toggle('sel',e.dataset.i===k)});var d=I[k];
+c.innerHTML='<small>SERVICIO ENCONTRADO</small><h3>'+d[0]+'</h3><p>'+d[1]+'</p><a class="btn r" href="https://wa.me/593969012964?text='+encodeURIComponent('Hola Mr Brook, quiero agendar: '+d[0])+'" target="_blank" rel="noopener">Agendar este servicio</a>';}
+document.querySelectorAll('.isla').forEach(function(e){e.addEventListener('click',function(){sel(e.dataset.i)});e.addEventListener('keydown',function(v){if(v.key==='Enter'||v.key===' '){v.preventDefault();sel(e.dataset.i)}})});sel('corte');})();</script>
+</body>
+</html>
