@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rukito · Prego · FibyDog — Propuesta web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Instrument+Serif:ital@0;1&family=Lilita+One&family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html,body{overflow-x:clip}
+body{font-family:Manrope,system-ui,sans-serif;background:#111;color:#fff;font-size:18px;line-height:1.55}
+a{color:inherit}:focus-visible{outline:3px solid #FFC83D;outline-offset:4px}
+.demo{font-size:13.5px;text-align:center;padding:7px 16px;background:#000;color:#ddd}
+header{padding:56px 24px 36px;text-align:center}
+header p.k{font-weight:800;color:#FFC83D;font-size:15px}
+header h1{font-family:"Big Shoulders Display";font-weight:900;font-size:clamp(46px,8vw,104px);line-height:.92;text-transform:uppercase;margin:10px 0 14px}
+header p{max-width:56ch;margin:0 auto;color:#cfcfcf}
+.marcas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-height:70vh}
+.m{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:40px 34px;text-decoration:none;overflow:hidden;transition:flex .4s}
+.m::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 120%,rgba(255,255,255,.25),transparent 60%);opacity:0;transition:opacity .35s}
+.m:hover::after,.m:focus-visible::after{opacity:1}
+.m h2{position:relative;line-height:.9;margin-bottom:12px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.m:hover h2{transform:translateY(-8px)}
+.m p{position:relative;max-width:30ch}
+.m .ir{position:relative;margin-top:22px;font-weight:800;display:inline-flex;align-items:center;gap:8px;border-bottom:2px solid currentColor;align-self:flex-start;padding-bottom:2px}
+.ru{background:radial-gradient(120% 90% at 70% 110%,#5a1a0c,#191414 65%)}
+.ru h2{font-family:"Big Shoulders Display";font-weight:900;font-size:clamp(56px,6vw,96px);text-transform:uppercase}.ru h2 span{color:#E1251B;display:block;font-size:.5em}
+.pr{background:#F7F5F0;color:#141414}
+.pr h2{font-family:"Instrument Serif";font-weight:400;font-size:clamp(60px,6.4vw,104px)}.pr h2 i{color:#C8402F}
+.fi{background:#FFD400;color:#1B1A17}
+.fi h2{font-family:"Lilita One";font-weight:400;font-size:clamp(56px,6vw,96px)}.fi h2 span{color:#27B35A}
+.datos{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;position:relative}
+.datos span{font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;border:1.5px solid currentColor}
+footer{padding:30px 24px;text-align:center;color:#aaa;font-size:15px}
+@media (max-width:860px){.marcas{grid-template-columns:minmax(0,1fr)}.m{min-height:56vh}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<div class="demo" role="note">Propuesta de diseño hecha por Jaredbro0o para Julio Chang. Páginas de muestra, no son las oficiales.</div>
+<header><p class="k">Propuesta web para Julio Chang</p><h1>Tres marcas,<br>un mismo sabor guayaco</h1>
+<p>Un sitio propio para cada marca, con su personalidad, conectados entre sí: menú, locales, pedidos y reservas directo a WhatsApp.</p></header>
+<main class="marcas">
+<a class="m ru" href="../rukito/"><h2>Rukito<span>Grill &amp; Drink</span></h2><p>Brasas en movimiento, promo del día automática, locales con “abierto ahora” y reservas por WhatsApp.</p><div class="datos"><span>5 páginas</span><span>7 locales</span><span>Reservas</span></div><span class="ir">Entrar a Rukito</span></a>
+<a class="m pr" href="../prego/"><h2>Pre<i>go</i></h2><p>Un sánduche que se arma capa por capa, menú por pestañas y un carrito para armar el pedido.</p><div class="datos"><span>5 páginas</span><span>5 locales</span><span>Arma tu pedido</span></div><span class="ir">Entrar a Prego</span></a>
+<a class="m fi" href="../fibydog/"><h2>Fiby<span>dog</span></h2><p>Botón de “¡más cebolla!”, y un armador de hot dog donde eliges hasta cuánta cebolla quieres.</p><div class="datos"><span>4 páginas</span><span>3 locales</span><span>Arma tu Fiby</span></div><span class="ir">Entrar a FibyDog</span></a>
+</main>
+<footer>Diseño y desarrollo: Jaredbro0o</footer>
+</body></html>

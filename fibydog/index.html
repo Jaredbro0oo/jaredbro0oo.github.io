@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FibyDog · El hot dog más clásico</title>
+<meta name="description" content="FibyDog: el hot dog más clásico, con harta cebolla. Urdesa, Buijo y Supercines Orellana.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{line-height:1.6;font-size:18px}
+img,svg{max-width:100%;display:block}
+h1,h2,h3{overflow-wrap:break-word}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus,#e63);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 24px}
+.demo{font-size:13.5px;text-align:center;padding:7px 16px;background:#1a1a1a;color:#f2f2f2}
+.demo a{color:#fff}
+header.site{position:sticky;top:0;z-index:50}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+header.site nav ul{display:flex;gap:6px;list-style:none;align-items:center}
+header.site nav a{display:inline-block;padding:10px 14px;text-decoration:none;border-radius:999px}
+.menu-btn{display:none;background:none;border:0;width:48px;height:48px;cursor:pointer;border-radius:12px}
+.menu-btn span{display:block;width:24px;height:2.5px;margin:5px auto;background:currentColor;border-radius:2px;transition:transform .2s,opacity .2s}
+body.nav-open .menu-btn span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+body.nav-open .menu-btn span:nth-child(2){opacity:0}
+body.nav-open .menu-btn span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:700;border:2px solid transparent;cursor:pointer;text-align:center}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.grid{display:grid;gap:28px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+section{padding:84px 0}
+.form{display:grid;gap:16px}
+.form label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.form input,.form select,.form textarea{width:100%;min-height:48px;padding:12px 16px;border-radius:14px;border:1.5px solid rgba(0,0,0,.18);background:#fff;color:#222}
+.form .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.form .err{color:#b3261e;font-size:15px;display:none}
+.form .ok{display:none;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.05)}
+footer.site{padding:48px 0 36px;font-size:15px}
+footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+footer.site h4{font-size:16px;margin-bottom:10px}
+footer.site ul{list-style:none}
+footer.site li{margin:6px 0}
+footer.site .cred{margin-top:32px;padding-top:18px;border-top:1px solid rgba(127,127,127,.3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;opacity:.8}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.wa-float svg{width:30px;height:30px}
+@media (max-width:900px){
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:minmax(0,1fr)}
+  footer.site .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  body{font-size:17px}
+  .wrap{padding:0 18px}
+  section{padding:60px 0}
+  .menu-btn{display:block}
+  header.site nav{position:fixed;inset:var(--navtop,110px) 0 auto 0;max-height:0;overflow:hidden;transition:max-height .3s ease}
+  body.nav-open header.site nav{max-height:80vh;overflow:auto}
+  header.site nav ul{flex-direction:column;align-items:stretch;gap:0;padding:10px 18px 20px}
+  header.site nav a{display:block;padding:14px 12px;border-radius:12px}
+  .g2,.g4,.form .row{grid-template-columns:minmax(0,1fr)}
+}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+body{animation:entra .45s ease-out both}
+@keyframes entra{from{opacity:0}to{opacity:1}}
+.familia{padding:26px 0;font-size:15px}
+.familia .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center}
+.familia a{padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:700;border:1.5px solid currentColor}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+:root{--mostaza:#FFD400;--cebolla:#27B35A;--ketchup:#E3392B;--pan:#F2B66B;--tinta:#1B1A17;--crema:#FFFBEA;--focus:#E3392B}
+body{font-family:"Nunito",system-ui,sans-serif;background:var(--crema);color:var(--tinta)}
+h1,h2,h3{font-family:"Lilita One",sans-serif;font-weight:400;line-height:.95}
+header.site{background:var(--mostaza)}
+header.site nav{background:var(--mostaza)}
+.logo{text-decoration:none;display:flex;align-items:baseline;font-family:"Lilita One";font-size:34px;line-height:1}
+.logo span{color:var(--tinta)}
+.logo b{font-weight:400;color:var(--cebolla);margin-left:2px;font-size:.8em}
+header.site nav a{font-weight:900}
+header.site nav a[aria-current]{background:var(--tinta);color:var(--mostaza)}
+header.site nav li:nth-child(3) a{background:var(--cebolla);color:#fff}
+.btn{font-weight:900;font-size:18px}
+.btn.main{background:var(--tinta);color:var(--mostaza)}
+.btn.verde{background:var(--cebolla);color:#fff}
+.btn.alt{border-color:var(--tinta);color:var(--tinta)}
+/* HERO */
+.hero{background:var(--mostaza);overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center;padding-top:40px;padding-bottom:70px}
+.hero h1{font-size:clamp(60px,10vw,140px)}
+.hero h1 span{color:var(--cebolla);display:block}
+.hero p{font-size:21px;max-width:34ch;margin:20px 0 28px;font-weight:700}
+.escena{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center}
+.escena svg.dog{position:absolute;inset:0;width:100%;height:100%;animation:flota 4s ease-in-out infinite}
+@keyframes flota{50%{transform:translateY(-10px) rotate(-1.5deg)}}
+.lluvia{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.ceb{position:absolute;top:-20px;width:14px;height:10px;border-radius:50%;background:#fff;border:3px solid var(--cebolla);animation:caeceb linear forwards}
+@keyframes caeceb{to{transform:translateY(var(--y)) rotate(var(--r))}}
+.mas{position:absolute;right:4%;bottom:6%;z-index:2}
+.contador{font-weight:900;margin-top:12px;min-height:1.5em}
+.zig{height:30px;background:linear-gradient(135deg,var(--mostaza) 25%,transparent 25%) -15px 0/30px 30px,linear-gradient(225deg,var(--mostaza) 25%,transparent 25%) -15px 0/30px 30px;background-color:var(--crema)}
+.titulo{font-size:clamp(54px,9vw,120px);margin-bottom:14px}
+.titulo span{color:var(--ketchup)}
+.sub{font-size:20px;max-width:50ch;margin-bottom:40px;font-weight:700}
+.tarjetas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.tj{background:#fff;border:4px solid var(--tinta);border-radius:30px;padding:28px;box-shadow:8px 8px 0 var(--tinta);transition:transform .2s,box-shadow .2s}
+.tj:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--tinta)}
+.tj .et{display:inline-block;background:var(--mostaza);font-weight:900;font-size:14px;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+.tj h3{font-size:40px;margin-bottom:8px}
+.tj:nth-child(2) .et{background:var(--cebolla);color:#fff}
+.tj:nth-child(3) .et{background:var(--ketchup);color:#fff}
+.pan-fluffy{background:var(--tinta);color:var(--crema)}
+.pan-fluffy .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.pan-fluffy h2{font-size:clamp(40px,6vw,74px);color:var(--mostaza)}
+/* ARMA */
+.arma{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.paso{background:#fff;border:4px solid var(--tinta);border-radius:26px;padding:24px;margin-bottom:18px}
+.paso h2{font-size:28px;margin-bottom:12px}
+.opc{display:flex;flex-wrap:wrap;gap:10px}
+.opc label{position:relative;cursor:pointer}
+.opc input{position:absolute;opacity:0;width:1px;height:1px}
+.opc span{display:inline-block;padding:10px 16px;border:3px solid var(--tinta);border-radius:999px;font-weight:900;background:#fff;transition:background .15s,transform .15s}
+.opc input:checked+span{background:var(--mostaza);transform:scale(1.04)}
+.opc input:focus-visible+span{outline:3px solid var(--ketchup);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--cebolla);height:40px}
+.vista{position:sticky;top:100px;background:var(--mostaza);border:4px solid var(--tinta);border-radius:30px;padding:24px;text-align:center}
+.vista svg{width:100%;max-width:420px;margin:0 auto}
+.vista .resumen{font-weight:900;font-size:18px;margin:10px 0 16px}
+#cebs circle{transition:opacity .25s,transform .25s}
+.ok2{display:none;margin-top:12px;background:#fff;padding:12px;border-radius:14px;font-weight:700}
+/* LOCALES */
+.locs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.loc{background:#fff;border:4px solid var(--tinta);border-radius:30px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.loc h3{font-size:34px}
+.loc .btn{margin-top:auto;align-self:flex-start}
+.familia{background:var(--cebolla);color:#fff}
+footer.site{background:var(--tinta);color:#e8e4d0}
+footer.site h4{color:var(--mostaza)}
+@media (max-width:900px){.hero .wrap,.arma,.pan-fluffy .wrap{grid-template-columns:minmax(0,1fr)}.tarjetas,.locs{grid-template-columns:minmax(0,1fr)}.vista{position:static}.escena{max-width:380px}}
+</style>
+</head>
+<body class="p-inicio">
+<div class="demo" role="note">Página de muestra · Propuesta de diseño para FibyDog, hecha por Jaredbro0o. No es la página oficial.</div>
+<header class="site"><div class="wrap bar">
+<a class="logo" href="index.html" aria-label="FibyDog, inicio"><span>Fiby</span><b>dog</b></a>
+<button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+<nav id="nav" aria-label="Principal"><ul><li><a href="index.html" aria-current="page">Inicio</a></li><li><a href="menu.html">Menú</a></li><li><a href="arma.html">Arma tu Fiby</a></li><li><a href="locales.html">Locales</a></li></ul></nav>
+</div></header>
+<main>
+
+<section class="hero" style="padding:0"><div class="wrap">
+  <div>
+    <h1>El hot dog más clásico<span>con harta cebolla.</span></h1>
+    <p>Pan esponjoso, salchicha jugosa y la cebolla que nos hizo famosos. En Urdesa, Buijo y Supercines Orellana.</p>
+    <div class="btns"><a class="btn main" href="arma.html">Arma tu Fiby</a><a class="btn alt" href="menu.html">Ver menú</a></div>
+  </div>
+  <div class="escena"><svg class="dog" viewBox="0 0 400 300" role="img" aria-label="Un hot dog con mostaza y cebolla">
+<path d="M40 170c0-30 40-44 160-44s160 14 160 44c0 50-40 70-160 70S40 220 40 170Z" fill="#F2B66B"/>
+<path d="M40 170c0 50 40 70 160 70s160-20 160-70" fill="none" stroke="#c98a40" stroke-width="5"/>
+<rect x="30" y="140" width="340" height="44" rx="22" fill="#C8502F"/>
+<path d="M60 150h280" stroke="#e07a55" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+<path d="M50 150c20-14 30 14 50 0s30 14 50 0 30 14 50 0 30 14 50 0 30 14 50 0 30 14 50 0" fill="none" stroke="#FFD400" stroke-width="9" stroke-linecap="round"/>
+<path d="M60 168c20-10 30 10 50 0s30 10 50 0 30 10 50 0 30 10 50 0 30 10 50 0 30 10 40 0" fill="none" stroke="#E3392B" stroke-width="6" stroke-linecap="round"/>
+<g id="cebHero" fill="#fff" stroke="#27B35A" stroke-width="3"></g>
+</svg><div class="lluvia" id="lluvia" aria-hidden="true"></div>
+    <button class="btn verde mas" id="masCeb" type="button">¡Más cebolla!</button></div>
+</div></section>
+<div class="zig" aria-hidden="true"></div>
+<section><div class="wrap">
+  <h2 class="titulo reveal">Lo de <span>siempre</span></h2>
+  <div class="tarjetas"><article class="tj reveal"><span class="et">El clásico</span><h3>El Fiby Dog</h3><p>El hot dog más clásico, con harta cebolla. El que nos hizo famosos.</p></article><article class="tj reveal d1"><span class="et">Para compartir</span><h3>Mini hot dogs</h3><p>Pequeños, para probar de todo o compartir con la gallada.</p></article><article class="tj reveal d2"><span class="et">Para picar</span><h3>Salchipapas</h3><p>Papas crujientes con salchicha y tus salsas favoritas.</p></article></div>
+</div></section>
+<section class="pan-fluffy"><div class="wrap">
+  <h2 class="reveal">Ese pan súper esponjoso no es casualidad.</h2>
+  <p class="reveal" style="font-size:19px">Ajustamos la receta hasta lograr un pan suave, dorado y que aguanta toda la cebolla que le pongas. Pruébalo y nos cuentas.</p>
+</div></section>
+
+</main>
+<div class="familia"><div class="wrap"><span>De la misma familia:</span><a href="../rukito/">Rukito</a><a href="../prego/">Prego</a><a href="../julio-chang/">Ver las 3 marcas</a></div></div>
+<footer class="site"><div class="wrap">
+<div class="cols">
+<div><p style="font-family:'Lilita One';font-size:34px;color:var(--mostaza)">Fiby<span style="color:var(--cebolla)">dog</span></p><p>El hot dog más clásico, con harta cebolla.</p></div>
+<div><h4>Locales</h4><ul><li>Urdesa Central</li><li>HiperMarket Buijo</li><li>Supercines Orellana</li></ul></div>
+<div><h4>Síguenos</h4><ul><li><a href="https://www.instagram.com/fibydog.ec/" target="_blank" rel="noopener">Instagram @fibydog.ec</a></li><li><a href="https://www.tiktok.com/@fibydog1" target="_blank" rel="noopener">TikTok @fibydog1</a></li></ul></div>
+</div>
+<div class="cred"><span>© FibyDog</span><span>Propuesta de diseño por Jaredbro0o</span></div>
+</div></footer>
+
+<script>
+(function(){
+  var b=document.querySelector('.menu-btn');
+  function setTop(){var h=document.querySelector('header.site');if(h)document.documentElement.style.setProperty('--navtop',h.getBoundingClientRect().bottom+'px');}
+  if(b){b.addEventListener('click',function(){setTop();var o=document.body.classList.toggle('nav-open');b.setAttribute('aria-expanded',o);});
+    document.querySelectorAll('header.site nav a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('nav-open');b.setAttribute('aria-expanded','false');});});}
+  // Animación al hacer scroll
+  var rv=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    rv.forEach(function(el){io.observe(el);});
+  } else rv.forEach(function(el){el.classList.add('in');});
+  // Formularios que arman un mensaje de WhatsApp
+  document.querySelectorAll('form[data-wa]').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var err=f.querySelector('.err'),ok=f.querySelector('.ok'),falta=[],lineas=[f.dataset.intro||'Hola'];
+      f.querySelectorAll('[data-k]').forEach(function(el){
+        var v=(el.type==='radio')?(el.checked?el.value:null):el.value.trim();
+        if(el.type==='radio'&&!el.checked)return;
+        if(el.required&&!v)falta.push(el.dataset.k.toLowerCase());
+        if(v)lineas.push(el.dataset.k+': '+v);
+      });
+      if(falta.length){err.textContent='Falta: '+falta.join(', ')+'.';err.style.display='block';return;}
+      err.style.display='none';
+      if(f.dataset.wa){window.open('https://wa.me/'+f.dataset.wa+'?text='+encodeURIComponent(lineas.join('\n')),'_blank','noopener');}
+      else if(navigator.clipboard){navigator.clipboard.writeText(lineas.join('\n')).catch(function(){});}
+      if(ok)ok.style.display='block';
+    });
+  });
+})();
+
+function ponerCebolla(g,n){g.innerHTML='';for(var i=0;i<n;i++){var c=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+c.setAttribute('cx',60+Math.random()*280);c.setAttribute('cy',132+Math.random()*22);c.setAttribute('rx',7);c.setAttribute('ry',4.5);
+c.setAttribute('transform','rotate('+(Math.random()*60-30)+' '+c.getAttribute('cx')+' '+c.getAttribute('cy')+')');g.appendChild(c);}}
+(function(){var g=document.getElementById('cebHero'),n=14;ponerCebolla(g,n);
+var ll=document.getElementById('lluvia'),b=document.getElementById('masCeb'),red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+b.addEventListener('click',function(){n=Math.min(n+8,60);
+ if(!red)for(var i=0;i<14;i++){var e=document.createElement('span');e.className='ceb';e.style.left=(10+Math.random()*80)+'%';
+ e.style.setProperty('--y',(ll.clientHeight*0.5+Math.random()*40)+'px');e.style.setProperty('--r',(Math.random()*360)+'deg');
+ e.style.animationDuration=(0.6+Math.random()*0.5)+'s';e.style.animationDelay=(Math.random()*0.25)+'s';ll.appendChild(e);
+ setTimeout(function(x){return function(){x.remove();}}(e),1400);}
+ setTimeout(function(){ponerCebolla(g,n);},red?0:650);
+ b.textContent=n>=60?'¡Harta cebolla!':'¡Más cebolla!';});})();</script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El picómetro · Donkey&#x27;s Wings</title>
+<meta name="description" content="Donkey&#x27;s Wings: alitas en Guayaquil desde 2020. Jueves a domingo de 18:30 a 23:00. Si me vas a dar alas, que sean las del burrito.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Work+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{line-height:1.6;font-size:18px}
+img,svg{max-width:100%;display:block}
+h1,h2,h3{overflow-wrap:break-word}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus,#e63);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 24px}
+.demo{font-size:13.5px;text-align:center;padding:7px 16px;background:#1a1a1a;color:#f2f2f2}
+.demo a{color:#fff}
+header.site{position:sticky;top:0;z-index:50}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+header.site nav ul{display:flex;gap:6px;list-style:none;align-items:center}
+header.site nav a{display:inline-block;padding:10px 14px;text-decoration:none;border-radius:999px}
+.menu-btn{display:none;background:none;border:0;width:48px;height:48px;cursor:pointer;border-radius:12px}
+.menu-btn span{display:block;width:24px;height:2.5px;margin:5px auto;background:currentColor;border-radius:2px;transition:transform .2s,opacity .2s}
+body.nav-open .menu-btn span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+body.nav-open .menu-btn span:nth-child(2){opacity:0}
+body.nav-open .menu-btn span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:700;border:2px solid transparent;cursor:pointer;text-align:center}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.grid{display:grid;gap:28px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+section{padding:84px 0}
+.form{display:grid;gap:16px}
+.form label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.form input,.form select,.form textarea{width:100%;min-height:48px;padding:12px 16px;border-radius:14px;border:1.5px solid rgba(0,0,0,.18);background:#fff;color:#222}
+.form .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.form .err{color:#b3261e;font-size:15px;display:none}
+.form .ok{display:none;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.05)}
+footer.site{padding:48px 0 36px;font-size:15px}
+footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+footer.site h4{font-size:16px;margin-bottom:10px}
+footer.site ul{list-style:none}
+footer.site li{margin:6px 0}
+footer.site .cred{margin-top:32px;padding-top:18px;border-top:1px solid rgba(127,127,127,.3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;opacity:.8}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.wa-float svg{width:30px;height:30px}
+@media (max-width:900px){
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:minmax(0,1fr)}
+  footer.site .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  body{font-size:17px}
+  .wrap{padding:0 18px}
+  section{padding:60px 0}
+  .menu-btn{display:block}
+  header.site nav{position:fixed;inset:var(--navtop,110px) 0 auto 0;max-height:0;overflow:hidden;transition:max-height .3s ease}
+  body.nav-open header.site nav{max-height:80vh;overflow:auto}
+  header.site nav ul{flex-direction:column;align-items:stretch;gap:0;padding:10px 18px 20px}
+  header.site nav a{display:block;padding:14px 12px;border-radius:12px}
+  .g2,.g4,.form .row{grid-template-columns:minmax(0,1fr)}
+}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+body{animation:entra .45s ease-out both}
+@keyframes entra{from{opacity:0}to{opacity:1}}
+.familia{padding:26px 0;font-size:15px}
+.familia .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center}
+.familia a{padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:700;border:1.5px solid currentColor}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+:root{--denim:#1F3A68;--denim2:#14284A;--salsa:#F4511E;--hueso:#FFF6E8;--mostaza:#FFB703;--tinta:#1A1410;--focus:#FFB703}
+body{font-family:"Work Sans",system-ui,sans-serif;color:var(--tinta);background:var(--hueso)}
+h1,h2,h3{font-family:"Bowlby One",sans-serif;font-weight:400;line-height:.98}
+header.site{background:var(--denim);color:var(--hueso)}
+header.site nav{background:var(--denim)}
+.logo{font-family:"Bowlby One";font-size:24px;text-decoration:none;line-height:.9;display:flex;flex-direction:column}
+.logo span{color:var(--mostaza)}
+header.site nav a{font-weight:800}
+header.site nav a[aria-current]{background:rgba(255,255,255,.14)}
+header.site nav li:nth-child(4) a{background:var(--salsa);color:#fff}
+.btn{font-weight:800}
+.btn.main{background:var(--salsa);color:#fff}
+.btn.mostaza{background:var(--mostaza);color:var(--tinta)}
+.btn.alt{border-color:currentColor}
+/* HERO: el burrito vuela */
+.hero{background:var(--denim);color:var(--hueso);overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center;padding-top:44px;padding-bottom:70px}
+.hero h1{font-size:clamp(44px,6.6vw,86px)}
+.hero h1 span{color:var(--mostaza)}
+.hero .cita{font-size:21px;margin:20px 0 28px;max-width:34ch}
+.cielo{position:relative;aspect-ratio:1;max-width:480px;width:100%;justify-self:center}
+.burro{position:absolute;inset:6%;animation:vuela 3.6s ease-in-out infinite}
+@keyframes vuela{50%{transform:translateY(-16px) rotate(-2deg)}}
+.ala{transform-box:fill-box;transform-origin:10% 90%;animation:aletea .45s ease-in-out infinite alternate}
+.ala.d{animation-delay:.1s}
+@keyframes aletea{to{transform:rotate(-26deg) scaleY(.85)}}
+.nube{position:absolute;background:rgba(255,255,255,.12);border-radius:999px;height:26px;animation:pasa linear infinite}
+@keyframes pasa{from{transform:translateX(120%)}to{transform:translateX(-160%)}}
+.estado-h{display:inline-flex;align-items:center;gap:10px;font-weight:800;margin-top:22px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.1)}
+.estado-h:before{content:"";width:10px;height:10px;border-radius:50%;background:#aaa}
+.abierto .estado-h:before,.estado-h.abierto:before{background:#52E07C}
+.titulo{font-size:clamp(40px,6vw,80px);color:var(--denim);margin-bottom:14px}
+.sub{font-size:20px;max-width:52ch;margin-bottom:40px}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tres article{background:#fff;border:3px solid var(--tinta);border-radius:24px;padding:26px}
+.tres h3{font-size:28px;color:var(--salsa);margin-bottom:8px}
+.salsero{display:flex;flex-wrap:wrap;gap:10px}
+.salsero span{padding:10px 18px;border-radius:999px;background:var(--denim);color:var(--hueso);font-weight:800}
+/* menú */
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.plato{background:#fff;border-radius:24px;padding:28px;border:3px solid var(--tinta);box-shadow:6px 6px 0 var(--mostaza)}
+.plato h3{font-size:30px;color:var(--denim)}
+.plato .porc{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.plato .porc span{border:2px solid var(--denim);border-radius:999px;padding:6px 14px;font-weight:800}
+.nota{font-size:14px;opacity:.75;margin-top:16px}
+/* picómetro */
+.pico{background:var(--denim);color:var(--hueso);border-radius:30px;padding:36px}
+.pico input[type=range]{width:100%;height:44px;accent-color:var(--salsa)}
+.nivel{font-family:"Bowlby One";font-size:clamp(36px,6vw,70px);color:var(--mostaza);transition:color .3s}
+.marcas{display:flex;justify-content:space-between;font-size:14px;font-weight:800;opacity:.85}
+.chiles{font-size:30px;letter-spacing:4px;min-height:44px}
+.lista-s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.salsa{background:#fff;color:var(--tinta);border-radius:20px;padding:22px;border:3px solid transparent;transition:opacity .25s,transform .25s,border-color .25s}
+.salsa.off{opacity:.3;transform:scale(.97)}
+.salsa.on{border-color:var(--salsa)}
+.salsa h3{font-size:24px;color:var(--denim)}
+.salsa .lv{font-size:14px;font-weight:800;color:var(--salsa)}
+/* pedir */
+.pedido{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:30px;align-items:start}
+.pedido fieldset{border:0;margin-bottom:24px}
+.pedido legend{font-family:"Bowlby One";font-size:26px;color:var(--denim);margin-bottom:10px}
+.ops{display:flex;flex-wrap:wrap;gap:10px}
+.ops label{cursor:pointer}
+.ops input{position:absolute;opacity:0;width:1px;height:1px}
+.ops span{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border-radius:999px;border:3px solid var(--tinta);background:#fff;font-weight:800}
+.ops input:checked+span{background:var(--mostaza)}
+.ops input:focus-visible+span{outline:3px solid var(--salsa);outline-offset:2px}
+.ticket{position:sticky;top:100px;background:#fff;border:3px dashed var(--tinta);border-radius:16px;padding:26px;font-weight:600}
+.ticket h3{font-family:"Bowlby One";font-size:26px;margin-bottom:10px}
+.ticket ul{list-style:none;margin-bottom:18px}
+.ticket li{padding:6px 0;border-bottom:1px dashed #ccc}
+/* local */
+.local{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:start}
+.horas{width:100%;border-collapse:collapse;font-size:19px}
+.horas td{padding:12px 0;border-bottom:2px solid #eadfcd}
+.horas td:last-child{text-align:right;font-weight:800}
+.horas tr.hoy td{color:var(--salsa)}
+footer.site{background:var(--denim2);color:#C8D3E6}
+footer.site a{color:#fff}
+@media (max-width:900px){.hero .wrap,.pedido,.local{grid-template-columns:minmax(0,1fr)}.tres,.lista-s{grid-template-columns:repeat(2,minmax(0,1fr))}.ticket{position:static}}
+@media (max-width:600px){.tres,.lista-s,.menu{grid-template-columns:minmax(0,1fr)}.pico{padding:24px}}
+</style>
+</head>
+<body class="p-salsas">
+<div class="demo" role="note">Página de muestra · Propuesta de diseño para Donkey&#x27;s Wings, hecha por Jaredbro0o. No es la página oficial.</div>
+<header class="site"><div class="wrap bar">
+<a class="logo" href="index.html" aria-label="Donkey's Wings, inicio">Donkey’s<span>Wings</span></a>
+<button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+<nav id="nav" aria-label="Principal"><ul><li><a href="index.html">Inicio</a></li><li><a href="menu.html">Menú</a></li><li><a href="salsas.html" aria-current="page">Picómetro</a></li><li><a href="pedir.html">Pedir</a></li><li><a href="local.html">Local</a></li></ul></nav>
+</div></header>
+<main>
+
+<section><div class="wrap">
+<h1 class="titulo">El picómetro</h1>
+<p class="sub">Mueve la barra hasta donde aguantes y te decimos qué salsas son para ti.</p>
+<div class="pico">
+<label class="sr" for="pic">Nivel de picante</label>
+<div class="nivel" id="nv">Medio</div><div class="chiles" id="ch" aria-hidden="true"></div>
+<input id="pic" type="range" min="0" max="4" value="2" step="1" aria-valuetext="Medio">
+<div class="marcas" aria-hidden="true"><span>Nada</span><span>Suave</span><span>Medio</span><span>Picante</span><span>Burrito loco</span></div>
+<div class="lista-s"><article class="salsa" data-l="0"><span class="lv">Nada</span><h3>Miel mostaza</h3><p>Dulce y suave. Para los que vienen por las alitas, no por el sufrimiento.</p></article><article class="salsa" data-l="0"><span class="lv">Nada</span><h3>BBQ ahumada</h3><p>La clásica, pegajosa y ahumada.</p></article><article class="salsa" data-l="1"><span class="lv">Suave</span><h3>Ajo parmesano</h3><p>Mantequilla de ajo y queso. Peligrosamente adictiva.</p></article><article class="salsa" data-l="2"><span class="lv">Medio</span><h3>Maracuyá picante</h3><p>Fruta de la costa con un toque que despierta.</p></article><article class="salsa" data-l="3"><span class="lv">Picante</span><h3>Búfalo</h3><p>La de siempre: ácida, picante y con mantequilla.</p></article><article class="salsa" data-l="4"><span class="lv">Burrito loco</span><h3>Burrito loco</h3><p>La de la casa. Pide agua antes de empezar.</p></article></div>
+</div>
+<p class="nota">Sabores de ejemplo para la propuesta.</p>
+<a class="btn main" href="pedir.html" style="margin-top:20px" id="ir">Pedir con estas salsas</a>
+</div></section>
+<script>(function(){var N=['Nada','Suave','Medio','Picante','Burrito loco'],C=['#FFB703','#FFB703','#FF8C1A','#F4511E','#E0201B'];var r=document.getElementById('pic');
+function p(){var v=+r.value;document.getElementById('nv').textContent=N[v];document.getElementById('nv').style.color=C[v];r.setAttribute('aria-valuetext',N[v]);document.getElementById('ch').textContent='🌶️'.repeat(v);
+var ok=[];document.querySelectorAll('.salsa').forEach(function(s){var l=+s.dataset.l,a=l<=v;s.classList.toggle('off',!a);s.classList.toggle('on',l===v);if(a)ok.push(s.querySelector('h3').textContent);});
+document.getElementById('ir').href='pedir.html?nivel='+v;}r.oninput=p;p();})();</script>
+</main>
+
+<footer class="site"><div class="wrap">
+<div class="cols">
+<div><h4>Donkey’s Wings</h4><p>“Si me vas a dar alas, que sean las del burrito.” Alitas en Guayaquil desde 2020.</p></div>
+<div><h4>Pedidos a domicilio</h4><ul><li><a href="https://wa.me/593996648127">099 664 8127</a></li><li><a href="https://wa.me/593979238554">097 923 8554</a></li><li><a href="https://wa.me/593982864359">098 286 4359</a></li></ul></div>
+<div><h4>Local</h4><ul><li>Calle 18D NO, Guayaquil</li><li>Jueves a domingo · 18:30 a 23:00</li><li><a href="https://www.instagram.com/donkeyswings.ec/">Instagram @donkeyswings.ec</a></li></ul></div>
+</div>
+<div class="cred"><span>© Donkey&#x27;s Wings</span><span>Propuesta de diseño por Jaredbro0o</span></div>
+</div></footer>
+<a class="wa-float" href="https://wa.me/593996648127?text=Hola%20Donkey%27s%20Wings%2C%20quiero%20hacer%20un%20pedido." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></a>
+<script>
+(function(){
+  var b=document.querySelector('.menu-btn');
+  function setTop(){var h=document.querySelector('header.site');if(h)document.documentElement.style.setProperty('--navtop',h.getBoundingClientRect().bottom+'px');}
+  if(b){b.addEventListener('click',function(){setTop();var o=document.body.classList.toggle('nav-open');b.setAttribute('aria-expanded',o);});
+    document.querySelectorAll('header.site nav a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('nav-open');b.setAttribute('aria-expanded','false');});});}
+  // Animación al hacer scroll
+  var rv=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    rv.forEach(function(el){io.observe(el);});
+  } else rv.forEach(function(el){el.classList.add('in');});
+  // Formularios que arman un mensaje de WhatsApp
+  document.querySelectorAll('form[data-wa]').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var err=f.querySelector('.err'),ok=f.querySelector('.ok'),falta=[],lineas=[f.dataset.intro||'Hola'];
+      f.querySelectorAll('[data-k]').forEach(function(el){
+        var v=(el.type==='radio')?(el.checked?el.value:null):el.value.trim();
+        if(el.type==='radio'&&!el.checked)return;
+        if(el.required&&!v)falta.push(el.dataset.k.toLowerCase());
+        if(v)lineas.push(el.dataset.k+': '+v);
+      });
+      if(falta.length){err.textContent='Falta: '+falta.join(', ')+'.';err.style.display='block';return;}
+      err.style.display='none';
+      var txt=lineas.join('\n'),w=f.dataset.wa;
+      if(w&&w.indexOf('http')===0){if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(function(){});window.open(w,'_blank','noopener');}
+      else if(w&&w.indexOf('mailto:')===0){location.href=w+'?subject='+encodeURIComponent(f.dataset.asunto||'Consulta')+'&body='+encodeURIComponent(txt);}
+      else if(w){window.open('https://wa.me/'+w+'?text='+encodeURIComponent(txt),'_blank','noopener');}
+      else if(navigator.clipboard){navigator.clipboard.writeText(txt).catch(function(){});}
+      if(ok)ok.style.display='block';
+    });
+  });
+})();
+
+(function(){
+  var dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  function hm(x){var h=Math.floor(x),m=Math.round((x-h)*60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');}
+  var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Guayaquil'}));
+  var d=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+  document.querySelectorAll('[data-horario]').forEach(function(el){
+    var p=el.dataset.horario.split(','); // lun..dom
+    function rango(dd){var r=p[(dd+6)%7];if(!r||r==='-')return null;var a=r.split('-').map(Number);return a;}
+    var est=el.querySelector('.estado');if(!est)return;
+    var r=rango(d),ab=r&&h>=r[0]&&h<r[1];
+    el.classList.toggle('abierto',!!ab);
+    if(ab){est.textContent='Abierto ahora · cierra a las '+hm(r[1]);return;}
+    if(r&&h<r[0]){est.textContent='Cerrado · abre hoy a las '+hm(r[0]);return;}
+    for(var i=1;i<8;i++){var dd=(d+i)%7,rr=rango(dd);if(rr){est.textContent='Cerrado · abre el '+(i===1?'mañana':dias[dd])+' a las '+hm(rr[0]);return;}}
+  });
+})();
+</script>
+</body>
+</html>

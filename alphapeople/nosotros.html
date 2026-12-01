@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nosotros y contacto · Alpha People</title>
+<meta name="description" content="Alpha People: computadoras semi nuevas Dell, HP y Lenovo con garantía de 1 año. Importadores directos en Guayaquil desde 2006.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{line-height:1.6;font-size:18px}
+img,svg{max-width:100%;display:block}
+h1,h2,h3{overflow-wrap:break-word}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus,#e63);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 24px}
+.demo{font-size:13.5px;text-align:center;padding:7px 16px;background:#1a1a1a;color:#f2f2f2}
+.demo a{color:#fff}
+header.site{position:sticky;top:0;z-index:50}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+header.site nav ul{display:flex;gap:6px;list-style:none;align-items:center}
+header.site nav a{display:inline-block;padding:10px 14px;text-decoration:none;border-radius:999px}
+.menu-btn{display:none;background:none;border:0;width:48px;height:48px;cursor:pointer;border-radius:12px}
+.menu-btn span{display:block;width:24px;height:2.5px;margin:5px auto;background:currentColor;border-radius:2px;transition:transform .2s,opacity .2s}
+body.nav-open .menu-btn span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+body.nav-open .menu-btn span:nth-child(2){opacity:0}
+body.nav-open .menu-btn span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:700;border:2px solid transparent;cursor:pointer;text-align:center}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.grid{display:grid;gap:28px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+section{padding:84px 0}
+.form{display:grid;gap:16px}
+.form label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.form input,.form select,.form textarea{width:100%;min-height:48px;padding:12px 16px;border-radius:14px;border:1.5px solid rgba(0,0,0,.18);background:#fff;color:#222}
+.form .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.form .err{color:#b3261e;font-size:15px;display:none}
+.form .ok{display:none;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.05)}
+footer.site{padding:48px 0 36px;font-size:15px}
+footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+footer.site h4{font-size:16px;margin-bottom:10px}
+footer.site ul{list-style:none}
+footer.site li{margin:6px 0}
+footer.site .cred{margin-top:32px;padding-top:18px;border-top:1px solid rgba(127,127,127,.3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;opacity:.8}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.wa-float svg{width:30px;height:30px}
+@media (max-width:900px){
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:minmax(0,1fr)}
+  footer.site .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  body{font-size:17px}
+  .wrap{padding:0 18px}
+  section{padding:60px 0}
+  .menu-btn{display:block}
+  header.site nav{position:fixed;inset:var(--navtop,110px) 0 auto 0;max-height:0;overflow:hidden;transition:max-height .3s ease}
+  body.nav-open header.site nav{max-height:80vh;overflow:auto}
+  header.site nav ul{flex-direction:column;align-items:stretch;gap:0;padding:10px 18px 20px}
+  header.site nav a{display:block;padding:14px 12px;border-radius:12px}
+  .g2,.g4,.form .row{grid-template-columns:minmax(0,1fr)}
+}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+body{animation:entra .45s ease-out both}
+@keyframes entra{from{opacity:0}to{opacity:1}}
+.familia{padding:26px 0;font-size:15px}
+.familia .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center}
+.familia a{padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:700;border:1.5px solid currentColor}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+:root{--navy:#0D2A4A;--navy2:#081B31;--naranja:#F7931E;--hielo:#F1F5F9;--linea:#D7E0EA;--tinta:#0D1B2A;--verde:#18A058;--focus:#F7931E}
+body{font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--tinta);background:#fff}
+h1,h2,h3{font-family:"Sora",sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.02em}
+header.site{background:#fff;border-bottom:1px solid var(--linea)}
+header.site nav{background:#fff}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Sora";font-weight:800;font-size:22px;color:var(--navy)}
+.logo .a{width:36px;height:36px;border-radius:10px;background:var(--navy);color:var(--naranja);display:grid;place-items:center;font-size:22px}
+.logo b{color:var(--naranja);font-weight:800}
+header.site nav a{font-weight:600;color:var(--navy)}
+header.site nav a[aria-current]{background:var(--hielo)}
+.btn.main{background:var(--naranja);color:var(--navy2)}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.alt{border-color:var(--linea);color:var(--navy)}
+/* HERO: laptop pasando por el control de calidad */
+.hero{background:var(--navy);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:64px;padding-bottom:80px}
+.hero h1{font-size:clamp(40px,6vw,76px)}
+.hero p.lead{font-size:20px;max-width:40ch;margin:22px 0 30px;color:#C8D6E8}
+.marcas{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;color:#8FA6C3;font-family:"Sora";font-weight:700;font-size:18px}
+.banco{background:#12365E;border-radius:26px;padding:28px;position:relative}
+.banco svg{width:100%;height:auto}
+.check{list-style:none;margin-top:18px;display:grid;gap:10px}
+.check li{display:flex;align-items:center;gap:12px;font-weight:600;color:#8FA6C3;transition:color .3s}
+.check li i{width:26px;height:26px;border-radius:50%;border:2px solid #3B5C84;display:grid;place-items:center;font-style:normal;font-size:14px;transition:all .3s}
+.check li.ok{color:#fff}
+.check li.ok i{background:var(--verde);border-color:var(--verde);color:#fff}
+.scan{animation:scan 2.4s ease-in-out infinite}
+@keyframes scan{0%,100%{transform:translateY(0)}50%{transform:translateY(120px)}}
+.titulo{font-size:clamp(34px,4.6vw,56px);margin-bottom:14px;color:var(--navy)}
+.sub{font-size:19px;max-width:58ch;margin-bottom:40px;color:#41556E}
+.porque{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.porque div{border-top:4px solid var(--naranja);padding-top:18px}
+.porque h3{font-size:22px;color:var(--navy);margin-bottom:8px}
+.ahorro{background:var(--hielo);border-radius:28px;padding:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center}
+.ahorro input[type=range]{width:100%;accent-color:var(--naranja);height:40px}
+.ahorro .num{font-family:"Sora";font-weight:800;font-size:clamp(40px,6vw,64px);color:var(--navy)}
+/* equipos */
+.filtros{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.filtros button{border:1.5px solid var(--linea);background:#fff;color:var(--navy);font-weight:600;padding:10px 18px;border-radius:999px;cursor:pointer;min-height:44px}
+.filtros button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.eqs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+.eq{border:1.5px solid var(--linea);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:6px;transition:border-color .2s,transform .2s}
+.eq:hover{border-color:var(--naranja);transform:translateY(-3px)}
+.eq .ico{height:110px;border-radius:14px;background:var(--hielo);display:grid;place-items:center;margin-bottom:8px}
+.eq .ico svg{height:64px;width:auto;color:var(--navy)}
+.eq .m{font-size:14px;font-weight:600;color:var(--naranja)}
+.eq h3{font-size:21px;color:var(--navy)}
+.eq .spec{font-size:15px;color:#41556E}
+.eq .gar{font-size:14px;font-weight:600;color:var(--verde)}
+.eq .btn{margin-top:auto;align-self:flex-start;padding:10px 18px;min-height:44px}
+.nota{font-size:14px;color:#5B6E86;margin-top:18px}
+/* garantía: proceso */
+.proceso{list-style:none;display:grid;gap:0;counter-reset:s;max-width:760px}
+.proceso li{position:relative;padding:0 0 34px 64px}
+.proceso li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:"Sora";font-weight:700}
+.proceso li:after{content:"";position:absolute;left:21px;top:48px;bottom:4px;width:2px;background:var(--linea)}
+.proceso li:last-child:after{display:none}
+.proceso h3{font-size:22px;color:var(--navy);margin-bottom:6px}
+.equipo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.persona{background:var(--hielo);border-radius:20px;padding:24px}
+.persona .ini{width:56px;height:56px;border-radius:50%;background:var(--navy);color:var(--naranja);display:grid;place-items:center;font-family:"Sora";font-weight:800;font-size:20px;margin-bottom:12px}
+.persona h3{font-size:19px;color:var(--navy)}
+.linea-t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.linea-t b{display:block;font-family:"Sora";font-size:40px;color:var(--naranja)}
+.datos-c{list-style:none;display:grid;gap:14px}
+.datos-c a{color:var(--navy);font-weight:600}
+footer.site{background:var(--navy2);color:#C8D6E8}
+footer.site a{color:#fff}
+@media (max-width:900px){.hero .wrap,.ahorro{grid-template-columns:minmax(0,1fr)}.eqs,.equipo{grid-template-columns:repeat(2,minmax(0,1fr))}.porque,.linea-t{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.eqs,.equipo{grid-template-columns:minmax(0,1fr)}.ahorro{padding:26px}}
+</style>
+</head>
+<body class="p-nosotros">
+<div class="demo" role="note">Página de muestra · Propuesta de diseño para Alpha People, hecha por Jaredbro0o. No es la página oficial.</div>
+<header class="site"><div class="wrap bar">
+<a class="logo" href="index.html" aria-label="Alpha People, inicio"><span class="a">α</span><span>Alpha<b>People</b></span></a>
+<button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+<nav id="nav" aria-label="Principal"><ul><li><a href="index.html">Inicio</a></li><li><a href="equipos.html">Equipos</a></li><li><a href="garantia.html">Garantía</a></li><li><a href="empresas.html">Empresas</a></li><li><a href="nosotros.html" aria-current="page">Nosotros</a></li></ul></nav>
+</div></header>
+<main>
+
+<section style="background:var(--hielo)"><div class="wrap">
+<h1 class="titulo">Desde 2006 en Guayaquil</h1>
+<p class="sub">Alpha People Enterprise S.A. nació el 20 de febrero de 2006 como pionera en la distribución de computadoras semi nuevas de marcas como Dell, HP, IBM y Lenovo.</p>
+<div class="linea-t">
+<div class="reveal"><b>2006</b>Abrimos en Guayaquil importando equipos de marca.</div>
+<div class="reveal d1"><b>1 año</b>de garantía en cada equipo que vendemos.</div>
+<div class="reveal d2"><b>Directo</b>Somos importadores: sin intermediarios.</div>
+</div></div></section>
+<section><div class="wrap">
+<h2 class="titulo reveal">Te atienden</h2>
+<div class="equipo">
+<div class="persona reveal"><div class="ini">JG</div><h3>Jorge García Segura</h3><p>Gerente Comercial</p></div>
+<div class="persona reveal d1"><div class="ini">MZ</div><h3>Mónica Zamora Kravarovich</h3><p>Asesora Comercial</p></div>
+<div class="persona reveal d2"><div class="ini">MZ</div><h3>Margarita Zamora Loor</h3><p>Asesora Comercial</p></div>
+</div></div></section>
+<section style="padding-top:0"><div class="wrap grid g2" style="align-items:start">
+<div><h2 class="titulo">Visítanos</h2><p>Cdla. Lomas de La Prosperina, Av. José Gómez Gault, Complejo de Bodegas María Gabriela, Bodega #31, frente al UPC de la Cdla. San Felipe, Guayaquil</p><a class="btn navy" style="margin-top:20px" href="https://www.google.com/maps/search/Alpha+People+Enterprise+Guayaquil" target="_blank" rel="noopener">Abrir en Google Maps</a></div>
+<ul class="datos-c"><li>Teléfono: <a href="tel:+59346026255">(04) 602-6255</a>, extensiones 115, 114 y 107</li><li>Correo: <a href="mailto:ventas@alphapeople.com.ec">ventas@alphapeople.com.ec</a></li><li>Facebook: <a href="https://www.facebook.com/alphapeople1">alphapeople1</a></li></ul>
+</div></section>
+
+</main>
+
+<footer class="site"><div class="wrap">
+<div class="cols">
+<div><h4>Alpha People Enterprise S.A.</h4><p>Pioneros en computadoras semi nuevas de marca en Guayaquil, desde 2006.</p></div>
+<div><h4>Contacto</h4><ul><li><a href="tel:+59346026255">(04) 602-6255</a> · ext. 115, 114, 107</li><li><a href="mailto:ventas@alphapeople.com.ec">ventas@alphapeople.com.ec</a></li><li><a href="https://www.facebook.com/alphapeople1">Facebook</a></li></ul></div>
+<div><h4>Bodega</h4><p>Cdla. Lomas de La Prosperina, Av. José Gómez Gault, Complejo de Bodegas María Gabriela, Bodega #31, frente al UPC de la Cdla. San Felipe, Guayaquil</p></div>
+</div>
+<div class="cred"><span>© Alpha People</span><span>Propuesta de diseño por Jaredbro0o</span></div>
+</div></footer>
+
+<script>
+(function(){
+  var b=document.querySelector('.menu-btn');
+  function setTop(){var h=document.querySelector('header.site');if(h)document.documentElement.style.setProperty('--navtop',h.getBoundingClientRect().bottom+'px');}
+  if(b){b.addEventListener('click',function(){setTop();var o=document.body.classList.toggle('nav-open');b.setAttribute('aria-expanded',o);});
+    document.querySelectorAll('header.site nav a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('nav-open');b.setAttribute('aria-expanded','false');});});}
+  // Animación al hacer scroll
+  var rv=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    rv.forEach(function(el){io.observe(el);});
+  } else rv.forEach(function(el){el.classList.add('in');});
+  // Formularios que arman un mensaje de WhatsApp
+  document.querySelectorAll('form[data-wa]').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var err=f.querySelector('.err'),ok=f.querySelector('.ok'),falta=[],lineas=[f.dataset.intro||'Hola'];
+      f.querySelectorAll('[data-k]').forEach(function(el){
+        var v=(el.type==='radio')?(el.checked?el.value:null):el.value.trim();
+        if(el.type==='radio'&&!el.checked)return;
+        if(el.required&&!v)falta.push(el.dataset.k.toLowerCase());
+        if(v)lineas.push(el.dataset.k+': '+v);
+      });
+      if(falta.length){err.textContent='Falta: '+falta.join(', ')+'.';err.style.display='block';return;}
+      err.style.display='none';
+      var txt=lineas.join('\n'),w=f.dataset.wa;
+      if(w&&w.indexOf('http')===0){if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(function(){});window.open(w,'_blank','noopener');}
+      else if(w&&w.indexOf('mailto:')===0){location.href=w+'?subject='+encodeURIComponent(f.dataset.asunto||'Consulta')+'&body='+encodeURIComponent(txt);}
+      else if(w){window.open('https://wa.me/'+w+'?text='+encodeURIComponent(txt),'_blank','noopener');}
+      else if(navigator.clipboard){navigator.clipboard.writeText(txt).catch(function(){});}
+      if(ok)ok.style.display='block';
+    });
+  });
+})();
+</script>
+</body>
+</html>

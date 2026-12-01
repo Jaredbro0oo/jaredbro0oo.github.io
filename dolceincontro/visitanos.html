@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visítanos · Dolce Incontro</title>
+<meta name="description" content="Dolce Incontro en Guayaquil (Urdesa) y Quito.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html,body{overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--focus,#f60);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.demo-note{font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:7px 14px;background:#111;color:#eee;position:relative;z-index:200}
+[data-err]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+
+/* VOICE: pasticceria italiana, elegante y afectuosa
+   IDEA: la vitrina de una pastelería donde la gente se encuentra
+   PICTURE: vitrina con dulces detallados y una torta que se diseña en vivo
+   COLOUR and TYPE: rosa cipria, cacao, pistacho, dorado suave; Cormorant Garamond en cursiva, Jost
+   LAYOUT: composiciones centradas y simétricas, encabezado con el logo al centro */
+:root{--rs:#F3D9D5;--rs2:#fbeeea;--ca:#4A2A26;--pi:#A9BE7B;--or:#C9A35B;--cr:#FFFAF4;--gr:#8a6e68;--focus:#C9A35B}
+body{font:300 18px/1.7 Jost,system-ui,sans-serif;background:var(--cr);color:var(--ca)}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.02}
+em{font-style:italic}
+.w{max-width:1160px;margin:0 auto;padding:0 24px}
+.top{background:var(--cr);border-bottom:1px solid #eadbd3;position:sticky;top:0;z-index:50}
+.top .w{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;min-height:86px;gap:18px}
+.nl,.nr{display:flex;gap:28px;font-weight:400;font-size:16px}
+.nr{justify-content:flex-end}
+.nl a,.nr a{text-decoration:none;padding:8px 0;border-bottom:1px solid transparent}
+.nl a[aria-current],.nr a[aria-current]{border-color:var(--or);color:var(--or)}
+.logo{text-align:center;text-decoration:none}
+.logo b{display:block;font:italic 500 34px/1 "Cormorant Garamond",serif}
+.logo small{font-size:11px;letter-spacing:.42em;color:var(--or);font-weight:500}
+.hb{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 30px;border-radius:999px;text-decoration:none;font:500 16px Jost,sans-serif;letter-spacing:.04em;border:1px solid transparent;cursor:pointer}
+.btn.c{background:var(--ca);color:var(--cr)}.btn.o{border-color:var(--ca);color:var(--ca);background:transparent}.btn.p{background:var(--pi);color:#22301a}
+.btn svg{width:20px;height:20px}
+/* hero */
+.hero{text-align:center;padding:64px 0 80px;background:radial-gradient(80% 60% at 50% 100%,var(--rs),var(--cr) 70%)}
+.hero .k{font-size:13px;letter-spacing:.38em;color:var(--or);font-weight:500}
+.hero h1{font-size:clamp(62px,9vw,132px);font-style:italic;margin:14px 0 6px}
+.hero h1 span{color:var(--or)}
+.hero p{max-width:50ch;margin:0 auto 30px;color:var(--gr)}
+.hero .bt{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:40px}
+.vitrina{width:min(880px,100%);margin:0 auto;filter:drop-shadow(0 40px 40px rgba(74,42,38,.25))}
+.vitrina .pz{transition:transform .4s}
+.vitrina .brillo{animation:brillo 5s ease-in-out 1s infinite}
+@keyframes brillo{0%{transform:translateX(-120px);opacity:0}20%{opacity:.25}60%,100%{transform:translateX(760px);opacity:0}}
+/* ocasiones */
+.oc{padding:100px 0}
+.tit{font-size:clamp(44px,6vw,80px);text-align:center;font-style:italic}
+.sub{text-align:center;max-width:54ch;margin:10px auto 50px;color:var(--gr)}
+.posts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.post{background:#fff;padding:18px 18px 24px;box-shadow:0 18px 40px -24px rgba(74,42,38,.45);position:relative;transition:transform .35s}
+.post:nth-child(odd){transform:rotate(-1.4deg)}.post:nth-child(even){transform:rotate(1.4deg) translateY(14px)}
+.post:hover{transform:rotate(0) translateY(-6px)}
+.post .im{background:var(--rs2);aspect-ratio:5/4;display:grid;place-items:center;margin-bottom:16px}
+.post .im svg{width:86%}
+.post::after{content:"";position:absolute;top:12px;right:12px;width:38px;height:44px;background:repeating-linear-gradient(45deg,var(--pi) 0 4px,transparent 4px 8px);border:2px dotted #fff;opacity:.8}
+.post h3{font-size:32px;font-style:italic}
+.post p{font-size:16px;color:var(--gr)}
+/* diseña teaser */
+.dt{background:var(--ca);color:var(--cr);padding:90px 0;overflow:hidden}
+.dt .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.dt h2{font-size:clamp(46px,6vw,84px);font-style:italic}
+.dt h2 span{color:var(--rs)}
+.dt p{color:#e8d6cf;margin:14px 0 26px;max-width:44ch}
+.dt .torta{width:min(420px,100%);margin:0 auto}
+.dt .btn.c{background:var(--rs);color:var(--ca)}
+/* ciudades */
+.ci{padding:100px 0}
+.cds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cd{border:1px solid #eadbd3;padding:40px;text-align:center;background:#fff}
+.cd h3{font-size:54px;font-style:italic}
+.cd p{color:var(--gr);margin:6px 0 20px}
+.cita{background:var(--rs);text-align:center;padding:90px 24px}
+.cita p{font:italic 500 clamp(34px,4.6vw,62px)/1.15 "Cormorant Garamond",serif;max-width:22ch;margin:0 auto}
+.cita small{display:block;margin-top:16px;letter-spacing:.3em;font-size:12px;color:var(--gr)}
+.pie{background:var(--cr);border-top:1px solid #eadbd3;padding:50px 0 30px;text-align:center}
+.pie .logo b{font-size:40px}
+.pie ul{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.pie .cr{font-size:13px;color:var(--gr);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid #eadbd3;padding-top:16px;margin-top:20px}
+.waf{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 8px 24px rgba(74,42,38,.3)}
+.waf svg{width:28px;height:28px}
+/* dolci */
+.dh{text-align:center;padding:64px 0 30px}
+.dh h1{font-size:clamp(60px,8vw,120px);font-style:italic}
+.dh p{color:var(--gr);max-width:52ch;margin:6px auto 0}
+.cats{display:grid;gap:28px;padding:40px 0 60px}
+.cat{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center;border-top:1px solid #eadbd3;padding-top:28px}
+.cat:nth-child(even) .im{order:2}
+.cat .im{background:var(--rs2);aspect-ratio:5/4;display:grid;place-items:center;border-radius:200px 200px 0 0}
+.cat .im svg{width:80%}
+.cat h2{font-size:clamp(40px,4.6vw,62px);font-style:italic}
+.cat p{color:var(--gr);margin:6px 0 14px}
+.cat li{padding:8px 0;border-bottom:1px dotted #d9c6bd;display:flex;justify-content:space-between;gap:10px}
+.cat li span{color:var(--or);font-size:14px;font-weight:500}
+.dig{background:var(--rs);text-align:center;padding:60px 24px;margin-bottom:80px}
+.dig h2{font-size:44px;font-style:italic}
+.nota{font-size:14px;color:var(--gr)}
+/* diseñador */
+.dis{padding:50px 0 90px}
+.dis .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:start}
+.esc{background:radial-gradient(70% 70% at 50% 60%,#fff,var(--rs));border-radius:300px 300px 30px 30px;padding:60px 30px 30px;position:sticky;top:110px;text-align:center}
+.esc .torta{width:min(420px,100%);margin:0 auto}
+.esc p{font:italic 500 28px "Cormorant Garamond",serif}
+.dis h1{font-size:clamp(50px,6.4vw,92px);font-style:italic}
+.grupo{margin:18px 0}
+.grupo h2{font:500 14px Jost,sans-serif;letter-spacing:.24em;color:var(--or);margin-bottom:10px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops button{min-height:46px;padding:8px 18px;border-radius:999px;border:1px solid #d9c6bd;background:#fff;font:400 15px Jost,sans-serif;display:inline-flex;align-items:center;gap:8px}
+.ops button i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.ops button[aria-pressed=true]{background:var(--ca);color:var(--cr);border-color:var(--ca)}
+.form{display:grid;gap:14px;margin-top:10px}
+.form label{display:block;font-weight:500;margin-bottom:6px;font-size:15px}
+.form input,.form select,.form textarea{width:100%;min-height:50px;border:1px solid #d9c6bd;border-radius:14px;padding:10px 14px;background:#fff;font:400 16px Jost,sans-serif}
+.form .dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form [data-err]{color:#b3261e;font-weight:500}.form [data-ok]{display:none;background:#eef3e2;padding:12px;border-radius:14px}
+/* visitanos */
+.vs{padding:60px 0 100px}
+.vs h1{font-size:clamp(60px,8vw,120px);font-style:italic;text-align:center}
+.vs .sub{margin-bottom:40px}
+@media (max-width:980px){
+ .top .w{grid-template-columns:auto auto;justify-content:space-between}
+ .logo{text-align:left}
+ .hb{display:block;width:48px;height:48px;border:1px solid var(--ca);background:transparent;border-radius:50%}
+ .hb i{display:block;width:18px;height:1.5px;background:var(--ca);margin:4px auto}
+ .nl,.nr{display:none}
+ .nav-open .mm{opacity:1;pointer-events:auto}
+ .posts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dt .g,.dis .g,.cat{grid-template-columns:minmax(0,1fr)}
+ .cat:nth-child(even) .im{order:0}
+ .esc{position:relative;top:0}
+}
+.mm{position:fixed;inset:0;background:var(--rs);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:-1}
+.mm a{font:italic 500 44px "Cormorant Garamond",serif;text-decoration:none}
+@media (min-width:981px){.mm{display:none}}
+@media (max-width:620px){.posts,.cds{grid-template-columns:minmax(0,1fr)}.post:nth-child(even){transform:rotate(1.4deg)}.form .dos{grid-template-columns:minmax(0,1fr)}.cd{padding:28px}}
+</style>
+</head>
+<body class=" pg-visitanos">
+<div class="demo-note" role="note">Página de muestra · Propuesta de diseño para Dolce Incontro, hecha por Jaredbro0o. No es la página oficial.</div>
+<header class="top"><div class="w"><nav class="nl" aria-label="Principal"><a href="index.html">Inicio</a><a href="dolci.html">Nuestros dulces</a></nav>
+<a class="logo" href="index.html" aria-label="Dolce Incontro, inicio"><b>Dolce Incontro</b><small>PASTICCERIA</small></a>
+<nav class="nr" aria-label="Secundario"><a href="encargos.html">Diseña tu torta</a><a href="visitanos.html" aria-current=page>Visítanos</a></nav><button class="hb" data-navbtn aria-label="Abrir menú" aria-expanded="false"><i></i><i></i></button></div>
+<nav class="mm" data-navlinks aria-label="Menú móvil"><a href="index.html">Inicio</a><a href="dolci.html">Nuestros dulces</a><a href="encargos.html">Diseña tu torta</a><a href="visitanos.html" aria-current=page>Visítanos</a></nav></header><main class="vs"><div class="w"><h1>Visítanos</h1><p class="sub">Te esperamos en Guayaquil y en Quito.</p>
+<div class="cds"><div class="cd"><h3>Guayaquil</h3><p>Urdesa</p><a class="btn c" href="https://www.google.com/maps/search/Dolce+Incontro+Urdesa+Guayaquil" target="_blank" rel="noopener">Cómo llegar</a></div>
+<div class="cd"><h3>Quito</h3><p>Consulta nuestras ubicaciones</p><a class="btn o" href="https://www.google.com/maps/search/Dolce+Incontro+Quito" target="_blank" rel="noopener">Ver en el mapa</a></div></div>
+<p class="nota" style="text-align:center;margin-top:20px">Direcciones exactas y horarios por confirmar con Dolce Incontro.</p>
+<div class="dig" style="margin-top:50px"><h2>¿Prefieres que te lo llevemos?</h2><p style="margin:8px 0 20px;color:var(--gr)">Escríbenos y coordinamos tu pedido.</p><a class="btn c" href="https://wa.me/593985430764?text=Hola%20Dolce%20Incontro%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg> Escribir por WhatsApp</a></div></div></main><footer class="pie"><div class="w"><a class="logo" href="index.html"><b>Dolce Incontro</b><small>LA ALEGRÍA DEL ENCUENTRO</small></a>
+<ul><li><a href="https://wa.me/593985430764?text=Hola%20Dolce%20Incontro" target="_blank" rel="noopener">WhatsApp 098 543 0764</a></li><li><a href="https://www.instagram.com/dolceincontro/" target="_blank" rel="noopener">Instagram @dolceincontro</a></li><li><a href="https://www.flipsnack.com/A67986BBDC9/men-dolce-incontro-junio-2025-dzkehcuo7k" target="_blank" rel="noopener">Carta digital</a></li><li>Guayaquil y Quito</li></ul>
+<div class="cr"><span>© Dolce Incontro</span><span>Propuesta de diseño por Jaredbro0o</span></div></div></footer>
+<a class="waf" href="https://wa.me/593985430764?text=Hola%20Dolce%20Incontro" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></a>
+<script>
+(function(){
+  // Menú móvil: botón con [data-navbtn] alterna la clase nav-open en <body>
+  document.querySelectorAll('[data-navbtn]').forEach(function(b){
+    b.addEventListener('click',function(){var o=document.body.classList.toggle('nav-open');b.setAttribute('aria-expanded',o);});
+  });
+  document.querySelectorAll('[data-navlinks] a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('nav-open');});});
+  // Aparición al hacer scroll (opcional, cada sitio define .vis)
+  var rv=document.querySelectorAll('[data-in]');
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{threshold:.15});
+    rv.forEach(function(el){io.observe(el);});
+  } else rv.forEach(function(el){el.classList.add('vis');});
+  // Formularios -> mensaje de WhatsApp
+  document.querySelectorAll('form[data-wa]').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var err=f.querySelector('[data-err]'),ok=f.querySelector('[data-ok]'),falta=[],l=[f.dataset.intro||'Hola'];
+      f.querySelectorAll('[data-k]').forEach(function(el){
+        if((el.type==='radio'||el.type==='checkbox')&&!el.checked)return;
+        var v=el.value.trim();
+        if(el.required&&!v)falta.push(el.dataset.k.toLowerCase());
+        if(v)l.push(el.dataset.k+': '+v);
+      });
+      if(falta.length){if(err){err.textContent='Falta completar: '+falta.join(', ')+'.';err.style.display='block';}return;}
+      if(err)err.style.display='none';
+      window.sendWA(f.dataset.wa,l.join('\n'));
+      if(ok)ok.style.display='block';
+    });
+  });
+})();
+window.sendWA=function(w,txt){
+  if(w&&w.indexOf('http')===0){if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(function(){});window.open(w,'_blank','noopener');}
+  else if(w){window.open('https://wa.me/'+w+'?text='+encodeURIComponent(txt),'_blank','noopener');}
+};
+
+(function(){
+  var dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  function hm(x){var h=Math.floor(x),m=Math.round((x-h)*60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');}
+  var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Guayaquil'}));
+  var d=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+  document.querySelectorAll('[data-horario]').forEach(function(el){
+    var p=el.dataset.horario.split(','); // lun..dom
+    function rango(dd){var r=p[(dd+6)%7];if(!r||r==='-')return null;var a=r.split('-').map(Number);return a;}
+    var est=el.querySelector('.estado');if(!est)return;
+    var r=rango(d),ab=r&&h>=r[0]&&h<r[1];
+    el.classList.toggle('abierto',!!ab);
+    if(ab){est.textContent='Abierto ahora · cierra a las '+hm(r[1]);return;}
+    if(r&&h<r[0]){est.textContent='Cerrado · abre hoy a las '+hm(r[0]);return;}
+    for(var i=1;i<8;i++){var dd=(d+i)%7,rr=rango(dd);if(rr){est.textContent='Cerrado · abre el '+(i===1?'mañana':dias[dd])+' a las '+hm(rr[0]);return;}}
+  });
+})();
+</script>
+</body>
+</html>

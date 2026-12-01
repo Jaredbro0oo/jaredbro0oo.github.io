@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arma tu regalo · Gift Lab</title>
+<meta name="description" content="Gift Lab: desayunos sorpresa, arreglos florales y gift boxes con envío a domicilio en Guayaquil, Durán y Samborondón.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{line-height:1.6;font-size:18px}
+img,svg{max-width:100%;display:block}
+h1,h2,h3{overflow-wrap:break-word}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus,#e63);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 24px}
+.demo{font-size:13.5px;text-align:center;padding:7px 16px;background:#1a1a1a;color:#f2f2f2}
+.demo a{color:#fff}
+header.site{position:sticky;top:0;z-index:50}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+header.site nav ul{display:flex;gap:6px;list-style:none;align-items:center}
+header.site nav a{display:inline-block;padding:10px 14px;text-decoration:none;border-radius:999px}
+.menu-btn{display:none;background:none;border:0;width:48px;height:48px;cursor:pointer;border-radius:12px}
+.menu-btn span{display:block;width:24px;height:2.5px;margin:5px auto;background:currentColor;border-radius:2px;transition:transform .2s,opacity .2s}
+body.nav-open .menu-btn span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+body.nav-open .menu-btn span:nth-child(2){opacity:0}
+body.nav-open .menu-btn span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:700;border:2px solid transparent;cursor:pointer;text-align:center}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.grid{display:grid;gap:28px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+section{padding:84px 0}
+.form{display:grid;gap:16px}
+.form label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.form input,.form select,.form textarea{width:100%;min-height:48px;padding:12px 16px;border-radius:14px;border:1.5px solid rgba(0,0,0,.18);background:#fff;color:#222}
+.form .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.form .err{color:#b3261e;font-size:15px;display:none}
+.form .ok{display:none;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.05)}
+footer.site{padding:48px 0 36px;font-size:15px}
+footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+footer.site h4{font-size:16px;margin-bottom:10px}
+footer.site ul{list-style:none}
+footer.site li{margin:6px 0}
+footer.site .cred{margin-top:32px;padding-top:18px;border-top:1px solid rgba(127,127,127,.3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;opacity:.8}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.wa-float svg{width:30px;height:30px}
+@media (max-width:900px){
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:minmax(0,1fr)}
+  footer.site .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  body{font-size:17px}
+  .wrap{padding:0 18px}
+  section{padding:60px 0}
+  .menu-btn{display:block}
+  header.site nav{position:fixed;inset:var(--navtop,110px) 0 auto 0;max-height:0;overflow:hidden;transition:max-height .3s ease}
+  body.nav-open header.site nav{max-height:80vh;overflow:auto}
+  header.site nav ul{flex-direction:column;align-items:stretch;gap:0;padding:10px 18px 20px}
+  header.site nav a{display:block;padding:14px 12px;border-radius:12px}
+  .g2,.g4,.form .row{grid-template-columns:minmax(0,1fr)}
+}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+body{animation:entra .45s ease-out both}
+@keyframes entra{from{opacity:0}to{opacity:1}}
+.familia{padding:26px 0;font-size:15px}
+.familia .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center}
+.familia a{padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:700;border:1.5px solid currentColor}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+:root{--rosa:#F7B7C8;--rosa2:#FFE6EC;--vino:#7E1946;--mante:#FFF3D1;--tinta:#3B1029;--focus:#7E1946}
+body{font-family:"Outfit",system-ui,sans-serif;color:var(--tinta);background:#FFFAF7}
+h1,h2,h3{font-family:"Caprasimo",serif;font-weight:400;line-height:1.02}
+header.site{background:#FFFAF7}
+header.site nav{background:#FFFAF7}
+.logo{font-family:"Caprasimo";font-size:32px;text-decoration:none;color:var(--vino)}
+.logo span{color:#E2577F}
+header.site nav a{font-weight:600}
+header.site nav a[aria-current]{background:var(--rosa2);color:var(--vino)}
+header.site nav li:nth-child(3) a{background:var(--vino);color:#fff}
+.btn.main{background:var(--vino);color:#fff}
+.btn.alt{border-color:var(--vino);color:var(--vino)}
+/* HERO: la caja se abre */
+.hero{background:var(--rosa2);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:30px;align-items:center;padding-top:50px;padding-bottom:70px}
+.hero h1{font-size:clamp(52px,8vw,108px);color:var(--vino)}
+.hero p.lead{font-size:21px;max-width:34ch;margin:20px 0 30px}
+.regalo{position:relative;width:min(400px,90%);aspect-ratio:1;justify-self:center;cursor:pointer;border:0;background:none;padding:0}
+.regalo .caja{position:absolute;left:12%;right:12%;bottom:4%;height:52%;background:#E2577F;border-radius:14px}
+.regalo .caja:before{content:"";position:absolute;left:44%;width:12%;top:0;bottom:0;background:var(--mante)}
+.regalo .tapa{position:absolute;left:8%;right:8%;bottom:54%;height:14%;background:#C93F69;border-radius:12px;transform-origin:15% 100%;transition:transform .8s cubic-bezier(.3,1.5,.5,1)}
+.regalo .tapa:before{content:"";position:absolute;left:44%;width:12%;top:0;bottom:0;background:var(--mante)}
+.regalo .lazo{position:absolute;left:50%;bottom:100%;width:90px;height:46px;transform:translateX(-50%)}
+.regalo .lazo:before,.regalo .lazo:after{content:"";position:absolute;bottom:0;width:44px;height:40px;border:9px solid var(--mante);border-radius:50% 50% 10% 50%}
+.regalo .lazo:before{left:0;transform:rotate(-20deg)}.regalo .lazo:after{right:0;transform:scaleX(-1) rotate(-20deg)}
+.regalo.abierto .tapa{transform:translate(-4%,-60%) rotate(-28deg)}
+.sale{position:absolute;left:50%;bottom:48%;font-size:38px;opacity:0;transform:translate(-50%,0) scale(.3);transition:all .7s cubic-bezier(.3,1.5,.5,1)}
+.regalo.abierto .sale{opacity:1}
+.regalo.abierto .s1{transform:translate(-160%,-150%) scale(1) rotate(-12deg);transition-delay:.15s}
+.regalo.abierto .s2{transform:translate(-50%,-210%) scale(1.2);transition-delay:.25s}
+.regalo.abierto .s3{transform:translate(60%,-150%) scale(1) rotate(12deg);transition-delay:.35s}
+.regalo.abierto .s4{transform:translate(-110%,-280%) scale(.8);transition-delay:.45s}
+.regalo.abierto .s5{transform:translate(20%,-290%) scale(.8);transition-delay:.55s}
+.pista{font-size:15px;text-align:center;margin-top:10px;font-weight:600;color:var(--vino)}
+.titulo{font-size:clamp(40px,5.6vw,70px);color:var(--vino);margin-bottom:14px}
+.sub{font-size:20px;max-width:52ch;margin-bottom:40px}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cat{border-radius:28px;padding:28px;text-decoration:none;display:block;transition:transform .25s}
+.cat:hover{transform:rotate(-1.5deg) translateY(-4px)}
+.cat h3{font-size:30px;margin-bottom:8px;color:var(--vino)}
+.cat .ir{display:inline-block;margin-top:14px;font-weight:800}
+.ocasiones{display:flex;flex-wrap:wrap;gap:10px}
+.ocasiones span{padding:10px 18px;border-radius:999px;background:#fff;border:1.5px solid var(--rosa);font-weight:600}
+/* arma tu regalo */
+.armar{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:34px;align-items:start}
+fieldset{border:0;margin-bottom:28px}
+legend{font-family:"Caprasimo";font-size:28px;color:var(--vino);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;border-radius:999px;border:2px solid var(--rosa);background:#fff;font-weight:600;transition:all .15s}
+.chips input:checked+span{background:var(--vino);border-color:var(--vino);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--vino);outline-offset:2px}
+.tarjeta{position:sticky;top:100px;background:#fff;border-radius:26px;padding:28px;box-shadow:0 20px 50px rgba(126,25,70,.15);transform:rotate(1.2deg)}
+.tarjeta h3{font-size:30px;color:var(--vino);margin-bottom:10px}
+.tarjeta ul{list-style:none;margin:10px 0 16px}
+.tarjeta li{padding:6px 0;border-bottom:1px dashed var(--rosa)}
+.tarjeta .msj{font-family:"Caprasimo";font-size:21px;color:#C93F69;min-height:1.4em;margin:8px 0 18px;overflow-wrap:anywhere}
+.zonas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.zona{background:#fff;border-radius:26px;padding:30px;border:2px solid var(--rosa2)}
+.zona h3{font-size:34px;color:var(--vino)}
+.nota{font-size:14px;opacity:.8;margin-top:14px}
+footer.site{background:var(--vino);color:#FFE6EC}
+footer.site a{color:#fff}
+@media (max-width:900px){.hero .wrap,.armar{grid-template-columns:minmax(0,1fr)}.cats,.zonas{grid-template-columns:repeat(2,minmax(0,1fr))}.tarjeta{position:static;transform:none}}
+@media (max-width:600px){.cats,.zonas{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body class="p-arma">
+<div class="demo" role="note">Página de muestra · Propuesta de diseño para Gift Lab, hecha por Jaredbro0o. No es la página oficial.</div>
+<header class="site"><div class="wrap bar">
+<a class="logo" href="index.html" aria-label="Gift Lab, inicio">Gift<span>Lab</span></a>
+<button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+<nav id="nav" aria-label="Principal"><ul><li><a href="index.html">Inicio</a></li><li><a href="regalos.html">Regalos</a></li><li><a href="arma.html" aria-current="page">Arma tu regalo</a></li><li><a href="entregas.html">Entregas</a></li><li><a href="contacto.html">Contacto</a></li></ul></nav>
+</div></header>
+<main>
+
+<section><div class="wrap">
+<h1 class="titulo">Arma tu regalo</h1>
+<p class="sub">Escoge la base, súmale extras y escribe el mensaje de la tarjeta. Te llega todo listo por WhatsApp para confirmar.</p>
+<div class="armar">
+<form id="arma" onsubmit="return false">
+<fieldset><legend>1. La base</legend><div class="chips"><label><input type="radio" name="base" value="Desayuno sorpresa" checked><span>Desayuno sorpresa</span></label><label><input type="radio" name="base" value="Arreglo floral"><span>Arreglo floral</span></label><label><input type="radio" name="base" value="Gift box"><span>Gift box</span></label><label><input type="radio" name="base" value="Caja de dulces"><span>Caja de dulces</span></label></div></fieldset>
+<fieldset><legend>2. Extras</legend><div class="chips"><label><input type="checkbox" name="extra" value="Globo"><span>Globo</span></label><label><input type="checkbox" name="extra" value="Peluche"><span>Peluche</span></label><label><input type="checkbox" name="extra" value="Chocolates"><span>Chocolates</span></label><label><input type="checkbox" name="extra" value="Taza personalizada"><span>Taza personalizada</span></label><label><input type="checkbox" name="extra" value="Vino"><span>Vino</span></label><label><input type="checkbox" name="extra" value="Foto impresa"><span>Foto impresa</span></label></div></fieldset>
+<fieldset><legend>3. Colores</legend><div class="chips"><label><input type="radio" name="color" value="Rojos" checked><span>Rojos</span></label><label><input type="radio" name="color" value="Pastel"><span>Pastel</span></label><label><input type="radio" name="color" value="Girasoles"><span>Girasoles</span></label><label><input type="radio" name="color" value="Sorpréndeme"><span>Sorpréndeme</span></label></div></fieldset>
+<fieldset class="form"><legend>4. La entrega</legend>
+<div class="row"><div><label for="para">Para</label><input id="para" placeholder="Nombre de quien recibe"></div><div><label for="fecha">Fecha</label><input id="fecha" type="date"></div></div>
+<div><label for="zona">Zona</label><select id="zona"><option>Guayaquil</option><option>Durán</option><option>Samborondón</option></select></div>
+<div><label for="msj">Mensaje de la tarjeta</label><textarea id="msj" rows="3" maxlength="160" placeholder="Feliz cumple, te quiero mucho"></textarea></div>
+</fieldset>
+</form>
+<aside class="tarjeta" aria-live="polite"><h3>Tu regalo</h3><ul id="res"></ul><div class="msj" id="vmsj"></div>
+<button class="btn main" type="button" id="pedir" style="width:100%">Pedir por WhatsApp</button><p class="err" id="err" style="color:#b3261e;margin-top:10px"></p></aside>
+</div></div></section>
+<script>(function(){var f=document.getElementById('arma');
+var p=new URLSearchParams(location.search).get('base');if(p){f.querySelectorAll('[name=base]').forEach(function(i){if(p.indexOf(i.value.split(' ')[0])===0||i.value===p)i.checked=true;});}
+var d=document.getElementById('fecha');var t=new Date();d.min=t.toISOString().slice(0,10);
+function val(n){var x=f.querySelector('[name='+n+']:checked');return x?x.value:'';}
+function ex(){return Array.prototype.map.call(f.querySelectorAll('[name=extra]:checked'),function(i){return i.value;});}
+function pinta(){var l=['<li>'+val('base')+'</li>'];ex().forEach(function(e){l.push('<li>+ '+e+'</li>');});l.push('<li>Colores: '+val('color')+'</li>');var para=document.getElementById('para').value;if(para)l.push('<li>Para: '+para.replace(/</g,'')+'</li>');document.getElementById('res').innerHTML=l.join('');var m=document.getElementById('msj').value;document.getElementById('vmsj').textContent=m?'“'+m+'”':'';}
+f.addEventListener('input',pinta);f.addEventListener('change',pinta);pinta();
+document.getElementById('pedir').onclick=function(){var e=document.getElementById('err');if(!d.value){e.textContent='Escoge la fecha de entrega.';d.focus();return;}e.textContent='';
+var l=['Hola Gift Lab, quiero este regalo:','Base: '+val('base')];var x=ex();if(x.length)l.push('Extras: '+x.join(', '));l.push('Colores: '+val('color'));var para=document.getElementById('para').value;if(para)l.push('Para: '+para);l.push('Fecha: '+d.value);l.push('Zona: '+document.getElementById('zona').value);var m=document.getElementById('msj').value;if(m)l.push('Tarjeta: '+m);
+window.open('https://wa.me/593999205735?text='+encodeURIComponent(l.join('\n')),'_blank','noopener');};})();</script>
+</main>
+
+<footer class="site"><div class="wrap">
+<div class="cols">
+<div><h4>Gift Lab</h4><p>Regala sonrisas, crea recuerdos. Detalles hechos con amor en Guayaquil.</p></div>
+<div><h4>Pedidos</h4><ul><li><a href="https://wa.me/593999205735">WhatsApp 099 920 5735</a></li><li><a href="https://wa.me/593978743423">WhatsApp 097 874 3423</a></li><li><a href="mailto:giftlabec@hotmail.com">giftlabec@hotmail.com</a></li></ul></div>
+<div><h4>Síguenos</h4><ul><li><a href="https://www.instagram.com/giftlabec/">Instagram @giftlabec</a></li><li>Envíos a Guayaquil, Durán y Samborondón</li></ul></div>
+</div>
+<div class="cred"><span>© Gift Lab</span><span>Propuesta de diseño por Jaredbro0o</span></div>
+</div></footer>
+<a class="wa-float" href="https://wa.me/593999205735?text=Hola%20Gift%20Lab%2C%20quiero%20hacer%20un%20pedido." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></a>
+<script>
+(function(){
+  var b=document.querySelector('.menu-btn');
+  function setTop(){var h=document.querySelector('header.site');if(h)document.documentElement.style.setProperty('--navtop',h.getBoundingClientRect().bottom+'px');}
+  if(b){b.addEventListener('click',function(){setTop();var o=document.body.classList.toggle('nav-open');b.setAttribute('aria-expanded',o);});
+    document.querySelectorAll('header.site nav a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('nav-open');b.setAttribute('aria-expanded','false');});});}
+  // Animación al hacer scroll
+  var rv=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    rv.forEach(function(el){io.observe(el);});
+  } else rv.forEach(function(el){el.classList.add('in');});
+  // Formularios que arman un mensaje de WhatsApp
+  document.querySelectorAll('form[data-wa]').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var err=f.querySelector('.err'),ok=f.querySelector('.ok'),falta=[],lineas=[f.dataset.intro||'Hola'];
+      f.querySelectorAll('[data-k]').forEach(function(el){
+        var v=(el.type==='radio')?(el.checked?el.value:null):el.value.trim();
+        if(el.type==='radio'&&!el.checked)return;
+        if(el.required&&!v)falta.push(el.dataset.k.toLowerCase());
+        if(v)lineas.push(el.dataset.k+': '+v);
+      });
+      if(falta.length){err.textContent='Falta: '+falta.join(', ')+'.';err.style.display='block';return;}
+      err.style.display='none';
+      var txt=lineas.join('\n'),w=f.dataset.wa;
+      if(w&&w.indexOf('http')===0){if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(function(){});window.open(w,'_blank','noopener');}
+      else if(w&&w.indexOf('mailto:')===0){location.href=w+'?subject='+encodeURIComponent(f.dataset.asunto||'Consulta')+'&body='+encodeURIComponent(txt);}
+      else if(w){window.open('https://wa.me/'+w+'?text='+encodeURIComponent(txt),'_blank','noopener');}
+      else if(navigator.clipboard){navigator.clipboard.writeText(txt).catch(function(){});}
+      if(ok)ok.style.display='block';
+    });
+  });
+})();
+</script>
+</body>
+</html>
