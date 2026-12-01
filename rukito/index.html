@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rukito Grill &amp; Drink · Parrilla en Guayaquil</title>
+<meta name="description" content="Rukito Grill &amp; Drink: parrilla, arroz con chicle y promos para compartir en 7 locales de Guayaquil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{line-height:1.6;font-size:18px}
+img,svg{max-width:100%;display:block}
+h1,h2,h3{overflow-wrap:break-word}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus,#e63);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 24px}
+.demo{font-size:13.5px;text-align:center;padding:7px 16px;background:#1a1a1a;color:#f2f2f2}
+.demo a{color:#fff}
+header.site{position:sticky;top:0;z-index:50}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+header.site nav ul{display:flex;gap:6px;list-style:none;align-items:center}
+header.site nav a{display:inline-block;padding:10px 14px;text-decoration:none;border-radius:999px}
+.menu-btn{display:none;background:none;border:0;width:48px;height:48px;cursor:pointer;border-radius:12px}
+.menu-btn span{display:block;width:24px;height:2.5px;margin:5px auto;background:currentColor;border-radius:2px;transition:transform .2s,opacity .2s}
+body.nav-open .menu-btn span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+body.nav-open .menu-btn span:nth-child(2){opacity:0}
+body.nav-open .menu-btn span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:700;border:2px solid transparent;cursor:pointer;text-align:center}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.grid{display:grid;gap:28px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+section{padding:84px 0}
+.form{display:grid;gap:16px}
+.form label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.form input,.form select,.form textarea{width:100%;min-height:48px;padding:12px 16px;border-radius:14px;border:1.5px solid rgba(0,0,0,.18);background:#fff;color:#222}
+.form .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.form .err{color:#b3261e;font-size:15px;display:none}
+.form .ok{display:none;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.05)}
+footer.site{padding:48px 0 36px;font-size:15px}
+footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+footer.site h4{font-size:16px;margin-bottom:10px}
+footer.site ul{list-style:none}
+footer.site li{margin:6px 0}
+footer.site .cred{margin-top:32px;padding-top:18px;border-top:1px solid rgba(127,127,127,.3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;opacity:.8}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.wa-float svg{width:30px;height:30px}
+@media (max-width:900px){
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:minmax(0,1fr)}
+  footer.site .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  body{font-size:17px}
+  .wrap{padding:0 18px}
+  section{padding:60px 0}
+  .menu-btn{display:block}
+  header.site nav{position:fixed;inset:var(--navtop,110px) 0 auto 0;max-height:0;overflow:hidden;transition:max-height .3s ease}
+  body.nav-open header.site nav{max-height:80vh;overflow:auto}
+  header.site nav ul{flex-direction:column;align-items:stretch;gap:0;padding:10px 18px 20px}
+  header.site nav a{display:block;padding:14px 12px;border-radius:12px}
+  .g2,.g4,.form .row{grid-template-columns:minmax(0,1fr)}
+}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+body{animation:entra .45s ease-out both}
+@keyframes entra{from{opacity:0}to{opacity:1}}
+.familia{padding:26px 0;font-size:15px}
+.familia .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center}
+.familia a{padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:700;border:1.5px solid currentColor}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+:root{--rojo:#E1251B;--rojoOsc:#A8150E;--brasa:#FF7A1A;--queso:#FFC83D;--carbon:#191414;--humo:#2A2222;--hueso:#F4F0EA;--focus:#FFC83D}
+body{font-family:"Manrope",system-ui,sans-serif;background:var(--hueso);color:var(--carbon)}
+h1,h2,h3{font-family:"Big Shoulders Display",sans-serif;font-weight:900;line-height:.9;letter-spacing:.005em;text-transform:uppercase}
+header.site{background:var(--carbon);color:#fff}
+header.site nav{background:var(--carbon)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.sello-l{width:44px;height:44px;border-radius:50%;background:var(--rojo);display:grid;place-items:center;font-family:"Big Shoulders Display";font-weight:900;font-size:26px;box-shadow:0 0 0 3px #fff inset}
+.logo .t{font-family:"Big Shoulders Display";font-weight:900;font-size:28px;line-height:.9;display:flex;flex-direction:column}
+.logo small{font-family:"Manrope";font-weight:800;font-size:11px;letter-spacing:.18em;color:var(--queso)}
+header.site nav a{font-weight:600;color:#eee}
+header.site nav a[aria-current]{color:var(--queso)}
+header.site nav li:last-child a{background:var(--rojo);color:#fff}
+.btn{font-weight:800}
+.btn.main{background:var(--rojo);color:#fff}
+.btn.main:hover{background:var(--rojoOsc)}
+.btn.queso{background:var(--queso);color:var(--carbon)}
+.btn.alt{border-color:#fff;color:#fff}
+.btn.alt2{border-color:var(--carbon);color:var(--carbon)}
+/* HERO */
+.hero{position:relative;background:radial-gradient(120% 90% at 70% 110%,#5a1a0c 0%,#2a1210 38%,var(--carbon) 70%);color:#fff;overflow:hidden;min-height:min(92vh,820px);display:flex;align-items:center}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;z-index:2;padding-top:60px;padding-bottom:70px}
+.hero h1{font-size:clamp(76px,15vw,220px);line-height:.82}
+.hero h1 span{display:block;color:var(--rojo);-webkit-text-stroke:0}
+.hero p{font-size:20px;max-width:40ch;margin:24px 0 30px;color:#e6dcd6}
+.chicle{position:absolute;right:24px;top:70px;z-index:2;background:var(--queso);color:var(--carbon);font-family:"Big Shoulders Display";font-weight:900;font-size:clamp(20px,2.4vw,30px);padding:18px 22px 26px;border-radius:20px;transform:rotate(6deg);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.chicle svg{position:absolute;left:18px;right:18px;bottom:-34px;width:calc(100% - 36px);height:40px;overflow:visible}
+.chicle path{animation:estira 3.2s ease-in-out infinite}
+@keyframes estira{0%,100%{transform:scaleY(.6)}50%{transform:scaleY(1.15)}}
+.contadores{display:flex;gap:42px;flex-wrap:wrap;margin-top:44px}
+.contadores b{display:block;font-family:"Big Shoulders Display";font-size:56px;line-height:1;color:var(--queso)}
+.contadores span{font-size:14px;color:#cfc3bc}
+/* PROMO DEL DÍA */
+.promo{background:var(--rojo);color:#fff}
+.promo .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center;padding-top:30px;padding-bottom:30px}
+.promo .dia{font-family:"Big Shoulders Display";font-weight:900;font-size:22px;background:#fff;color:var(--rojo);padding:10px 16px;border-radius:12px;text-transform:uppercase}
+.promo h2{font-size:clamp(30px,4vw,48px)}
+.promo p{opacity:.92}
+/* BLOQUES */
+.titulo{font-size:clamp(54px,9vw,120px);margin-bottom:14px}
+.titulo span{color:var(--rojo)}
+.sub{font-size:19px;max-width:54ch;margin-bottom:40px;color:#4b4040}
+.platos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.plato{background:var(--carbon);color:#fff;border-radius:28px;padding:30px;min-height:260px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.plato:hover{transform:translateY(-6px)}
+.plato::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-60px;top:-60px;background:radial-gradient(circle,var(--brasa),transparent 70%);opacity:.55;transition:opacity .35s}
+.plato:hover::before{opacity:.9}
+.plato h3{font-size:40px;position:relative}
+.plato p{color:#d8cdc6;position:relative;margin-top:8px}
+.plato .et{position:relative;align-self:flex-start;background:var(--queso);color:var(--carbon);font-weight:800;font-size:13px;padding:4px 12px;border-radius:999px;margin-bottom:auto}
+.banda{background:var(--carbon);color:#fff;overflow:hidden;padding:22px 0}
+.banda .cinta{display:flex;gap:44px;white-space:nowrap;font-family:"Big Shoulders Display";font-weight:900;font-size:44px;text-transform:uppercase;animation:corre 28s linear infinite;width:max-content}
+.banda .cinta span:nth-child(even){color:var(--rojo)}
+@keyframes corre{to{transform:translateX(-50%)}}
+/* MENÚ */
+.filtros{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px;position:sticky;top:80px;z-index:5;padding:10px 0;background:var(--hueso)}
+.filtros button{min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--carbon);background:transparent;font-weight:800;cursor:pointer;transition:background .2s,color .2s}
+.filtros button[aria-pressed=true]{background:var(--carbon);color:var(--queso)}
+.cat{margin-bottom:50px;transition:opacity .3s}
+.cat[hidden]{display:none}
+.cat h2{font-size:50px;margin-bottom:16px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:20px 0;border-bottom:2px solid #ddd3ca}
+.item h3{font-family:"Manrope";text-transform:none;font-weight:800;font-size:21px;line-height:1.2}
+.item p{color:#5a4e4e}
+.item a{font-weight:800;color:var(--rojo);text-decoration:none;white-space:nowrap}
+.aviso{background:#fff;border-left:6px solid var(--queso);padding:18px 22px;border-radius:12px;margin-top:20px}
+/* LOCALES */
+.locs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.loc{background:#fff;border-radius:24px;padding:26px;border:2px solid #e7ddd3;display:flex;flex-direction:column;gap:8px;transition:border-color .2s,transform .3s}
+.loc:hover{border-color:var(--rojo);transform:translateY(-4px)}
+.loc h3{font-size:36px}
+.loc .estado{font-weight:800;font-size:15px;color:#8a7c7c;display:flex;align-items:center;gap:8px}
+.loc .estado::before{content:"";width:10px;height:10px;border-radius:50%;background:#b8aaa3}
+.loc.abierto .estado{color:#1b8a4b}
+.loc.abierto .estado::before{background:#22b35e;box-shadow:0 0 0 5px #22b35e2e;animation:late 1.6s ease-in-out infinite}
+@keyframes late{50%{box-shadow:0 0 0 9px #22b35e10}}
+.loc .btns{margin-top:auto;padding-top:10px}
+.loc .btn{min-height:42px;padding:8px 16px;font-size:15px}
+.horas{font-size:14px;color:#6a5d5d}
+/* HISTORIA */
+.linea{list-style:none;position:relative;padding-left:40px;counter-reset:a}
+.linea::before{content:"";position:absolute;left:12px;top:6px;bottom:6px;width:4px;background:linear-gradient(var(--rojo),var(--brasa),var(--queso));border-radius:2px}
+.linea li{position:relative;padding:0 0 46px}
+.linea li::before{content:"";position:absolute;left:-36px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--hueso);border:4px solid var(--rojo)}
+.linea .anio{font-family:"Big Shoulders Display";font-weight:900;font-size:22px;color:var(--rojo)}
+.linea h3{font-size:44px;margin:4px 0 8px}
+.linea p{max-width:60ch;color:#4b4040}
+/* FORM */
+.panel{background:#fff;border-radius:28px;padding:34px;border:2px solid #e7ddd3}
+.dos{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
+.familia{background:var(--humo);color:#fff}
+footer.site{background:var(--carbon);color:#cfc3bc}
+footer.site h4{color:var(--queso);font-family:"Manrope"}
+@media (max-width:900px){.platos,.locs{grid-template-columns:repeat(2,minmax(0,1fr))}.dos{grid-template-columns:minmax(0,1fr)}.promo .wrap{grid-template-columns:minmax(0,1fr)}.chicle{position:relative;right:auto;top:auto;display:inline-block;margin-bottom:44px;font-size:20px}}
+@media (max-width:620px){.platos,.locs{grid-template-columns:minmax(0,1fr)}.filtros{top:72px}.panel{padding:24px}.item{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body class="p-inicio">
+<div class="demo" role="note">Página de muestra · Propuesta de diseño para Rukito Grill &amp; Drink, hecha por Jaredbro0o. No es la página oficial.</div>
+<header class="site"><div class="wrap bar">
+<a class="logo" href="index.html" aria-label="Rukito, inicio"><span class="sello-l">R</span><span class="t">RUKITO<small>Grill &amp; Drink</small></span></a>
+<button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+<nav id="nav" aria-label="Principal"><ul><li><a href="index.html" aria-current="page">Inicio</a></li><li><a href="menu.html">Menú</a></li><li><a href="locales.html">Locales</a></li><li><a href="historia.html">Nuestra historia</a></li><li><a href="reservas.html">Reservar</a></li></ul></nav>
+</div></header>
+<main>
+
+<section class="hero" style="padding:0"><canvas id="brasas" aria-hidden="true"></canvas>
+
+  <div class="wrap">
+<div class="chicle" aria-hidden="true">#arrozconchicle<svg viewBox="0 0 200 40" preserveAspectRatio="none"><path d="M10 0c0 20 6 30 12 40M60 0c0 26-4 32 2 40M120 0c2 24 8 30 4 40M170 0c-2 18 4 30 10 40" stroke="#FFC83D" stroke-width="7" fill="none" stroke-linecap="round" style="transform-origin:top"/></svg></div>
+    <h1>Rukito<span>Grill &amp; Drink</span></h1>
+    <p>Parrilla, el famoso arroz con chicle y promos para compartir. De un garaje en 2019 a siete locales en Guayaquil.</p>
+    <div class="btns"><a class="btn main" href="https://wa.me/593992807988?text=Hola%20Rukito%2C%20quiero%20hacer%20un%20pedido%20a%20domicilio" target="_blank" rel="noopener">Pedir a domicilio</a><a class="btn alt" href="reservas.html">Reservar mesa</a><a class="btn alt" href="menu.html">Ver menú</a></div>
+    <div class="contadores"><div><b data-n="7">7</b><span>locales en Guayaquil</span></div><div><b data-n="627" data-s=" mil">627 mil</b><span>seguidores en Instagram</span></div><div><b data-n="2019">2019</b><span>empezamos en un garaje</span></div></div>
+  </div>
+</section>
+<div class="promo"><div class="wrap">
+  <span class="dia" id="pdia">Hoy</span>
+  <div><h2 id="ptit">Promo de la semana</h2><p id="pdes">Mira la promo vigente en nuestras historias.</p></div>
+  <a class="btn queso" href="https://wa.me/593992807988?text=Hola%20Rukito%2C%20quiero%20la%20promo%20de%20hoy" target="_blank" rel="noopener">Quiero la promo</a>
+</div></div>
+<section><div class="wrap">
+  <h2 class="titulo reveal">Lo que <span>se pide</span></h2>
+  <div class="platos">
+    <article class="plato reveal"><span class="et">El sello</span><h3>Arroz con chicle</h3><p>Queso que se estira en cada cucharada.</p></article>
+    <article class="plato reveal d1"><span class="et">Parrilla</span><h3>Pollo al carbón</h3><p>El favorito para empezar la semana.</p></article>
+    <article class="plato reveal d2"><span class="et">Martes</span><h3>Lomo fino</h3><p>De cerdo, jugoso y a la parrilla.</p></article>
+  </div>
+  <div class="btns reveal" style="margin-top:34px"><a class="btn main" href="menu.html">Ver menú completo</a><a class="btn alt2" href="locales.html">Buscar mi local</a></div>
+</div></section>
+<div class="banda" aria-hidden="true"><div class="cinta"><span>Arroz con chicle</span><span>Parrilla</span><span>Promos</span><span>Grill &amp; Drink</span><span>7 locales</span><span>Guayaquil</span><span>Arroz con chicle</span><span>Parrilla</span><span>Promos</span><span>Grill &amp; Drink</span><span>7 locales</span><span>Guayaquil</span><span>Arroz con chicle</span><span>Parrilla</span><span>Promos</span><span>Grill &amp; Drink</span><span>7 locales</span><span>Guayaquil</span><span>Arroz con chicle</span><span>Parrilla</span><span>Promos</span><span>Grill &amp; Drink</span><span>7 locales</span><span>Guayaquil</span></div></div>
+
+</main>
+<div class="familia"><div class="wrap"><span>De la misma familia:</span><a href="../prego/">Prego</a><a href="../fibydog/">FibyDog</a><a href="../julio-chang/">Ver las 3 marcas</a></div></div>
+<footer class="site"><div class="wrap">
+<div class="cols">
+<div><p style="font-family:'Big Shoulders Display';font-weight:900;font-size:34px;color:#fff">RUKITO <span style="color:var(--rojo)">GRILL &amp; DRINK</span></p><p>Desde 2019, de un garaje a siete locales en Guayaquil.</p></div>
+<div><h4>Locales</h4><ul><li>Alborada</li><li>Urdesa</li><li>Avalon Plaza</li><li>Aventura Plaza</li><li>Mall del Sur</li><li>Vía a la Costa</li><li>Vermont</li></ul></div>
+<div><h4>Pedidos y reservas</h4><ul><li><a href="https://wa.me/593992807988" target="_blank" rel="noopener">WhatsApp 099 280 7988</a></li><li><a href="https://www.instagram.com/rukito_gd/" target="_blank" rel="noopener">Instagram @rukito_gd</a></li><li><a href="reservas.html">Reservar una mesa</a></li></ul></div>
+</div>
+<div class="cred"><span>© Rukito Grill &amp; Drink</span><span>Propuesta de diseño por Jaredbro0o</span></div>
+</div></footer>
+<a class="wa-float" href="https://wa.me/593992807988?text=Hola%20Rukito%2C%20quiero%20hacer%20un%20pedido%20a%20domicilio" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></a>
+<script>
+(function(){
+  var b=document.querySelector('.menu-btn');
+  function setTop(){var h=document.querySelector('header.site');if(h)document.documentElement.style.setProperty('--navtop',h.getBoundingClientRect().bottom+'px');}
+  if(b){b.addEventListener('click',function(){setTop();var o=document.body.classList.toggle('nav-open');b.setAttribute('aria-expanded',o);});
+    document.querySelectorAll('header.site nav a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('nav-open');b.setAttribute('aria-expanded','false');});});}
+  // Animación al hacer scroll
+  var rv=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    rv.forEach(function(el){io.observe(el);});
+  } else rv.forEach(function(el){el.classList.add('in');});
+  // Formularios que arman un mensaje de WhatsApp
+  document.querySelectorAll('form[data-wa]').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var err=f.querySelector('.err'),ok=f.querySelector('.ok'),falta=[],lineas=[f.dataset.intro||'Hola'];
+      f.querySelectorAll('[data-k]').forEach(function(el){
+        var v=(el.type==='radio')?(el.checked?el.value:null):el.value.trim();
+        if(el.type==='radio'&&!el.checked)return;
+        if(el.required&&!v)falta.push(el.dataset.k.toLowerCase());
+        if(v)lineas.push(el.dataset.k+': '+v);
+      });
+      if(falta.length){err.textContent='Falta: '+falta.join(', ')+'.';err.style.display='block';return;}
+      err.style.display='none';
+      if(f.dataset.wa){window.open('https://wa.me/'+f.dataset.wa+'?text='+encodeURIComponent(lineas.join('\n')),'_blank','noopener');}
+      else if(navigator.clipboard){navigator.clipboard.writeText(lineas.join('\n')).catch(function(){});}
+      if(ok)ok.style.display='block';
+    });
+  });
+})();
+
+(function(){
+  var c=document.getElementById('brasas');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var x=c.getContext('2d'),W,H,P=[],dpr=Math.min(window.devicePixelRatio||1,2);
+  function rs(){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);}
+  rs();addEventListener('resize',rs);
+  function nueva(){return{x:Math.random()*W,y:H+10,r:Math.random()*2.6+.8,v:Math.random()*0.9+.4,o:Math.random()*.6+.4,w:Math.random()*2*Math.PI,c:Math.random()<.7?'255,122,26':'255,200,61'};}
+  for(var i=0;i<70;i++){var p=nueva();p.y=Math.random()*H;P.push(p);}
+  var vis=true;new IntersectionObserver(function(e){vis=e[0].isIntersecting;}).observe(c);
+  (function loop(){requestAnimationFrame(loop);if(!vis)return;x.clearRect(0,0,W,H);
+    P.forEach(function(p,i){p.y-=p.v;p.w+=.02;p.x+=Math.sin(p.w)*.4;var f=Math.max(0,p.y/H);
+      x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle='rgba('+p.c+','+(p.o*f)+')';x.shadowBlur=12;x.shadowColor='rgba('+p.c+',.9)';x.fill();
+      if(p.y<-10)P[i]=nueva();});
+  })();
+})();
+
+(function(){var P={1: ["Lunes de pollo", "2 pollos por $14, con guarnición a elección."], 2: ["Martes de lomo fino", "Lomo fino de cerdo al carbón."]};var d=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Guayaquil'})).getDay();
+var dias=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+var p=P[d]||['Promo de la semana','Mira la promo vigente en nuestras historias de Instagram.'];
+document.getElementById('pdia').textContent='Hoy '+dias[d];document.getElementById('ptit').textContent=p[0];document.getElementById('pdes').textContent=p[1];})();
+
+(function(){var els=document.querySelectorAll('[data-n]');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+els.forEach(function(el){var n=+el.dataset.n,suf=el.dataset.s||'',t0=null;el.textContent='0'+suf;
+new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconnect();
+(function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1400),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=v+suf;if(k<1)requestAnimationFrame(step);})(performance.now());}).observe(el);});})();
+</script>
+</body>
+</html>
