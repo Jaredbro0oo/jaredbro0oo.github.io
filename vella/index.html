@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vella Beauty Bar · Más que belleza, una experiencia</title>
+<meta name="description" content="Vella Beauty Bar en Urdesa Central: hair, nails, lashes y spa. Lunes a sábado de 10:00 a 19:00.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html,body{overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--focus,#f60);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.demo-note{font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:7px 14px;background:#111;color:#eee;position:relative;z-index:200}
+[data-err]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+
+/* VOICE: editorial, sobrio y lujoso
+   IDEA: la portada de una revista de belleza, con Vella como cabecera
+   PICTURE: un perfil dibujado a línea que se traza solo
+   COLOUR and TYPE: blanco papel, negro tinta, champán, piedra; Bodoni Moda, Outfit
+   LAYOUT: retícula de revista, cabecera gigante, menú de experiencias como carta de bar */
+:root{--pp:#FBFAF7;--tn:#141414;--ch:#C8A97E;--pi:#E9DCC9;--gr:#6b6b66;--focus:#C8A97E}
+body{font:300 17px/1.7 Outfit,system-ui,sans-serif;background:var(--pp);color:var(--tn)}
+h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:400;line-height:1}
+.w{max-width:1200px;margin:0 auto;padding:0 24px}
+.top{border-bottom:1px solid var(--tn);background:var(--pp);position:sticky;top:0;z-index:50}
+.top .w{display:flex;justify-content:space-between;align-items:center;min-height:62px;gap:14px;font-size:14px;letter-spacing:.14em}
+.top a{text-decoration:none}
+.top .logo{font:600 22px "Bodoni Moda",serif;letter-spacing:.3em}
+.nav{display:flex;gap:24px}
+.nav a[aria-current]{border-bottom:1px solid var(--tn)}
+.nav a.ag{background:var(--tn);color:var(--pp);padding:8px 18px}
+.hb{display:none;width:46px;height:46px;border:1px solid var(--tn);background:transparent}
+.hb i{display:block;width:18px;height:1.5px;background:var(--tn);margin:4px auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 28px;text-decoration:none;font:500 15px Outfit,sans-serif;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--tn);cursor:pointer;background:transparent;color:var(--tn)}
+.btn.n{background:var(--tn);color:var(--pp)}.btn.c{background:var(--ch);border-color:var(--ch);color:var(--tn)}
+.btn svg{width:18px;height:18px}
+/* portada */
+.cover{padding:26px 0 60px;border-bottom:1px solid var(--tn)}
+.issue{display:flex;justify-content:space-between;font-size:13px;letter-spacing:.2em;border-bottom:1px solid var(--tn);padding-bottom:10px}
+.mast{font:400 clamp(110px,24vw,330px)/.82 "Bodoni Moda",serif;letter-spacing:-.02em;text-align:center;margin:18px 0 0}
+.cv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;margin-top:-20px}
+.cl{display:grid;gap:26px}
+.cl div b{display:block;font:italic 400 clamp(26px,2.6vw,36px)/1.05 "Bodoni Moda",serif}
+.cl div span{font-size:14px;color:var(--gr);letter-spacing:.06em}
+.cl.r{text-align:right}
+.perfil{width:100%;max-width:440px;margin:0 auto;display:block}
+.tr{stroke-dasharray:1400;stroke-dashoffset:1400;animation:traza 3.2s cubic-bezier(.6,.1,.2,1) .3s forwards}
+.pt{opacity:0;animation:ap 1s 2.8s forwards}
+@keyframes traza{to{stroke-dashoffset:0}}@keyframes ap{to{opacity:1}}
+.lema{text-align:center;margin-top:30px}
+.lema p{font:italic 400 clamp(28px,3.4vw,46px)/1.15 "Bodoni Moda",serif}
+.lema .bt{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+/* menú */
+.menu{padding:100px 0;border-bottom:1px solid var(--tn)}
+.mh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.mh h2{font-size:clamp(52px,7vw,104px)}
+.mh p{max-width:36ch;color:var(--gr)}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--tn)}
+.cat{padding:34px 30px 34px 0;border-bottom:1px solid var(--tn)}
+.cat:nth-child(even){padding:34px 0 34px 30px;border-left:1px solid var(--tn)}
+.cat h3{font-size:54px;font-style:italic}
+.cat h3 small{font:400 13px Outfit,sans-serif;letter-spacing:.24em;font-style:normal;margin-left:10px;color:var(--gr)}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;padding:14px 0;border-bottom:1px dotted #bdb6aa}
+.it:last-child{border:0}
+.it b{font-weight:500;font-size:19px}.it i{font-style:normal;color:var(--ch);font-weight:500;white-space:nowrap}
+.it span{grid-column:1/-1;color:var(--gr);font-size:15px}
+/* experiencia */
+.exp{background:var(--tn);color:var(--pp);padding:100px 0}
+.exp .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.exp h2{font-size:clamp(46px,6vw,86px);margin-bottom:40px}
+.exp h2 em{color:var(--ch)}
+.ex b{font:400 70px/1 "Bodoni Moda",serif;color:var(--ch);display:block}
+.ex h3{font-size:30px;margin:8px 0}
+.ex p{color:#bdb6aa}
+.ubi{padding:100px 0}
+.ubi .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:center}
+.ubi h2{font-size:clamp(46px,6vw,86px)}
+.ubi .estado{display:inline-block;margin:14px 0;letter-spacing:.12em;font-size:14px;border:1px solid var(--tn);padding:6px 14px}
+.abierto .estado{background:var(--tn);color:var(--pp)}
+.horas{border-top:1px solid var(--tn)}
+.horas div{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--tn);font-size:19px}
+.pie{border-top:1px solid var(--tn);padding:30px 0;font-size:13px;letter-spacing:.12em}
+.pie .w{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.pie a{color:inherit}
+.waf{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff}
+.waf svg{width:28px;height:28px}
+/* agenda */
+.ag{padding:60px 0 100px}
+.ag h1{font-size:clamp(60px,9vw,130px);font-style:italic}
+.ag .lead{color:var(--gr);max-width:52ch;margin:10px 0 40px}
+.pas{margin-bottom:30px}
+.pas h2{font:500 13px Outfit,sans-serif;letter-spacing:.24em;margin-bottom:12px}
+.dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.dia{border:1px solid var(--tn);background:transparent;padding:12px 4px;text-align:center;min-height:76px;font:inherit;cursor:pointer}
+.dia small{display:block;font-size:12px;letter-spacing:.14em}
+.dia b{font:400 28px "Bodoni Moda",serif}
+.dia[disabled]{opacity:.3;cursor:not-allowed}
+.dia[aria-pressed=true]{background:var(--tn);color:var(--pp)}
+.horas2{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
+.horas2 button,.svs button{border:1px solid var(--tn);background:transparent;min-height:46px;font:400 15px Outfit,sans-serif;cursor:pointer}
+.horas2 button[aria-pressed=true],.svs button[aria-pressed=true]{background:var(--ch);border-color:var(--ch)}
+.svs{display:flex;flex-wrap:wrap;gap:8px}.svs button{padding:8px 16px}
+.res{border:1px solid var(--tn);padding:26px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:10px}
+.res p{font:italic 400 26px/1.2 "Bodoni Moda",serif}
+.campo{display:block;margin:0 0 30px}.campo input{width:100%;max-width:420px;min-height:50px;border:0;border-bottom:1px solid var(--tn);background:transparent;font:400 18px Outfit,sans-serif;padding:8px 0}
+.nota{font-size:14px;color:var(--gr)}
+@media (max-width:900px){
+ .hb{display:block}
+ .nav{position:fixed;inset:0;background:var(--pp);flex-direction:column;justify-content:center;align-items:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;z-index:-1}
+ .nav-open .nav{opacity:1;visibility:visible}.nav a{font:italic 400 40px "Bodoni Moda",serif;letter-spacing:0}
+ .cv{grid-template-columns:minmax(0,1fr);margin-top:0}.cv .perfil{order:-1;max-width:320px}.cl,.cl.r{text-align:center}
+ .cats,.exp .g,.ubi .g{grid-template-columns:minmax(0,1fr)}.cat,.cat:nth-child(even){padding:28px 0;border-left:0}
+}
+@media (max-width:560px){.dias{grid-template-columns:repeat(4,minmax(0,1fr))}.issue{font-size:11px}}
+</style>
+</head>
+<body class=" pg-index">
+<div class="demo-note" role="note">Página de muestra · Propuesta de diseño para Vella Beauty Bar, hecha por Jaredbro0o. No es la página oficial.</div>
+<header class="top"><div class="w"><a class="logo" href="index.html" aria-label="Vella, inicio">VELLA</a>
+<button class="hb" data-navbtn aria-label="Abrir menú" aria-expanded="false"><i></i><i></i></button>
+<nav class="nav" data-navlinks aria-label="Principal"><a href="index.html#menu" aria-current=page>EXPERIENCIAS</a><a href="index.html#visitanos">VISÍTANOS</a><a class="ag" href="agenda.html">AGENDAR</a></nav></div></header><main>
+<section class="cover"><div class="w"><div class="issue"><span>EDICIÓN URDESA CENTRAL</span><span>BEAUTY BAR</span><span>LUN – SÁB · 10:00 – 19:00</span></div>
+<h1 class="mast">Vella</h1>
+<div class="cv"><div class="cl"><div><b>Hair</b><span>Corte, color y tratamientos</span></div><div><b>Nails</b><span>Manicure, pedicure y nail art</span></div></div>
+<svg class="perfil" viewBox="0 0 400 520" role="img" aria-label="Ilustración de línea de un rostro de perfil con pestañas largas y cabello suelto">
+<g fill="none" stroke="#141414" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path class="tr" d="M214 92 C252 84 282 112 286 150 C288 166 286 176 292 188 L318 232 C320 238 314 242 304 242 C300 250 306 256 304 262 C312 266 312 274 302 278 C306 286 304 294 296 300 C290 320 270 330 250 330 L248 410"/>
+<path class="tr" d="M214 92 C150 80 104 140 116 222 C124 292 176 330 206 344 C196 380 176 410 150 440 C190 430 214 400 222 370 C230 410 214 452 184 490 C238 470 258 420 252 380"/>
+<path class="tr" d="M150 140 C170 120 200 112 230 118 M136 190 C150 160 176 150 196 152 M132 250 C140 220 160 206 180 204"/>
+<path class="tr" d="M246 194 C254 200 266 200 274 192"/>
+<path class="tr" d="M250 198 l-6 8 M256 200 l-4 10 M262 200 l-1 11 M268 198 l2 10 M273 194 l5 8"/>
+<path class="tr" d="M246 178 C256 172 268 172 278 178"/>
+<path class="tr" d="M248 410 C270 420 300 424 330 420"/></g>
+<g fill="#C8A97E"><circle class="pt" cx="300" cy="272" r="3"/><path class="pt" d="M232 300 C236 310 236 320 232 330" stroke="#C8A97E" stroke-width="3" fill="none"/></g>
+<circle cx="330" cy="120" r="56" fill="#E9DCC9" opacity=".6"/></svg><div class="cl r"><div><b>Lashes</b><span>Lifting, extensiones y cejas</span></div><div><b>Spa</b><span>Faciales y masajes</span></div></div></div>
+<div class="lema"><p>Más que belleza, una experiencia.</p><div class="bt"><a class="btn n" href="agenda.html">Agenda tu cita</a><a class="btn" href="#menu">Ver experiencias</a></div></div></div></section>
+<section class="menu" id="menu"><div class="w"><div class="mh"><h2>La carta</h2><p>Cuatro barras, un mismo cuidado. Escoge una experiencia o combínalas en tu visita.</p></div><div class="cats"><div class="cat"><h3>Hair<small>CABELLO</small></h3><div class="it"><b>Corte y peinado</b><i>60 min</i><span>Un look a tu medida, de la tijera al secado.</span></div><div class="it"><b>Color y mechas</b><i>120 min</i><span>Tonos que iluminan, con asesoría previa.</span></div><div class="it"><b>Tratamiento capilar</b><i>45 min</i><span>Hidratación y brillo desde la raíz.</span></div></div><div class="cat"><h3>Nails<small>UÑAS</small></h3><div class="it"><b>Manicure</b><i>45 min</i><span>Clásica o semipermanente.</span></div><div class="it"><b>Pedicure spa</b><i>60 min</i><span>Exfoliación, masaje y esmalte.</span></div><div class="it"><b>Nail art</b><i>30 min</i><span>Diseños a mano, detalle por detalle.</span></div></div><div class="cat"><h3>Lashes<small>PESTAÑAS</small></h3><div class="it"><b>Lifting</b><i>50 min</i><span>Curvatura natural que dura semanas.</span></div><div class="it"><b>Extensiones</b><i>90 min</i><span>Volumen a tu gusto.</span></div><div class="it"><b>Diseño de cejas</b><i>30 min</i><span>Forma y equilibrio para tu rostro.</span></div></div><div class="cat"><h3>Spa<small>SPA</small></h3><div class="it"><b>Facial</b><i>60 min</i><span>Limpieza y luminosidad.</span></div><div class="it"><b>Masaje relajante</b><i>50 min</i><span>Una pausa completa.</span></div><div class="it"><b>Ritual Vella</b><i>120 min</i><span>Una combinación pensada para consentirte.</span></div></div></div>
+<p class="nota" style="margin-top:20px">Servicios y tiempos de referencia para la propuesta. Vella confirma su carta y precios reales.</p></div></section>
+<section class="exp"><div class="w"><h2>Cómo es una <em>experiencia Vella</em></h2><div class="g">
+<div class="ex"><b>I</b><h3>Te escuchamos</h3><p>Antes de empezar, conversamos sobre lo que quieres y lo que te queda mejor.</p></div>
+<div class="ex"><b>II</b><h3>Te consentimos</h3><p>Un espacio tranquilo y cuidado, donde el tiempo es solo tuyo.</p></div>
+<div class="ex"><b>III</b><h3>Sales distinta</h3><p>Con el look que viniste a buscar y la sensación de haberte regalado algo.</p></div></div></div></section>
+<section class="ubi" id="visitanos"><div class="w"><div class="g" data-horario="10-19,10-19,10-19,10-19,10-19,10-19,-"><div><h2>Urdesa Central</h2><span class="estado">HORARIO</span>
+<p style="color:var(--gr);margin-bottom:22px">Te esperamos de lunes a sábado. Agenda tu cita para asegurar tu espacio.</p>
+<a class="btn n" href="agenda.html">Agendar</a> <a class="btn" href="https://www.google.com/maps/search/Vella+Beauty+Bar+Urdesa+Guayaquil" target="_blank" rel="noopener">Cómo llegar</a></div>
+<div class="horas"><div><span>Lunes a sábado</span><span>10:00 – 19:00</span></div><div><span>Domingo</span><span>Cerrado</span></div><div><span>WhatsApp</span><span>099 923 1120</span></div></div></div></div></section>
+</main><footer class="pie"><div class="w"><span>© VELLA BEAUTY BAR · URDESA CENTRAL</span><span><a href="https://www.instagram.com/vella_beautybar/" target="_blank" rel="noopener">@VELLA_BEAUTYBAR</a></span><span>PROPUESTA DE DISEÑO POR JAREDBRO0O</span></div></footer>
+<a class="waf" href="https://wa.me/593999231120?text=Hola%20Vella%2C%20quiero%20agendar%20una%20cita" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></a>
+<script>
+(function(){
+  // Menú móvil: botón con [data-navbtn] alterna la clase nav-open en <body>
+  document.querySelectorAll('[data-navbtn]').forEach(function(b){
+    b.addEventListener('click',function(){var o=document.body.classList.toggle('nav-open');b.setAttribute('aria-expanded',o);});
+  });
+  document.querySelectorAll('[data-navlinks] a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('nav-open');});});
+  // Aparición al hacer scroll (opcional, cada sitio define .vis)
+  var rv=document.querySelectorAll('[data-in]');
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{threshold:.15});
+    rv.forEach(function(el){io.observe(el);});
+  } else rv.forEach(function(el){el.classList.add('vis');});
+  // Formularios -> mensaje de WhatsApp
+  document.querySelectorAll('form[data-wa]').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var err=f.querySelector('[data-err]'),ok=f.querySelector('[data-ok]'),falta=[],l=[f.dataset.intro||'Hola'];
+      f.querySelectorAll('[data-k]').forEach(function(el){
+        if((el.type==='radio'||el.type==='checkbox')&&!el.checked)return;
+        var v=el.value.trim();
+        if(el.required&&!v)falta.push(el.dataset.k.toLowerCase());
+        if(v)l.push(el.dataset.k+': '+v);
+      });
+      if(falta.length){if(err){err.textContent='Falta completar: '+falta.join(', ')+'.';err.style.display='block';}return;}
+      if(err)err.style.display='none';
+      window.sendWA(f.dataset.wa,l.join('\n'));
+      if(ok)ok.style.display='block';
+    });
+  });
+})();
+window.sendWA=function(w,txt){
+  if(w&&w.indexOf('http')===0){if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(function(){});window.open(w,'_blank','noopener');}
+  else if(w){window.open('https://wa.me/'+w+'?text='+encodeURIComponent(txt),'_blank','noopener');}
+};
+
+(function(){
+  var dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  function hm(x){var h=Math.floor(x),m=Math.round((x-h)*60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');}
+  var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Guayaquil'}));
+  var d=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+  document.querySelectorAll('[data-horario]').forEach(function(el){
+    var p=el.dataset.horario.split(','); // lun..dom
+    function rango(dd){var r=p[(dd+6)%7];if(!r||r==='-')return null;var a=r.split('-').map(Number);return a;}
+    var est=el.querySelector('.estado');if(!est)return;
+    var r=rango(d),ab=r&&h>=r[0]&&h<r[1];
+    el.classList.toggle('abierto',!!ab);
+    if(ab){est.textContent='Abierto ahora · cierra a las '+hm(r[1]);return;}
+    if(r&&h<r[0]){est.textContent='Cerrado · abre hoy a las '+hm(r[0]);return;}
+    for(var i=1;i<8;i++){var dd=(d+i)%7,rr=rango(dd);if(rr){est.textContent='Cerrado · abre '+(i===1?'mañana':'el '+dias[dd])+' a las '+hm(rr[0]);return;}}
+  });
+})();
+</script>
+</body>
+</html>

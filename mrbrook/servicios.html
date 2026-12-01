@@ -205,7 +205,7 @@ window.sendWA=function(w,txt){
     el.classList.toggle('abierto',!!ab);
     if(ab){est.textContent='Abierto ahora · cierra a las '+hm(r[1]);return;}
     if(r&&h<r[0]){est.textContent='Cerrado · abre hoy a las '+hm(r[0]);return;}
-    for(var i=1;i<8;i++){var dd=(d+i)%7,rr=rango(dd);if(rr){est.textContent='Cerrado · abre el '+(i===1?'mañana':dias[dd])+' a las '+hm(rr[0]);return;}}
+    for(var i=1;i<8;i++){var dd=(d+i)%7,rr=rango(dd);if(rr){est.textContent='Cerrado · abre '+(i===1?'mañana':'el '+dias[dd])+' a las '+hm(rr[0]);return;}}
   });
 })();
 (function(){var I={"corte": ["Isla del Corte", "Cortes clásicos y modernos: fade, crop texturizado, tijera y degradados a la medida."], "barba": ["Bahía de la Barba", "Perfilado, arreglo y afeitado de barba con toalla caliente."], "ondas": ["Arrecife de Rizos", "Rizos, ondulaciones y ondas definidas."], "platino": ["Puerto Platinado", "Mechas, platinados y tinturados de color."], "trenzas": ["Cabo Trenzas", "Trenzas pegadas, sueltas y diseños."], "alisado": ["Isla del Alisado", "Alisados y tratamientos capilares para un pelo sano."], "facial": ["Cayo Facial", "Faciales y limpiezas para la piel del capitán."], "cejas": ["Faro de Cejas", "Pestañas y cejas: diseño y perfilado."], "unas": ["Islote de Uñas", "Manicure y cuidado de uñas."]},c=document.getElementById('ci');if(!c)return;

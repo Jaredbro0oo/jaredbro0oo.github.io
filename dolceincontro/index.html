@@ -322,7 +322,7 @@ window.sendWA=function(w,txt){
     el.classList.toggle('abierto',!!ab);
     if(ab){est.textContent='Abierto ahora · cierra a las '+hm(r[1]);return;}
     if(r&&h<r[0]){est.textContent='Cerrado · abre hoy a las '+hm(r[0]);return;}
-    for(var i=1;i<8;i++){var dd=(d+i)%7,rr=rango(dd);if(rr){est.textContent='Cerrado · abre el '+(i===1?'mañana':dias[dd])+' a las '+hm(rr[0]);return;}}
+    for(var i=1;i<8;i++){var dd=(d+i)%7,rr=rango(dd);if(rr){est.textContent='Cerrado · abre '+(i===1?'mañana':'el '+dias[dd])+' a las '+hm(rr[0]);return;}}
   });
 })();
 </script>

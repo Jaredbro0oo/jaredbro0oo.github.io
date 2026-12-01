@@ -223,7 +223,7 @@ window.sendWA=function(w,txt){
     el.classList.toggle('abierto',!!ab);
     if(ab){est.textContent='Abierto ahora · cierra a las '+hm(r[1]);return;}
     if(r&&h<r[0]){est.textContent='Cerrado · abre hoy a las '+hm(r[0]);return;}
-    for(var i=1;i<8;i++){var dd=(d+i)%7,rr=rango(dd);if(rr){est.textContent='Cerrado · abre el '+(i===1?'mañana':dias[dd])+' a las '+hm(rr[0]);return;}}
+    for(var i=1;i<8;i++){var dd=(d+i)%7,rr=rango(dd);if(rr){est.textContent='Cerrado · abre '+(i===1?'mañana':'el '+dias[dd])+' a las '+hm(rr[0]);return;}}
   });
 })();
 (function(){var L={"Ur": ["Urdesa", "C.C. Aventura Plaza (La Iguana), Carlos Julio Arosemena y Las Monjas", "https://goo.gl/maps/qUrEHsJEXNMHnf5z7"], "Gy": ["Guayarte", "Plaza Guayarte", "https://goo.gl/maps/S7a3adMsxn5untEC6"], "Vc": ["Vía a la Costa", "Vía a la Costa", "https://goo.gl/maps/kaooXmgmzjuwN8jj6"], "Nv": ["Navona", "Navona", "https://goo.gl/maps/oRSQzsH2HncMU2MK6"], "Vl": ["Villa Club", "Villa Club", "https://goo.gl/maps/3ybEFGACPddyGBAT6"], "Su": ["Sur", "Sur de Guayaquil", "https://goo.gl/maps/XBfwM8qVxBfkZ5TV6"]};var inf=document.getElementById('inf');if(!inf)return;
