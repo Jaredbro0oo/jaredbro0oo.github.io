@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo · Bravas Moda Mujer</title>
+<meta name="description" content="Catálogo de Bravas: vestidos, conjuntos, accesorios y outlet. Consulta tallas y colores por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html,body{overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--focus,#f60);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.demo-note{font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:7px 14px;background:#111;color:#eee;position:relative;z-index:200}
+[data-err]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+
+:root{--negro:#000;--choco:#3b2621;--nude:#efdccf;--rosa:#e9a0b3;--oro:#c5a05a;--hueso:#fbf6f2;--focus:#c5a05a}
+body{font-family:'Jost',system-ui,sans-serif;background:var(--hueso);color:var(--negro);font-size:17px;line-height:1.6;font-weight:400}
+.w{width:min(1200px,92vw);margin-inline:auto}
+.gl{font-family:'Gloock',Georgia,serif;font-weight:400}
+.top{position:sticky;top:0;z-index:50;background:var(--hueso);border-bottom:1px solid #e6d6cc}
+.top .w{height:74px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.top .izq,.top .der{display:flex;gap:26px}
+.top .der{justify-content:flex-end}
+.top a{text-decoration:none;font-size:15px;font-weight:500}
+.top a:hover{color:var(--choco);text-decoration:underline;text-underline-offset:5px}
+.marca{display:flex;align-items:center;gap:8px;font-family:'Gloock',serif;font-size:32px;letter-spacing:6px;text-decoration:none!important}
+.marca svg{width:26px;color:var(--oro)}
+.hb{display:none;background:none;border:0;width:44px;height:44px;position:relative}
+.hb span,.hb::before,.hb::after{content:"";position:absolute;left:10px;right:10px;height:1.5px;background:#000;transition:.3s}
+.hb::before{top:15px}.hb span{top:21px}.hb::after{top:27px}
+.nav-open .hb::before{top:21px;transform:rotate(45deg)}.nav-open .hb span{opacity:0}.nav-open .hb::after{top:21px;transform:rotate(-45deg)}
+.mnav{display:none}
+@media(max-width:860px){.top .w{grid-template-columns:auto 1fr auto}.top .izq,.top .der{display:none}.marca{grid-column:2;justify-self:center}.hb{display:block;grid-column:3;z-index:60}
+.mnav{display:flex;position:fixed;inset:0;z-index:-1;opacity:0;visibility:hidden;flex-direction:column;justify-content:center;align-items:center;gap:24px;background:var(--hueso);transition:.3s}
+.mnav a{font-family:'Gloock',serif;font-size:36px}.nav-open .mnav{opacity:1;visibility:visible;z-index:55}}
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--nude)}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr 1fr;align-items:end;min-height:min(84vh,760px);gap:20px;position:relative}
+.hero .palabra{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-family:'Gloock',serif;font-size:clamp(120px,24vw,360px);line-height:.8;letter-spacing:.02em;color:#fff;opacity:.55;white-space:nowrap;pointer-events:none}
+.hero .txt{align-self:center;position:relative;z-index:2}
+.hero .txt small{display:flex;align-items:center;gap:8px;font-weight:500;color:var(--choco)}
+.hero .txt small svg{width:18px;color:var(--oro)}
+.hero h1{font-family:'Gloock',serif;font-weight:400;font-size:clamp(46px,5.8vw,84px);line-height:.98;margin:16px 0 20px}
+.hero p{max-width:24em;color:#3a2a25}
+.hero .fig-h{position:relative;z-index:2;align-self:end}
+.hero .fig-h svg{width:100%;max-height:640px}
+.hero .lado{align-self:center;z-index:2;display:grid;gap:18px;justify-items:start}
+.lado .card{background:var(--hueso);padding:20px 22px;border-radius:2px;box-shadow:0 20px 40px -24px rgba(59,38,33,.5);max-width:300px}
+.lado .card b{font-family:'Gloock',serif;font-weight:400;font-size:24px;display:block;line-height:1.1}
+.lado .card span{font-size:15px;color:#5a4640}
+.chispa{position:absolute;color:var(--oro);width:30px;animation:ch 3s ease-in-out infinite}
+.chispa svg{width:100%}
+@keyframes ch{50%{transform:scale(.6) rotate(45deg);opacity:.5}}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:500;font-size:16px;padding:15px 28px;border:1.5px solid #000;transition:.25s;letter-spacing:.3px;background:none}
+.btn svg{width:20px}
+.btn-n{background:#000;color:#fff}.btn-n:hover{background:var(--choco);border-color:var(--choco)}
+.btn-l:hover{background:#000;color:#fff}
+@media(max-width:900px){.hero .w{grid-template-columns:1fr 1fr;min-height:0;padding-top:40px}.hero .txt{grid-column:1/-1}.hero .lado{grid-column:2}.hero .fig-h{grid-column:1;grid-row:2}.hero .fig-h svg{max-height:440px}}
+@media(max-width:560px){.hero .lado .card{padding:14px}.lado .card b{font-size:19px}}
+/* cinta */
+.cinta{background:#000;color:var(--nude);padding:16px 0;overflow:hidden}
+.cinta div{display:flex;gap:40px;width:max-content;animation:cin 30s linear infinite;font-family:'Gloock',serif;font-size:22px}
+.cinta span{display:flex;align-items:center;gap:40px}
+.cinta svg{width:16px;color:var(--oro)}
+@keyframes cin{to{transform:translateX(-50%)}}
+/* probador */
+.sec{padding:110px 0}
+.tt{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:50px}
+.tt h2{font-family:'Gloock',serif;font-weight:400;font-size:clamp(40px,5.4vw,74px);line-height:.98}
+.tt p{color:#4a3a35;font-size:18px;max-width:30em}
+.prob{display:grid;grid-template-columns:1fr 420px 1fr;gap:34px;align-items:center}
+.prob .escena{background:linear-gradient(180deg,#f4e6dc,#ead3c4);aspect-ratio:3/4.4;position:relative;display:grid;place-items:end center;overflow:hidden}
+.prob .escena::before{content:"";position:absolute;inset:24px;border:1px solid rgba(197,160,90,.6)}
+.prob .escena svg{height:94%;width:auto;max-width:90%;position:relative}
+svg [hidden]{display:none}
+.pr{fill:var(--prenda);transition:fill .5s}
+.pr2{fill:var(--prenda2);transition:fill .5s;filter:brightness(.82)}
+.fig[data-claro] .pr{stroke:#d8cfc6;stroke-width:1.5}
+.acc{opacity:0;transition:opacity .4s}
+.prob .escena.c-aretes .acc-aretes,.prob .escena.c-collar .acc-collar,.prob .escena.c-bolso .acc-bolso{opacity:1}
+.fig-h .acc-aretes,.fig-h .acc-bolso{opacity:1}
+.ctrl h3{font-family:'Gloock',serif;font-weight:400;font-size:24px;margin-bottom:12px}
+.occ{display:grid;gap:8px}
+.occ button{text-align:left;background:none;border:1px solid #d9c6ba;padding:14px 16px;font-size:16px;font-weight:500;display:flex;justify-content:space-between;transition:.2s}
+.occ button::after{content:"→";opacity:0;transition:.2s}
+.occ button[aria-pressed=true]{background:#000;color:#fff;border-color:#000}.occ button[aria-pressed=true]::after{opacity:1}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.cols button{aspect-ratio:1;border-radius:50%;border:2px solid var(--hueso);box-shadow:0 0 0 1px #d9c6ba;position:relative}
+.cols button[aria-pressed=true]{box-shadow:0 0 0 2px #000}
+.cols label{font-size:13px}
+.accs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.accs button{border:1px solid #d9c6ba;background:none;padding:9px 14px;font-size:15px;border-radius:999px}
+.accs button[aria-pressed=true]{background:var(--oro);border-color:var(--oro);color:#000}
+.desc{margin-top:22px;padding-top:20px;border-top:1px solid #e0cfc4}
+.desc b{font-family:'Gloock',serif;font-weight:400;font-size:28px;display:block;line-height:1.1}
+.desc p{color:#4a3a35;margin:8px 0}
+.desc small{display:block;color:#7a645c;margin-bottom:18px}
+@media(max-width:1000px){.prob{grid-template-columns:1fr 1fr}.prob .escena{grid-column:1/-1;grid-row:1;max-width:420px;justify-self:center;width:100%}}
+@media(max-width:600px){.prob{grid-template-columns:1fr}.tt{grid-template-columns:1fr;gap:14px}}
+/* tres */
+.tres{background:#000;color:var(--nude)}
+.tres .tt h2{color:#fff}.tres .tt p{color:#cdb8ab}
+.looks{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.look{background:#141010;border:1px solid #2e2522;padding:20px 20px 24px;text-align:center;transition:.3s;color:inherit}
+.look .marco{aspect-ratio:3/4;display:grid;place-items:end center;background:radial-gradient(circle at 50% 30%,#3b2621,#141010 70%)}
+.look svg{width:70%}
+.look h3{font-family:'Gloock',serif;font-weight:400;font-size:26px;color:#fff;margin-top:16px}
+.look span{font-size:15px}
+.look:hover{border-color:var(--oro)}
+.look[aria-pressed=true]{border-color:var(--oro);background:#211915}
+.look[aria-pressed=true] h3::after{content:" ✓";color:var(--oro)}
+.voto{margin-top:26px;text-align:center;min-height:56px}
+.voto[hidden]{display:block;visibility:hidden}
+@media(max-width:720px){.looks{grid-template-columns:1fr 1fr}.looks .look:last-child{grid-column:1/-1;max-width:50%;justify-self:center}}
+/* tienda */
+.tienda{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #000}
+.tienda>div{padding:44px}
+.tienda .mapa{background:var(--nude);border-left:1px solid #000;display:grid;place-items:center}
+.tienda .mapa svg{width:100%;max-width:480px}
+.tienda h2{font-family:'Gloock',serif;font-weight:400;font-size:46px;line-height:1}
+.tienda .est{display:inline-block;margin:16px 0;padding:6px 14px;border:1px solid #000;font-size:14px;font-weight:500}
+.tienda .abierto .est{background:#000;color:#fff}
+.tienda ul{margin:18px 0 26px;display:grid;gap:12px}
+.tienda li{display:flex;gap:12px;align-items:flex-start}
+.tienda li svg{width:18px;flex:none;margin-top:5px;color:var(--oro)}
+@media(max-width:860px){.tienda{grid-template-columns:1fr}.tienda .mapa{border-left:0;border-top:1px solid #000}.tienda>div{padding:28px}}
+footer{background:var(--choco);color:#d9c3b6;padding:46px 0;font-size:14px}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{font-family:'Gloock',serif;font-weight:400;font-size:28px;color:#fff;letter-spacing:4px}
+footer a{color:var(--nude)}
+.wa-f{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.wa-f svg{width:28px}
+
+.ch{background:var(--nude);padding:80px 0 50px;text-align:center}
+.ch h1{font-family:'Gloock',serif;font-weight:400;font-size:clamp(54px,8vw,120px);line-height:.9}
+.ch p{max-width:34em;margin:18px auto 0;color:#4a3a35}
+.fil{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:30px}
+.fil button{border:1px solid #000;background:none;padding:10px 20px;font-size:15px;font-weight:500}
+.fil button[aria-pressed=true]{background:#000;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:30px 22px;padding:60px 0 100px}
+.it{display:flex;flex-direction:column}
+.it .ph{background:#f1e4da;aspect-ratio:4/5;display:grid;place-items:center;position:relative}
+.it .ph svg{width:70%}
+.it .ph .cat{position:absolute;top:12px;left:12px;font-size:12px;font-weight:600;background:var(--hueso);padding:4px 10px}
+.it h3{font-family:'Gloock',serif;font-weight:400;font-size:22px;margin-top:14px;line-height:1.15}
+.it p{font-size:15px;color:#6a5650;margin:4px 0 12px}
+.it a{margin-top:auto;font-weight:500;font-size:15px;color:#000;text-underline-offset:5px}
+.it[hidden]{display:none}
+.nota{text-align:center;color:#7a645c;font-size:14px;padding-bottom:60px}
+</style>
+</head>
+<body class=" pg-catalogo">
+<div class="demo-note" role="note">Página de muestra · Propuesta de diseño para Bravas Moda Mujer, hecha por Jaredbro0o. No es la página oficial.</div>
+<header class="top"><div class="w"><nav class="izq" aria-label="Principal"><a href="index.html#probador">Probador</a><a href="catalogo.html">Catálogo</a></nav>
+<a class="marca" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 C24 14 22 24 32 34 C42 24 40 14 32 4Z M32 34 C20 28 8 32 6 42 C14 40 22 40 32 34Z M32 34 C44 28 56 32 58 42 C50 40 42 40 32 34Z M22 46 H42 M32 34 V60 M26 60 H38" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>BRAVAS</a>
+<nav class="der" aria-label="Secundaria"><a href="envios.html">Envíos y pagos</a><a href="index.html#tienda">Tienda</a></nav>
+<button class="hb" data-navbtn aria-label="Abrir menú" aria-expanded="false"><span></span></button>
+<nav class="mnav" data-navlinks aria-label="Menú móvil"><a href="index.html#probador">Probador</a><a href="catalogo.html">Catálogo</a><a href="envios.html">Envíos y pagos</a><a href="index.html#tienda">Tienda</a></nav></div></header><main><section class="ch"><div class="w"><h1>Catálogo</h1><p>Vestidos, conjuntos, accesorios y outlet. Pregunta por cualquier prenda y te enviamos fotos, tallas y colores disponibles.</p><div class="fil" role="group" aria-label="Filtrar"><button type="button" data-f="todo" aria-pressed="true">Todo</button><button type="button" data-f="vestidos" aria-pressed="false">Vestidos</button><button type="button" data-f="conjuntos" aria-pressed="false">Conjuntos</button><button type="button" data-f="accesorios" aria-pressed="false">Accesorios</button><button type="button" data-f="outlet" aria-pressed="false">Outlet</button></div></div></section>
+<div class="w"><div class="grid"><article class="it" data-cat="vestidos"><div class="ph"><span class="cat">Vestidos</span><svg viewBox="0 0 200 260" aria-hidden="true"><path d="M100 18 a8 8 0 1 1 8 8 v8 M60 52 L100 34 L140 52" stroke="#8a7a70" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M78 52 Q100 62 122 52 L124 110 L156 236 Q100 252 44 236 L76 110Z" fill="#141414"/></svg></div><h3>Vestido negro hermoso</h3><p>El clásico que siempre te salva.</p><a href="https://wa.me/593985560785?text=Hola%20Bravas%2C%20quiero%20consultar%20por%3A%20Vestido%20negro%20hermoso.%20%C2%BFQu%C3%A9%20tallas%20y%20colores%20tienen%3F" target="_blank" rel="noopener">Consultar tallas y colores</a></article><article class="it" data-cat="vestidos"><div class="ph"><span class="cat">Vestidos</span><svg viewBox="0 0 200 260" aria-hidden="true"><path d="M100 18 a8 8 0 1 1 8 8 v8 M60 52 L100 34 L140 52" stroke="#8a7a70" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M78 52 Q100 62 122 52 L124 110 L156 236 Q100 252 44 236 L76 110Z" fill="#2f4e86"/></svg></div><h3>Vestido de noche azul</h3><p>Para lucir espectacular en eventos.</p><a href="https://wa.me/593985560785?text=Hola%20Bravas%2C%20quiero%20consultar%20por%3A%20Vestido%20de%20noche%20azul.%20%C2%BFQu%C3%A9%20tallas%20y%20colores%20tienen%3F" target="_blank" rel="noopener">Consultar tallas y colores</a></article><article class="it" data-cat="vestidos"><div class="ph"><span class="cat">Vestidos</span><svg viewBox="0 0 200 260" aria-hidden="true"><path d="M100 18 a8 8 0 1 1 8 8 v8 M60 52 L100 34 L140 52" stroke="#8a7a70" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M76 52 Q100 64 124 52 L126 118 Q132 150 128 196 Q100 204 72 196 Q68 150 74 118Z" fill="#b3263a"/></svg></div><h3>Vestido corto de fiesta</h3><p>Ajustado, con mucha presencia.</p><a href="https://wa.me/593985560785?text=Hola%20Bravas%2C%20quiero%20consultar%20por%3A%20Vestido%20corto%20de%20fiesta.%20%C2%BFQu%C3%A9%20tallas%20y%20colores%20tienen%3F" target="_blank" rel="noopener">Consultar tallas y colores</a></article><article class="it" data-cat="vestidos"><div class="ph"><span class="cat">Vestidos</span><svg viewBox="0 0 200 260" aria-hidden="true"><path d="M100 18 a8 8 0 1 1 8 8 v8 M60 52 L100 34 L140 52" stroke="#8a7a70" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M78 52 Q100 62 122 52 L122 110 L148 200 Q100 214 52 200 L78 110Z" fill="#e58fa6"/><path d="M90 116 L74 198 M110 116 L126 198" stroke="rgba(255,255,255,.2)" stroke-width="3"/></svg></div><h3>Vestido midi con vuelo</h3><p>Perfecto para graduaciones y bodas de día.</p><a href="https://wa.me/593985560785?text=Hola%20Bravas%2C%20quiero%20consultar%20por%3A%20Vestido%20midi%20con%20vuelo.%20%C2%BFQu%C3%A9%20tallas%20y%20colores%20tienen%3F" target="_blank" rel="noopener">Consultar tallas y colores</a></article><article class="it" data-cat="vestidos"><div class="ph"><span class="cat">Vestidos</span><svg viewBox="0 0 200 260" aria-hidden="true"><path d="M100 18 a8 8 0 1 1 8 8 v8 M60 52 L100 34 L140 52" stroke="#8a7a70" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M76 52 Q100 64 124 52 L126 118 Q132 150 128 196 Q100 204 72 196 Q68 150 74 118Z" fill="#d8c08a"/></svg></div><h3>Vestido satinado champagne</h3><p>Delicadeza y elegancia en cada detalle.</p><a href="https://wa.me/593985560785?text=Hola%20Bravas%2C%20quiero%20consultar%20por%3A%20Vestido%20satinado%20champagne.%20%C2%BFQu%C3%A9%20tallas%20y%20colores%20tienen%3F" target="_blank" rel="noopener">Consultar tallas y colores</a></article><article class="it" data-cat="conjuntos"><div class="ph"><span class="cat">Conjuntos</span><svg viewBox="0 0 200 260" aria-hidden="true"><path d="M100 18 a8 8 0 1 1 8 8 v8 M60 52 L100 34 L140 52" stroke="#8a7a70" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M62 52 L88 52 L100 110 L112 52 L138 52 L144 190 L100 200 L56 190Z" fill="#d6b29c"/><path d="M88 52 L100 110 L94 140 M112 52 L100 110 L106 140" stroke="rgba(0,0,0,.25)" stroke-width="3" fill="none"/></svg></div><h3>Conjunto blazer y pantalón</h3><p>Para la oficina o una reunión importante.</p><a href="https://wa.me/593985560785?text=Hola%20Bravas%2C%20quiero%20consultar%20por%3A%20Conjunto%20blazer%20y%20pantal%C3%B3n.%20%C2%BFQu%C3%A9%20tallas%20y%20colores%20tienen%3F" target="_blank" rel="noopener">Consultar tallas y colores</a></article><article class="it" data-cat="conjuntos"><div class="ph"><span class="cat">Conjuntos</span><svg viewBox="0 0 200 260" aria-hidden="true"><path d="M100 18 a8 8 0 1 1 8 8 v8 M60 52 L100 34 L140 52" stroke="#8a7a70" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M76 52 Q100 60 124 52 L122 110 L78 110Z" fill="#5a3a2e"/><path d="M76 116 L124 116 L140 220 Q100 230 60 220Z" fill="#5a3a2e" style="filter:brightness(.85)"/></svg></div><h3>Conjunto top y falda</h3><p>Moderno y cómodo para el día.</p><a href="https://wa.me/593985560785?text=Hola%20Bravas%2C%20quiero%20consultar%20por%3A%20Conjunto%20top%20y%20falda.%20%C2%BFQu%C3%A9%20tallas%20y%20colores%20tienen%3F" target="_blank" rel="noopener">Consultar tallas y colores</a></article><article class="it" data-cat="conjuntos"><div class="ph"><span class="cat">Conjuntos</span><svg viewBox="0 0 200 260" aria-hidden="true"><path d="M100 18 a8 8 0 1 1 8 8 v8 M60 52 L100 34 L140 52" stroke="#8a7a70" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M62 52 L88 52 L100 110 L112 52 L138 52 L144 190 L100 200 L56 190Z" fill="#141414"/><path d="M88 52 L100 110 L94 140 M112 52 L100 110 L106 140" stroke="rgba(0,0,0,.25)" stroke-width="3" fill="none"/></svg></div><h3>Blazer negro</h3><p>Ese básico que eleva cualquier look.</p><a href="https://wa.me/593985560785?text=Hola%20Bravas%2C%20quiero%20consultar%20por%3A%20Blazer%20negro.%20%C2%BFQu%C3%A9%20tallas%20y%20colores%20tienen%3F" target="_blank" rel="noopener">Consultar tallas y colores</a></article><article class="it" data-cat="conjuntos"><div class="ph"><span class="cat">Conjuntos</span><svg viewBox="0 0 200 260" aria-hidden="true"><path d="M100 18 a8 8 0 1 1 8 8 v8 M60 52 L100 34 L140 52" stroke="#8a7a70" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M76 52 Q100 60 124 52 L122 110 L78 110Z" fill="#e9a0b3"/><path d="M76 116 L124 116 L140 220 Q100 230 60 220Z" fill="#e9a0b3" style="filter:brightness(.85)"/></svg></div><h3>Set rosa pastel</h3><p>Femenino y fresco para el brunch.</p><a href="https://wa.me/593985560785?text=Hola%20Bravas%2C%20quiero%20consultar%20por%3A%20Set%20rosa%20pastel.%20%C2%BFQu%C3%A9%20tallas%20y%20colores%20tienen%3F" target="_blank" rel="noopener">Consultar tallas y colores</a></article><article class="it" data-cat="accesorios"><div class="ph"><span class="cat">Accesorios</span><svg viewBox="0 0 200 260" aria-hidden="true"><g fill="#c5a05a"><path d="M76 70 v34 M124 70 v34" stroke="#c5a05a" stroke-width="3"/><path d="M76 104 l-14 26 14 18 14-18Z"/><path d="M124 104 l-14 26 14 18 14-18Z"/><circle cx="76" cy="66" r="6"/><circle cx="124" cy="66" r="6"/></g></svg></div><h3>Aretes dorados</h3><p>Todo look queda mejor con accesorios.</p><a href="https://wa.me/593985560785?text=Hola%20Bravas%2C%20quiero%20consultar%20por%3A%20Aretes%20dorados.%20%C2%BFQu%C3%A9%20tallas%20y%20colores%20tienen%3F" target="_blank" rel="noopener">Consultar tallas y colores</a></article><article class="it" data-cat="accesorios"><div class="ph"><span class="cat">Accesorios</span><svg viewBox="0 0 200 260" aria-hidden="true"><g fill="none" stroke="#c5a05a" stroke-width="7"><circle cx="78" cy="120" r="26"/><circle cx="124" cy="132" r="22"/></g><path d="M78 88 l-8 -10 h16Z" fill="#fff" stroke="#c5a05a" stroke-width="3"/></svg></div><h3>Anillos</h3><p>Para sumar brillo sin exagerar.</p><a href="https://wa.me/593985560785?text=Hola%20Bravas%2C%20quiero%20consultar%20por%3A%20Anillos.%20%C2%BFQu%C3%A9%20tallas%20y%20colores%20tienen%3F" target="_blank" rel="noopener">Consultar tallas y colores</a></article><article class="it" data-cat="accesorios"><div class="ph"><span class="cat">Accesorios</span><svg viewBox="0 0 200 260" aria-hidden="true"><path d="M56 60 Q100 160 144 60" stroke="#c5a05a" stroke-width="4" fill="none"/><path d="M100 110 l-12 18 12 16 12 -16Z" fill="#c5a05a"/></svg></div><h3>Collares delicados</h3><p>El toque final del escote.</p><a href="https://wa.me/593985560785?text=Hola%20Bravas%2C%20quiero%20consultar%20por%3A%20Collares%20delicados.%20%C2%BFQu%C3%A9%20tallas%20y%20colores%20tienen%3F" target="_blank" rel="noopener">Consultar tallas y colores</a></article><article class="it" data-cat="accesorios"><div class="ph"><span class="cat">Accesorios</span><svg viewBox="0 0 200 260" aria-hidden="true"><path d="M70 92 Q100 40 130 92" stroke="#141414" stroke-width="6" fill="none"/><rect x="52" y="92" width="96" height="76" rx="10" fill="#141414"/><rect x="52" y="92" width="96" height="22" rx="8" fill="rgba(0,0,0,.18)"/></svg></div><h3>Bolsos</h3><p>Clutch y bolsos para cada salida.</p><a href="https://wa.me/593985560785?text=Hola%20Bravas%2C%20quiero%20consultar%20por%3A%20Bolsos.%20%C2%BFQu%C3%A9%20tallas%20y%20colores%20tienen%3F" target="_blank" rel="noopener">Consultar tallas y colores</a></article><article class="it" data-cat="outlet"><div class="ph"><span class="cat">Outlet</span><svg viewBox="0 0 200 260" aria-hidden="true"><path d="M100 18 a8 8 0 1 1 8 8 v8 M60 52 L100 34 L140 52" stroke="#8a7a70" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M78 52 Q100 62 122 52 L122 110 L148 200 Q100 214 52 200 L78 110Z" fill="#8a6f63"/><path d="M90 116 L74 198 M110 116 L126 198" stroke="rgba(255,255,255,.2)" stroke-width="3"/></svg></div><h3>Prendas outlet</h3><p>Diseños seleccionados a precio especial.</p><a href="https://wa.me/593985560785?text=Hola%20Bravas%2C%20quiero%20consultar%20por%3A%20Prendas%20outlet.%20%C2%BFQu%C3%A9%20tallas%20y%20colores%20tienen%3F" target="_blank" rel="noopener">Consultar tallas y colores</a></article><article class="it" data-cat="outlet"><div class="ph"><span class="cat">Outlet</span><svg viewBox="0 0 200 260" aria-hidden="true"><path d="M100 18 a8 8 0 1 1 8 8 v8 M60 52 L100 34 L140 52" stroke="#8a7a70" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M76 52 Q100 64 124 52 L126 118 Q132 150 128 196 Q100 204 72 196 Q68 150 74 118Z" fill="#2f4e86"/></svg></div><h3>Vestidos outlet</h3><p>Pregunta por tallas disponibles.</p><a href="https://wa.me/593985560785?text=Hola%20Bravas%2C%20quiero%20consultar%20por%3A%20Vestidos%20outlet.%20%C2%BFQu%C3%A9%20tallas%20y%20colores%20tienen%3F" target="_blank" rel="noopener">Consultar tallas y colores</a></article></div><p class="nota">Catálogo ilustrado de muestra. En la versión final cada prenda lleva sus fotos reales, tallas y precio.</p></div></main><footer><div class="w"><div><b>BRAVAS</b><br>Moda mujer · Albocentro 4, local 3, Alborada · Guayaquil</div><div>Lunes a sábado 10:00 – 19:00 · <a href="https://www.instagram.com/bravas_ec/">@bravas_ec</a><br>Propuesta de diseño por Jaredbro0o</div></div></footer>
+<a class="wa-f" href="https://wa.me/593985560785?text=Hola%20Bravas%2C%20quiero%20informaci%C3%B3n" aria-label="Escribir a Bravas por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></a>
+<script>
+(function(){
+  // Menú móvil: botón con [data-navbtn] alterna la clase nav-open en <body>
+  document.querySelectorAll('[data-navbtn]').forEach(function(b){
+    b.addEventListener('click',function(){var o=document.body.classList.toggle('nav-open');b.setAttribute('aria-expanded',o);});
+  });
+  document.querySelectorAll('[data-navlinks] a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('nav-open');});});
+  // Aparición al hacer scroll (opcional, cada sitio define .vis)
+  var rv=document.querySelectorAll('[data-in]');
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{threshold:.15});
+    rv.forEach(function(el){io.observe(el);});
+  } else rv.forEach(function(el){el.classList.add('vis');});
+  // Formularios -> mensaje de WhatsApp
+  document.querySelectorAll('form[data-wa]').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var err=f.querySelector('[data-err]'),ok=f.querySelector('[data-ok]'),falta=[],l=[f.dataset.intro||'Hola'];
+      f.querySelectorAll('[data-k]').forEach(function(el){
+        if((el.type==='radio'||el.type==='checkbox')&&!el.checked)return;
+        var v=el.value.trim();
+        if(el.required&&!v)falta.push(el.dataset.k.toLowerCase());
+        if(v)l.push(el.dataset.k+': '+v);
+      });
+      if(falta.length){if(err){err.textContent='Falta completar: '+falta.join(', ')+'.';err.style.display='block';}return;}
+      if(err)err.style.display='none';
+      window.sendWA(f.dataset.wa,l.join('\n'));
+      if(ok)ok.style.display='block';
+    });
+  });
+})();
+window.sendWA=function(w,txt){
+  if(w&&w.indexOf('http')===0){if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(function(){});window.open(w,'_blank','noopener');}
+  else if(w){window.open('https://wa.me/'+w+'?text='+encodeURIComponent(txt),'_blank','noopener');}
+};
+
+(function(){
+  var dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  function hm(x){var h=Math.floor(x),m=Math.round((x-h)*60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');}
+  var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Guayaquil'}));
+  var d=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+  document.querySelectorAll('[data-horario]').forEach(function(el){
+    var p=el.dataset.horario.split(','); // lun..dom
+    function rango(dd){var r=p[(dd+6)%7];if(!r||r==='-')return null;var a=r.split('-').map(Number);return a;}
+    var est=el.querySelector('.estado');if(!est)return;
+    var r=rango(d),ab=r&&h>=r[0]&&h<r[1],pr=rango((d+6)%7);
+    if(!ab&&pr&&pr[1]>24&&h<pr[1]-24){el.classList.add('abierto');est.textContent='Abierto ahora · cierra a las '+hm(pr[1]-24);return;}
+    el.classList.toggle('abierto',!!ab);
+    if(ab){est.textContent=(r[0]===0&&r[1]>=24)?'Abierto ahora · las 24 horas':'Abierto ahora · cierra a las '+hm(r[1]%24);return;}
+    if(r&&h<r[0]){est.textContent='Cerrado · abre hoy a las '+hm(r[0]);return;}
+    for(var i=1;i<8;i++){var dd=(d+i)%7,rr=rango(dd);if(rr){est.textContent='Cerrado · abre '+(i===1?'mañana':'el '+dias[dd])+' a las '+hm(rr[0]);return;}}
+  });
+})();
+document.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){var f=b.dataset.f;document.querySelectorAll('[data-f]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.querySelectorAll('.it').forEach(function(i){i.hidden=!(f==='todo'||i.dataset.cat===f)})}});</script>
+</body>
+</html>

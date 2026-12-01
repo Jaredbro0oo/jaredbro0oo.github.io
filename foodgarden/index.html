@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Garden Plaza · La plaza que lo tiene todo</title>
+<meta name="description" content="Food Garden Plaza: sushi, ceviche, parrilla, cangrejo, papas y postres, con música en vivo. En Samborondón y Urdesa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html,body{overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--focus,#f60);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.demo-note{font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:7px 14px;background:#111;color:#eee;position:relative;z-index:200}
+[data-err]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+
+:root{--noche:#0f2a22;--noche2:#183a2d;--hoja:#2f7d4f;--foco:#ffd45c;--coral:#ff6b57;--rosa:#f6a6c1;--menta:#eef5e9;--tinta:#10201a;--focus:#ffd45c}
+body{font-family:'Outfit',system-ui,sans-serif;background:var(--menta);color:var(--tinta);font-size:17px;line-height:1.55}
+.w{width:min(1200px,92vw);margin-inline:auto}
+.fat{font-family:'Bagel Fat One',system-ui,sans-serif;font-weight:400}
+.top{position:sticky;top:0;z-index:50;background:var(--noche);color:#fff}
+.top .w{display:flex;justify-content:space-between;align-items:center;height:70px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:40px;height:40px}
+.logo b{font-family:'Bagel Fat One';font-weight:400;font-size:26px;letter-spacing:.5px}
+.logo b span{color:var(--foco)}
+.nav{display:flex;gap:26px;align-items:center}
+.nav a{text-decoration:none;font-weight:600;font-size:15px}
+.nav a:hover{color:var(--foco)}
+.nav .cta{background:var(--foco);color:var(--noche);padding:10px 18px;border-radius:12px}
+.nav .cta:hover{color:var(--noche);background:#ffe17f}
+.hb{display:none;background:none;border:0;width:44px;height:44px;position:relative}
+.hb span,.hb::before,.hb::after{content:"";position:absolute;left:10px;right:10px;height:3px;border-radius:3px;background:#fff;transition:.3s}
+.hb::before{top:14px}.hb span{top:21px}.hb::after{top:28px}
+.nav-open .hb::before{top:21px;transform:rotate(45deg)}.nav-open .hb span{opacity:0}.nav-open .hb::after{top:21px;transform:rotate(-45deg)}
+@media(max-width:860px){.hb{display:block;z-index:60}.nav{position:fixed;inset:0;z-index:-1;opacity:0;visibility:hidden;flex-direction:column;justify-content:center;background:var(--noche);transition:.3s}
+.nav a{font-family:'Bagel Fat One';font-weight:400;font-size:34px}.nav .cta{font-size:22px}.nav-open .nav{opacity:1;visibility:visible;z-index:55}}
+/* hero */
+.hero{background:var(--noche);color:#fff;padding:70px 0 0;position:relative;overflow:hidden}
+.hero .w{position:relative;z-index:2;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end;padding-bottom:40px}
+.hero h1{font-family:'Bagel Fat One';font-weight:400;font-size:clamp(54px,8.4vw,124px);line-height:.9;letter-spacing:-1px}
+.hero h1 span{color:var(--foco);display:block}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero p{font-size:20px;color:#cfe3d8;margin-top:22px;max-width:28em}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.tags span{border:1.5px solid rgba(255,255,255,.25);padding:7px 14px;border-radius:999px;font-weight:600;font-size:15px}
+.sedes{background:var(--noche2);border-radius:22px;padding:22px;display:grid;gap:12px}
+.sede{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.05)}
+.sede b{font-size:19px}
+.sede small{grid-column:1;color:#a9c4b7;font-size:14px}
+.sede .estado{grid-row:1/3;grid-column:2;align-self:center;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;background:rgba(255,107,87,.18);color:#ffb3a8;text-align:center;max-width:150px}
+.sede.abierto .estado{background:rgba(134,199,127,.2);color:#b9f0b2}
+.toldos{display:block;width:100%;height:200px;position:relative;z-index:1}
+.bulbo{animation:bri 1.8s ease-in-out infinite alternate}.bulbo:nth-of-type(2n){animation-delay:.6s}.bulbo:nth-of-type(3n){animation-delay:1.2s}
+@keyframes bri{from{opacity:1}to{opacity:.35}}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:17px;padding:15px 24px;border-radius:14px;border:0;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-f{background:var(--foco);color:var(--noche)}.btn-c{background:var(--coral);color:#fff}.btn-l{border:2px solid currentColor}
+.sec{padding:100px 0}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px;flex-wrap:wrap}
+.hd h2{font-family:'Bagel Fat One';font-weight:400;font-size:clamp(40px,5.4vw,72px);line-height:.95;color:var(--noche)}
+.hd p{max-width:30em;font-size:18px;color:#36504a}
+/* mapa */
+.mapa{display:grid;grid-template-columns:1.7fr 1fr;gap:28px;align-items:start}
+.plano{width:100%;height:auto;border-radius:28px;box-shadow:0 30px 60px -30px rgba(15,42,34,.6)}
+.ln{font:800 15px 'Outfit',sans-serif;fill:#12241d}
+.lc{font:600 12px 'Outfit',sans-serif;fill:#12241d}
+.lc2{font:700 12px 'Outfit',sans-serif;fill:#cfe3d8}
+.ls{font-size:13px}
+.loc{cursor:pointer;outline:none}
+.loc .caja{transition:stroke-width .2s}
+.loc:hover .caja,.loc:focus-visible .caja,.loc.on .caja{stroke-width:7;stroke:#fff}
+.loc.on:not(.fijo) .caja{filter:drop-shadow(0 0 14px rgba(255,212,92,.8))}
+.loc.apagado{opacity:.28}
+.ficha{background:var(--noche);color:#fff;border-radius:24px;padding:28px;position:sticky;top:90px}
+.ficha .cat{display:inline-block;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;background:var(--foco);color:var(--noche)}
+.ficha h3{font-family:'Bagel Fat One';font-weight:400;font-size:36px;line-height:1;margin:14px 0 10px}
+.ficha p{color:#cfe3d8}
+.ficha a{display:inline-block;margin-top:16px;color:var(--foco);font-weight:700}
+.lista{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.lista button{border:1.5px solid rgba(255,255,255,.2);background:none;color:#fff;border-radius:999px;padding:7px 12px;font-size:14px;font-weight:600}
+.lista button.on{background:#fff;color:var(--noche)}
+.nota{font-size:14px;color:#5c7468;margin-top:16px}
+@media(max-width:900px){.mapa{grid-template-columns:1fr}.ficha{position:static}.hero .w{grid-template-columns:1fr}}
+/* que comemos */
+.mesa{background:var(--foco)}
+.mesa .hd h2{color:var(--noche)}.mesa .hd p{color:#4a3f12}
+.amigos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.amigo{background:#fff8dc;border-radius:22px;padding:18px;border:2.5px solid var(--noche);position:relative}
+.amigo input{width:100%;border:0;border-bottom:2px dashed #c9ad48;background:none;font-weight:700;font-size:18px;padding:4px 0 8px;margin-bottom:12px}
+.amigo input:focus{outline:none;border-bottom-color:var(--noche)}
+.an{display:flex;flex-wrap:wrap;gap:6px}
+.an button{border:1.5px solid #d7bd5c;background:#fff;border-radius:999px;padding:6px 11px;font-size:14px;font-weight:600}
+.an button[aria-pressed=true]{background:var(--noche);color:#fff;border-color:var(--noche)}
+.amigo .x{position:absolute;top:10px;right:10px;border:0;background:none;font-size:20px;line-height:1;color:#8a7a30;width:30px;height:30px}
+.mas{border:2.5px dashed var(--noche);background:none;border-radius:22px;font-weight:800;font-size:18px;color:var(--noche);min-height:160px}
+.veredicto{margin-top:28px;background:var(--noche);color:#fff;border-radius:26px;padding:30px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+.veredicto .big{font-family:'Bagel Fat One';font-size:78px;line-height:1;color:var(--foco)}
+.veredicto h3{font-family:'Bagel Fat One';font-weight:400;font-size:30px;line-height:1.05}
+.veredicto ul{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.veredicto li{background:rgba(255,255,255,.08);border-radius:12px;padding:8px 12px;font-size:15px}
+.veredicto li b{color:var(--foco)}
+@media(max-width:600px){.veredicto{grid-template-columns:1fr}}
+/* cartelera */
+.cartel{background:var(--noche);color:#fff}
+.cartel .hd h2{color:#fff}.cartel .hd p{color:#cfe3d8}
+.posters{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.po{border-radius:18px;padding:22px 18px;min-height:380px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.po small{font-weight:700;font-size:13px}
+.po h3{font-family:'Bagel Fat One';font-weight:400;font-size:30px;line-height:.98;margin:12px 0}
+.po p{font-size:15px;margin-top:auto}
+.po .gen{position:absolute;top:16px;right:-36px;transform:rotate(35deg);background:var(--tinta);color:#fff;font-size:11px;font-weight:800;padding:4px 40px}
+.p1{background:var(--coral);color:#fff;transform:rotate(-1.5deg)}
+.p1 h3{font-size:38px}
+.p2{background:var(--rosa);color:var(--noche);transform:rotate(1deg)}
+.p3{background:var(--foco);color:var(--noche)}
+.p4{background:#86c77f;color:var(--noche);transform:rotate(-1deg)}
+.p5{background:#fff;color:var(--noche);transform:rotate(1.5deg)}
+.p5 h3{color:var(--coral)}
+.po::before{content:"";position:absolute;left:50%;top:-8px;width:44px;height:18px;background:rgba(255,255,255,.55);transform:translateX(-50%) rotate(-3deg)}
+@media(max-width:1000px){.posters{grid-template-columns:repeat(2,1fr)}.po{min-height:300px}}
+@media(max-width:520px){.posters{grid-template-columns:1fr}.po{transform:none}}
+/* dos plazas */
+.plazas{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pl{background:#fff;border-radius:26px;padding:34px;border:2.5px solid var(--noche)}
+.pl h3{font-family:'Bagel Fat One';font-weight:400;font-size:42px;color:var(--noche);line-height:1}
+.pl address{font-style:normal;margin:10px 0 18px;color:#36504a}
+.pl table{width:100%;border-collapse:collapse;font-size:16px}
+.pl td{padding:10px 0;border-top:1px solid #d8e5dc}.pl td:last-child{text-align:right;font-weight:700}
+.pl .estado{display:inline-block;margin-top:18px;font-weight:700;font-size:14px;padding:7px 12px;border-radius:999px;background:#ffe1dc;color:#a8321f}
+.pl.abierto .estado{background:#dcf3da;color:#256b32}
+@media(max-width:760px){.plazas{grid-template-columns:1fr}}
+.navi{background:var(--coral);color:#fff;padding:70px 0}
+.navi .w{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.navi h2{font-family:'Bagel Fat One';font-weight:400;font-size:clamp(36px,4.6vw,60px);line-height:.95;max-width:12em}
+footer{background:var(--tinta);color:#a9c4b7;padding:40px 0;font-size:14px}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{font-family:'Bagel Fat One';font-weight:400;color:#fff;font-size:22px}
+footer a{color:var(--foco)}
+</style>
+</head>
+<body class=" pg-index">
+<div class="demo-note" role="note">Página de muestra · Propuesta de diseño para Food Garden Plaza, hecha por Jaredbro0o. No es la página oficial.</div>
+<header class="top"><div class="w"><a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#ffd45c"/><path d="M20 30 V14 M20 20 q-8 -2 -10 -10 q8 0 10 8 M20 17 q7 -2 9 -9 q-8 0 -9 7" stroke="#0f2a22" stroke-width="3" fill="none" stroke-linecap="round"/></svg><b>Food <span>Garden</span></b></a>
+<button class="hb" data-navbtn aria-label="Abrir menú" aria-expanded="false"><span></span></button>
+<nav class="nav" data-navlinks><a href="index.html#mapa">La plaza</a><a href="index.html#mesa">¿Qué comemos?</a><a href="eventos.html">Eventos</a><a href="index.html#sedes">Cómo llegar</a><a class="cta" href="eventos.html#reserva">Reservar tu fecha</a></nav></div></header>
+<main>
+<section class="hero"><div class="w"><div><h1>La plaza que <span>lo tiene <em>todo</em></span></h1>
+<p>Sushi, ceviche, parrilla, cangrejo, papas y postres en un mismo lugar. Cada quien pide lo suyo y todos se sientan en la misma mesa, con música en vivo de fondo.</p>
+<div class="tags"><span>Gastronomía</span><span>Música en vivo</span><span>After office</span><span>Lunes a domingo</span></div></div>
+<div class="sedes"><div class="sede" data-horario="13-21,13-21,13-21,13-21,13-23,13-23,13-21"><b>Samborondón</b><small>Km 1,5 · atrás de Riocentro Entre Ríos</small><span class="estado">Horario</span></div>
+<div class="sede" data-horario="12-21,12-21,12-21,12-21,12-21,12-21,12-21"><b>Urdesa</b><small>V. E. Estrada, entre Laureles y Costanera</small><span class="estado">Horario</span></div>
+<a class="btn btn-f" href="#mapa" style="justify-content:center">Recorrer la plaza</a></div></div>
+<svg class="toldos" viewBox="0 0 1400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g transform="translate(0 0)"><rect y="70" width="193" height="130" fill="#0b1a14"/><path d="M0.0 52 h32.2 v30 q-16.1 10 -32.2 0Z" fill="#ff6b57"/><path d="M32.2 52 h32.2 v30 q-16.1 10 -32.2 0Z" fill="#fff"/><path d="M64.3 52 h32.2 v30 q-16.1 10 -32.2 0Z" fill="#ff6b57"/><path d="M96.5 52 h32.2 v30 q-16.1 10 -32.2 0Z" fill="#fff"/><path d="M128.7 52 h32.2 v30 q-16.1 10 -32.2 0Z" fill="#ff6b57"/><path d="M160.8 52 h32.2 v30 q-16.1 10 -32.2 0Z" fill="#fff"/><rect x="14" y="110" width="165" height="40" rx="6" fill="#ff6b57" opacity=".9"/><rect x="14" y="160" width="165" height="40" fill="#1f4537"/></g><g transform="translate(207 0)"><rect y="70" width="207" height="130" fill="#0b1a14"/><path d="M0.0 52 h34.5 v30 q-17.2 10 -34.5 0Z" fill="#ffd45c"/><path d="M34.5 52 h34.5 v30 q-17.2 10 -34.5 0Z" fill="#fff"/><path d="M69.0 52 h34.5 v30 q-17.2 10 -34.5 0Z" fill="#ffd45c"/><path d="M103.5 52 h34.5 v30 q-17.2 10 -34.5 0Z" fill="#fff"/><path d="M138.0 52 h34.5 v30 q-17.2 10 -34.5 0Z" fill="#ffd45c"/><path d="M172.5 52 h34.5 v30 q-17.2 10 -34.5 0Z" fill="#fff"/><rect x="14" y="110" width="179" height="40" rx="6" fill="#ffd45c" opacity=".9"/><rect x="14" y="160" width="179" height="40" fill="#1f4537"/></g><g transform="translate(428 0)"><rect y="70" width="195" height="130" fill="#0b1a14"/><path d="M0.0 52 h32.5 v30 q-16.2 10 -32.5 0Z" fill="#86c77f"/><path d="M32.5 52 h32.5 v30 q-16.2 10 -32.5 0Z" fill="#fff"/><path d="M65.0 52 h32.5 v30 q-16.2 10 -32.5 0Z" fill="#86c77f"/><path d="M97.5 52 h32.5 v30 q-16.2 10 -32.5 0Z" fill="#fff"/><path d="M130.0 52 h32.5 v30 q-16.2 10 -32.5 0Z" fill="#86c77f"/><path d="M162.5 52 h32.5 v30 q-16.2 10 -32.5 0Z" fill="#fff"/><rect x="14" y="110" width="167" height="40" rx="6" fill="#86c77f" opacity=".9"/><rect x="14" y="160" width="167" height="40" fill="#1f4537"/></g><g transform="translate(637 0)"><rect y="70" width="193" height="130" fill="#0b1a14"/><path d="M0.0 52 h32.2 v30 q-16.1 10 -32.2 0Z" fill="#f6a6c1"/><path d="M32.2 52 h32.2 v30 q-16.1 10 -32.2 0Z" fill="#fff"/><path d="M64.3 52 h32.2 v30 q-16.1 10 -32.2 0Z" fill="#f6a6c1"/><path d="M96.5 52 h32.2 v30 q-16.1 10 -32.2 0Z" fill="#fff"/><path d="M128.7 52 h32.2 v30 q-16.1 10 -32.2 0Z" fill="#f6a6c1"/><path d="M160.8 52 h32.2 v30 q-16.1 10 -32.2 0Z" fill="#fff"/><rect x="14" y="110" width="165" height="40" rx="6" fill="#f6a6c1" opacity=".9"/><rect x="14" y="160" width="165" height="40" fill="#1f4537"/></g><g transform="translate(844 0)"><rect y="70" width="201" height="130" fill="#0b1a14"/><path d="M0.0 52 h33.5 v30 q-16.8 10 -33.5 0Z" fill="#f2b134"/><path d="M33.5 52 h33.5 v30 q-16.8 10 -33.5 0Z" fill="#fff"/><path d="M67.0 52 h33.5 v30 q-16.8 10 -33.5 0Z" fill="#f2b134"/><path d="M100.5 52 h33.5 v30 q-16.8 10 -33.5 0Z" fill="#fff"/><path d="M134.0 52 h33.5 v30 q-16.8 10 -33.5 0Z" fill="#f2b134"/><path d="M167.5 52 h33.5 v30 q-16.8 10 -33.5 0Z" fill="#fff"/><rect x="14" y="110" width="173" height="40" rx="6" fill="#f2b134" opacity=".9"/><rect x="14" y="160" width="173" height="40" fill="#1f4537"/></g><g transform="translate(1059 0)"><rect y="70" width="211" height="130" fill="#0b1a14"/><path d="M0.0 52 h35.2 v30 q-17.6 10 -35.2 0Z" fill="#ef8354"/><path d="M35.2 52 h35.2 v30 q-17.6 10 -35.2 0Z" fill="#fff"/><path d="M70.3 52 h35.2 v30 q-17.6 10 -35.2 0Z" fill="#ef8354"/><path d="M105.5 52 h35.2 v30 q-17.6 10 -35.2 0Z" fill="#fff"/><path d="M140.7 52 h35.2 v30 q-17.6 10 -35.2 0Z" fill="#ef8354"/><path d="M175.8 52 h35.2 v30 q-17.6 10 -35.2 0Z" fill="#fff"/><rect x="14" y="110" width="183" height="40" rx="6" fill="#ef8354" opacity=".9"/><rect x="14" y="160" width="183" height="40" fill="#1f4537"/></g><g transform="translate(1284 0)"><rect y="70" width="160" height="130" fill="#0b1a14"/><path d="M0.0 52 h26.7 v30 q-13.3 10 -26.7 0Z" fill="#ff6b57"/><path d="M26.7 52 h26.7 v30 q-13.3 10 -26.7 0Z" fill="#fff"/><path d="M53.3 52 h26.7 v30 q-13.3 10 -26.7 0Z" fill="#ff6b57"/><path d="M80.0 52 h26.7 v30 q-13.3 10 -26.7 0Z" fill="#fff"/><path d="M106.7 52 h26.7 v30 q-13.3 10 -26.7 0Z" fill="#ff6b57"/><path d="M133.3 52 h26.7 v30 q-13.3 10 -26.7 0Z" fill="#fff"/><rect x="14" y="110" width="132" height="40" rx="6" fill="#ff6b57" opacity=".9"/><rect x="14" y="160" width="132" height="40" fill="#1f4537"/></g><path d="M0 18 L0 18 L20 21 L40 24 L60 27 L80 29 L100 31 L120 32 L140 32 L160 32 L180 31 L200 29 L220 27 L240 24 L260 22 L280 18 L300 15 L320 12 L340 10 L360 7 L380 6 L400 4 L420 4 L440 4 L460 5 L480 7 L500 9 L520 11 L540 14 L560 17 L580 20 L600 23 L620 26 L640 28 L660 30 L680 31 L700 32 L720 32 L740 31 L760 30 L780 28 L800 25 L820 22 L840 19 L860 16 L880 13 L900 10 L920 8 L940 6 L960 5 L980 4 L1000 4 L1020 5 L1040 6 L1060 8 L1080 10 L1100 13 L1120 16 L1140 19 L1160 22 L1180 25 L1200 28 L1220 30 L1240 31 L1260 32 L1280 32 L1300 31 L1320 30 L1340 28 L1360 26 L1380 23 L1400 20 " stroke="#0b1a14" stroke-width="2" fill="none"/><circle class="bulbo" cx="10" cy="19.552356799139343" r="6" fill="#ffd45c"/><circle class="bulbo" cx="52" cy="25.64629291003323" r="6" fill="#ffd45c"/><circle class="bulbo" cx="94" cy="30.10503798122784" r="6" fill="#ffd45c"/><circle class="bulbo" cx="136" cy="31.975071126915367" r="6" fill="#ffd45c"/><circle class="bulbo" cx="178" cy="30.856478103716977" r="6" fill="#ffd45c"/><circle class="bulbo" cx="220" cy="26.988474608719557" r="6" fill="#ffd45c"/><circle class="bulbo" cx="262" cy="21.19824902339957" r="6" fill="#ffd45c"/><circle class="bulbo" cx="304" cy="14.724064792063333" r="6" fill="#ffd45c"/><circle class="bulbo" cx="346" cy="8.950452715323008" r="6" fill="#ffd45c"/><circle class="bulbo" cx="388" cy="5.112123370666055" r="6" fill="#ffd45c"/><circle class="bulbo" cx="430" cy="4.029919201044418" r="6" fill="#ffd45c"/><circle class="bulbo" cx="472" cy="5.935273998246078" r="6" fill="#ffd45c"/><circle class="bulbo" cx="514" cy="10.420719839123075" r="6" fill="#ffd45c"/><circle class="bulbo" cx="556" cy="16.52702576896868" r="6" fill="#ffd45c"/><circle class="bulbo" cx="598" cy="22.948333267892274" r="6" fill="#ffd45c"/><circle class="bulbo" cx="640" cy="28.311419440964485" r="6" fill="#ffd45c"/><circle class="bulbo" cx="682" cy="31.469366355727434" r="6" fill="#ffd45c"/><circle class="bulbo" cx="724" cy="31.74683413707765" r="6" fill="#ffd45c"/><circle class="bulbo" cx="766" cy="29.084485164130395" r="6" fill="#ffd45c"/><circle class="bulbo" cx="808" cy="24.051673663350567" r="6" fill="#ffd45c"/><circle class="bulbo" cx="850" cy="17.724686976512903" r="6" fill="#ffd45c"/><circle class="bulbo" cx="892" cy="11.456577106770212" r="6" fill="#ffd45c"/><circle class="bulbo" cx="934" cy="6.587805008921222" r="6" fill="#ffd45c"/><circle class="bulbo" cx="976" cy="4.159577526911695" r="6" fill="#ffd45c"/><circle class="bulbo" cx="1018" cy="4.691181047969019" r="6" fill="#ffd45c"/><circle class="bulbo" cx="1060" cy="8.06892998294124" r="6" fill="#ffd45c"/><circle class="bulbo" cx="1102" cy="13.570478894920871" r="6" fill="#ffd45c"/><circle class="bulbo" cx="1144" cy="20.019299027923203" r="6" fill="#ffd45c"/><circle class="bulbo" cx="1186" cy="26.036283797595317" r="6" fill="#ffd45c"/><circle class="bulbo" cx="1228" cy="30.33467637979507" r="6" fill="#ffd45c"/><circle class="bulbo" cx="1270" cy="31.99524792490567" r="6" fill="#ffd45c"/><circle class="bulbo" cx="1312" cy="30.66287841028432" r="6" fill="#ffd45c"/><circle class="bulbo" cx="1354" cy="26.62250051082483" r="6" fill="#ffd45c"/><circle class="bulbo" cx="1396" cy="20.73816558003027" r="6" fill="#ffd45c"/></svg></section>
+
+<section class="sec" id="mapa"><div class="w">
+<div class="hd" data-in><h2>Recorre la plaza</h2><p>Los locales rodean la gran barra central y el escenario. Toca uno en el plano para conocerlo antes de llegar.</p></div>
+<div class="mapa"><div><svg class="plano" viewBox="0 0 900 560" role="group" aria-label="Plano ilustrado de Food Garden: locales alrededor de la barra central">
+<rect width="900" height="560" rx="28" fill="#183a2d"/>
+<rect x="130" y="140" width="650" height="310" rx="18" fill="#1f4537"/><rect x="150" y="150" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="150" y="194" width="38" height="38" rx="3" fill="#24493a" opacity="0.6"/><rect x="150" y="238" width="38" height="38" rx="3" fill="#24493a" opacity="0.5"/><rect x="150" y="282" width="38" height="38" rx="3" fill="#24493a" opacity="0.6"/><rect x="150" y="326" width="38" height="38" rx="3" fill="#24493a" opacity="0.6"/><rect x="150" y="370" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="150" y="414" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="194" y="150" width="38" height="38" rx="3" fill="#24493a" opacity="0.5"/><rect x="194" y="194" width="38" height="38" rx="3" fill="#24493a" opacity="0.5"/><rect x="194" y="238" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="194" y="282" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="194" y="326" width="38" height="38" rx="3" fill="#24493a" opacity="0.6"/><rect x="194" y="370" width="38" height="38" rx="3" fill="#24493a" opacity="0.6"/><rect x="194" y="414" width="38" height="38" rx="3" fill="#24493a" opacity="0.6"/><rect x="238" y="150" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="238" y="194" width="38" height="38" rx="3" fill="#24493a" opacity="0.6"/><rect x="238" y="238" width="38" height="38" rx="3" fill="#24493a" opacity="0.5"/><rect x="238" y="282" width="38" height="38" rx="3" fill="#24493a" opacity="0.5"/><rect x="238" y="326" width="38" height="38" rx="3" fill="#24493a" opacity="0.6"/><rect x="238" y="370" width="38" height="38" rx="3" fill="#24493a" opacity="0.6"/><rect x="238" y="414" width="38" height="38" rx="3" fill="#24493a" opacity="0.6"/><rect x="282" y="150" width="38" height="38" rx="3" fill="#24493a" opacity="0.6"/><rect x="282" y="194" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="282" y="238" width="38" height="38" rx="3" fill="#24493a" opacity="0.6"/><rect x="282" y="282" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="282" y="326" width="38" height="38" rx="3" fill="#24493a" opacity="0.6"/><rect x="282" y="370" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="282" y="414" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="326" y="150" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="326" y="194" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="326" y="238" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="326" y="282" width="38" height="38" rx="3" fill="#24493a" opacity="0.6"/><rect x="326" y="326" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="326" y="370" width="38" height="38" rx="3" fill="#24493a" opacity="0.5"/><rect x="326" y="414" width="38" height="38" rx="3" fill="#24493a" opacity="0.5"/><rect x="370" y="150" width="38" height="38" rx="3" fill="#24493a" opacity="0.5"/><rect x="370" y="194" width="38" height="38" rx="3" fill="#24493a" opacity="0.6"/><rect x="370" y="238" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="370" y="282" width="38" height="38" rx="3" fill="#24493a" opacity="0.6"/><rect x="370" y="326" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="370" y="370" width="38" height="38" rx="3" fill="#24493a" opacity="0.6"/><rect x="370" y="414" width="38" height="38" rx="3" fill="#24493a" opacity="0.5"/><rect x="414" y="150" width="38" height="38" rx="3" fill="#24493a" opacity="0.5"/><rect x="414" y="194" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="414" y="238" width="38" height="38" rx="3" fill="#24493a" opacity="0.6"/><rect x="414" y="282" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="414" y="326" width="38" height="38" rx="3" fill="#24493a" opacity="0.5"/><rect x="414" y="370" width="38" height="38" rx="3" fill="#24493a" opacity="0.6"/><rect x="414" y="414" width="38" height="38" rx="3" fill="#24493a" opacity="0.5"/><rect x="458" y="150" width="38" height="38" rx="3" fill="#24493a" opacity="0.5"/><rect x="458" y="194" width="38" height="38" rx="3" fill="#24493a" opacity="0.6"/><rect x="458" y="238" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="458" y="282" width="38" height="38" rx="3" fill="#24493a" opacity="0.6"/><rect x="458" y="326" width="38" height="38" rx="3" fill="#24493a" opacity="0.5"/><rect x="458" y="370" width="38" height="38" rx="3" fill="#24493a" opacity="0.5"/><rect x="458" y="414" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="502" y="150" width="38" height="38" rx="3" fill="#24493a" opacity="0.6"/><rect x="502" y="194" width="38" height="38" rx="3" fill="#24493a" opacity="0.5"/><rect x="502" y="238" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="502" y="282" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="502" y="326" width="38" height="38" rx="3" fill="#24493a" opacity="0.6"/><rect x="502" y="370" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="502" y="414" width="38" height="38" rx="3" fill="#24493a" opacity="0.5"/><rect x="546" y="150" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="546" y="194" width="38" height="38" rx="3" fill="#24493a" opacity="0.5"/><rect x="546" y="238" width="38" height="38" rx="3" fill="#24493a" opacity="0.5"/><rect x="546" y="282" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="546" y="326" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="546" y="370" width="38" height="38" rx="3" fill="#24493a" opacity="0.6"/><rect x="546" y="414" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="590" y="150" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="590" y="194" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="590" y="238" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="590" y="282" width="38" height="38" rx="3" fill="#24493a" opacity="0.5"/><rect x="590" y="326" width="38" height="38" rx="3" fill="#24493a" opacity="0.5"/><rect x="590" y="370" width="38" height="38" rx="3" fill="#24493a" opacity="0.6"/><rect x="590" y="414" width="38" height="38" rx="3" fill="#24493a" opacity="0.5"/><rect x="634" y="150" width="38" height="38" rx="3" fill="#24493a" opacity="0.5"/><rect x="634" y="194" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="634" y="238" width="38" height="38" rx="3" fill="#24493a" opacity="0.6"/><rect x="634" y="282" width="38" height="38" rx="3" fill="#24493a" opacity="0.6"/><rect x="634" y="326" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="634" y="370" width="38" height="38" rx="3" fill="#24493a" opacity="0.6"/><rect x="634" y="414" width="38" height="38" rx="3" fill="#24493a" opacity="0.5"/><rect x="678" y="150" width="38" height="38" rx="3" fill="#24493a" opacity="0.5"/><rect x="678" y="194" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="678" y="238" width="38" height="38" rx="3" fill="#24493a" opacity="0.5"/><rect x="678" y="282" width="38" height="38" rx="3" fill="#24493a" opacity="0.5"/><rect x="678" y="326" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="678" y="370" width="38" height="38" rx="3" fill="#24493a" opacity="0.5"/><rect x="678" y="414" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="722" y="150" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="722" y="194" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="722" y="238" width="38" height="38" rx="3" fill="#24493a" opacity="0.6"/><rect x="722" y="282" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="722" y="326" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="722" y="370" width="38" height="38" rx="3" fill="#24493a" opacity="0.35"/><rect x="722" y="414" width="38" height="38" rx="3" fill="#24493a" opacity="0.5"/>
+<g transform="translate(40 70)"><circle r="34" fill="#2f7d4f"/><circle r="21" cx="-6" cy="-6" fill="#3e9a60"/><circle r="8" cx="-10" cy="-12" fill="#5fb87a"/></g><g transform="translate(60 450)"><circle r="40" fill="#2f7d4f"/><circle r="25" cx="-6" cy="-6" fill="#3e9a60"/><circle r="10" cx="-10" cy="-12" fill="#5fb87a"/></g><g transform="translate(850 470)"><circle r="36" fill="#2f7d4f"/><circle r="22" cx="-6" cy="-6" fill="#3e9a60"/><circle r="9" cx="-10" cy="-12" fill="#5fb87a"/></g><g transform="translate(860 70)"><circle r="30" fill="#2f7d4f"/><circle r="19" cx="-6" cy="-6" fill="#3e9a60"/><circle r="8" cx="-10" cy="-12" fill="#5fb87a"/></g><g transform="translate(140 500)"><circle r="26" fill="#2f7d4f"/><circle r="16" cx="-6" cy="-6" fill="#3e9a60"/><circle r="6" cx="-10" cy="-12" fill="#5fb87a"/></g><g transform="translate(760 505)"><circle r="24" fill="#2f7d4f"/><circle r="15" cx="-6" cy="-6" fill="#3e9a60"/><circle r="6" cx="-10" cy="-12" fill="#5fb87a"/></g><g transform="translate(220 200)"><circle r="17" fill="#d9c39a"/><g fill="#a8875a"><circle cx="-26" r="7"/><circle cx="26" r="7"/><circle cy="-26" r="7"/><circle cy="26" r="7"/></g></g><g transform="translate(220 380)"><circle r="17" fill="#d9c39a"/><g fill="#a8875a"><circle cx="-26" r="7"/><circle cx="26" r="7"/><circle cy="-26" r="7"/><circle cy="26" r="7"/></g></g><g transform="translate(330 430)"><circle r="17" fill="#d9c39a"/><g fill="#a8875a"><circle cx="-26" r="7"/><circle cx="26" r="7"/><circle cy="-26" r="7"/><circle cy="26" r="7"/></g></g><g transform="translate(600 430)"><circle r="17" fill="#d9c39a"/><g fill="#a8875a"><circle cx="-26" r="7"/><circle cx="26" r="7"/><circle cy="-26" r="7"/><circle cy="26" r="7"/></g></g><g transform="translate(700 200)"><circle r="17" fill="#d9c39a"/><g fill="#a8875a"><circle cx="-26" r="7"/><circle cx="26" r="7"/><circle cy="-26" r="7"/><circle cy="26" r="7"/></g></g><g transform="translate(700 380)"><circle r="17" fill="#d9c39a"/><g fill="#a8875a"><circle cx="-26" r="7"/><circle cx="26" r="7"/><circle cy="-26" r="7"/><circle cy="26" r="7"/></g></g><g transform="translate(300 300)"><circle r="17" fill="#d9c39a"/><g fill="#a8875a"><circle cx="-26" r="7"/><circle cx="26" r="7"/><circle cy="-26" r="7"/><circle cy="26" r="7"/></g></g><g transform="translate(620 300)"><circle r="17" fill="#d9c39a"/><g fill="#a8875a"><circle cx="-26" r="7"/><circle cx="26" r="7"/><circle cy="-26" r="7"/><circle cy="26" r="7"/></g></g>
+<g class="loc fijo" data-loc="barra" tabindex="0" role="button" aria-label="Barra central"><circle cx="455" cy="300" r="74" fill="#12241d" stroke="#ffd45c" stroke-width="4"/><circle cx="455" cy="300" r="52" fill="#ffd45c"/>
+<text x="455" y="296" text-anchor="middle" class="ln" fill="#12241d">Barra</text><text x="455" y="314" text-anchor="middle" class="lc" fill="#12241d">central</text>
+<circle cx="541" cy="300" r="7" fill="#ff6b57"/><circle cx="525" cy="351" r="7" fill="#ff6b57"/><circle cx="482" cy="382" r="7" fill="#ff6b57"/><circle cx="428" cy="382" r="7" fill="#ff6b57"/><circle cx="385" cy="351" r="7" fill="#ff6b57"/><circle cx="369" cy="300" r="7" fill="#ff6b57"/><circle cx="385" cy="249" r="7" fill="#ff6b57"/><circle cx="428" cy="218" r="7" fill="#ff6b57"/><circle cx="482" cy="218" r="7" fill="#ff6b57"/><circle cx="525" cy="249" r="7" fill="#ff6b57"/></g>
+<g class="loc fijo" data-loc="escenario" tabindex="0" role="button" aria-label="Escenario"><path d="M330 466 H580 L560 530 H350Z" fill="#ff6b57"/><text x="455" y="505" text-anchor="middle" class="ln" fill="#fff">Escenario</text>
+<g transform="translate(560 490)"><path d="M0 0 V-24" stroke="#fff" stroke-width="3"/><rect x="-5" y="-38" width="10" height="16" rx="5" fill="#fff"/></g></g>
+<g class="loc" data-loc="sazo" tabindex="0" role="button" aria-label="Sushi Sazo, Sushi"><rect class="caja" x="120" y="40" width="150" height="92" rx="10" fill="#12241d" stroke="#ff6b57" stroke-width="3"/><path d="M126.0 106 h23.0 v18 q-11.5 10 -23.0 0Z" fill="#ff6b57"/><path d="M149.0 106 h23.0 v18 q-11.5 10 -23.0 0Z" fill="#fff"/><path d="M172.0 106 h23.0 v18 q-11.5 10 -23.0 0Z" fill="#ff6b57"/><path d="M195.0 106 h23.0 v18 q-11.5 10 -23.0 0Z" fill="#fff"/><path d="M218.0 106 h23.0 v18 q-11.5 10 -23.0 0Z" fill="#ff6b57"/><path d="M241.0 106 h23.0 v18 q-11.5 10 -23.0 0Z" fill="#fff"/><rect x="130" y="50" width="130" height="46" rx="6" fill="#ff6b57"/><text x="195.0" y="79.0" text-anchor="middle" class="ln">Sushi Sazo</text><text x="195.0" y="94.0" text-anchor="middle" class="lc">Sushi</text></g><g class="loc" data-loc="rey" tabindex="0" role="button" aria-label="Rey Ceviche, Ceviches"><rect class="caja" x="300" y="40" width="150" height="92" rx="10" fill="#12241d" stroke="#ffd45c" stroke-width="3"/><path d="M306.0 106 h23.0 v18 q-11.5 10 -23.0 0Z" fill="#ffd45c"/><path d="M329.0 106 h23.0 v18 q-11.5 10 -23.0 0Z" fill="#fff"/><path d="M352.0 106 h23.0 v18 q-11.5 10 -23.0 0Z" fill="#ffd45c"/><path d="M375.0 106 h23.0 v18 q-11.5 10 -23.0 0Z" fill="#fff"/><path d="M398.0 106 h23.0 v18 q-11.5 10 -23.0 0Z" fill="#ffd45c"/><path d="M421.0 106 h23.0 v18 q-11.5 10 -23.0 0Z" fill="#fff"/><rect x="310" y="50" width="130" height="46" rx="6" fill="#ffd45c"/><text x="375.0" y="79.0" text-anchor="middle" class="ln">Rey Ceviche</text><text x="375.0" y="94.0" text-anchor="middle" class="lc">Ceviches</text></g><g class="loc" data-loc="cangrejo" tabindex="0" role="button" aria-label="La Ruta del Cangrejo, Cangrejos"><rect class="caja" x="480" y="40" width="150" height="92" rx="10" fill="#12241d" stroke="#ef8354" stroke-width="3"/><path d="M486.0 106 h23.0 v18 q-11.5 10 -23.0 0Z" fill="#ef8354"/><path d="M509.0 106 h23.0 v18 q-11.5 10 -23.0 0Z" fill="#fff"/><path d="M532.0 106 h23.0 v18 q-11.5 10 -23.0 0Z" fill="#ef8354"/><path d="M555.0 106 h23.0 v18 q-11.5 10 -23.0 0Z" fill="#fff"/><path d="M578.0 106 h23.0 v18 q-11.5 10 -23.0 0Z" fill="#ef8354"/><path d="M601.0 106 h23.0 v18 q-11.5 10 -23.0 0Z" fill="#fff"/><rect x="490" y="50" width="130" height="46" rx="6" fill="#ef8354"/><text x="555.0" y="79.0" text-anchor="middle" class="ln">La Ruta</text><text x="555.0" y="94.0" text-anchor="middle" class="lc">del Cangrejo</text></g><g class="loc" data-loc="fogo" tabindex="0" role="button" aria-label="Fogo Nero Grill, Parrilla"><rect class="caja" x="660" y="40" width="130" height="92" rx="10" fill="#12241d" stroke="#e05d44" stroke-width="3"/><path d="M666.0 106 h19.7 v18 q-9.8 10 -19.7 0Z" fill="#e05d44"/><path d="M685.7 106 h19.7 v18 q-9.8 10 -19.7 0Z" fill="#fff"/><path d="M705.3 106 h19.7 v18 q-9.8 10 -19.7 0Z" fill="#e05d44"/><path d="M725.0 106 h19.7 v18 q-9.8 10 -19.7 0Z" fill="#fff"/><path d="M744.7 106 h19.7 v18 q-9.8 10 -19.7 0Z" fill="#e05d44"/><path d="M764.3 106 h19.7 v18 q-9.8 10 -19.7 0Z" fill="#fff"/><rect x="670" y="50" width="110" height="46" rx="6" fill="#e05d44"/><text x="725.0" y="79.0" text-anchor="middle" class="ln">Fogo Nero</text><text x="725.0" y="94.0" text-anchor="middle" class="lc">Grill</text></g><g class="loc" data-loc="fries" tabindex="0" role="button" aria-label="French Fries, Papas y snacks"><rect class="caja" x="796" y="170" width="96" height="120" rx="10" fill="#12241d" stroke="#f2b134" stroke-width="3"/><rect x="804" y="180" width="80" height="52" rx="6" fill="#f2b134"/><text x="844.0" y="202" text-anchor="middle" class="ln ls">French</text><text x="844.0" y="220" text-anchor="middle" class="ln ls">Fries</text><text x="844.0" y="276" text-anchor="middle" class="lc2">Papas</text></g><g class="loc" data-loc="antojos" tabindex="0" role="button" aria-label="Antojos Bake, Postres artesanales y brunch"><rect class="caja" x="796" y="310" width="96" height="120" rx="10" fill="#12241d" stroke="#f6a6c1" stroke-width="3"/><rect x="804" y="320" width="80" height="52" rx="6" fill="#f6a6c1"/><text x="844.0" y="342" text-anchor="middle" class="ln ls">Antojos</text><text x="844.0" y="360" text-anchor="middle" class="ln ls">Bake</text><text x="844.0" y="416" text-anchor="middle" class="lc2">Postres</text></g><g class="loc" data-loc="machote" tabindex="0" role="button" aria-label="El Machote, Platos fuertes"><rect class="caja" x="14" y="200" width="100" height="130" rx="10" fill="#12241d" stroke="#86c77f" stroke-width="3"/><rect x="22" y="210" width="84" height="52" rx="6" fill="#86c77f"/><text x="64.0" y="232" text-anchor="middle" class="ln ls">El</text><text x="64.0" y="250" text-anchor="middle" class="ln ls">Machote</text><text x="64.0" y="316" text-anchor="middle" class="lc2">Fuertes</text></g><path d="M150 150 Q455.0 320.0 760 430" stroke="#0b1a14" stroke-width="2" fill="none" opacity=".7"/><circle class="bulbo" cx="201" cy="178" r="5" fill="#ffd45c"/><circle class="bulbo" cx="252" cy="205" r="5" fill="#ffd45c"/><circle class="bulbo" cx="302" cy="231" r="5" fill="#ffd45c"/><circle class="bulbo" cx="353" cy="257" r="5" fill="#ffd45c"/><circle class="bulbo" cx="404" cy="281" r="5" fill="#ffd45c"/><circle class="bulbo" cx="455" cy="305" r="5" fill="#ffd45c"/><circle class="bulbo" cx="506" cy="328" r="5" fill="#ffd45c"/><circle class="bulbo" cx="557" cy="350" r="5" fill="#ffd45c"/><circle class="bulbo" cx="608" cy="371" r="5" fill="#ffd45c"/><circle class="bulbo" cx="658" cy="392" r="5" fill="#ffd45c"/><circle class="bulbo" cx="709" cy="411" r="5" fill="#ffd45c"/><path d="M760 150 Q455.0 320.0 150 430" stroke="#0b1a14" stroke-width="2" fill="none" opacity=".7"/><circle class="bulbo" cx="709" cy="178" r="5" fill="#ffd45c"/><circle class="bulbo" cx="658" cy="205" r="5" fill="#ffd45c"/><circle class="bulbo" cx="608" cy="231" r="5" fill="#ffd45c"/><circle class="bulbo" cx="557" cy="257" r="5" fill="#ffd45c"/><circle class="bulbo" cx="506" cy="281" r="5" fill="#ffd45c"/><circle class="bulbo" cx="455" cy="305" r="5" fill="#ffd45c"/><circle class="bulbo" cx="404" cy="328" r="5" fill="#ffd45c"/><circle class="bulbo" cx="353" cy="350" r="5" fill="#ffd45c"/><circle class="bulbo" cx="302" cy="371" r="5" fill="#ffd45c"/><circle class="bulbo" cx="252" cy="392" r="5" fill="#ffd45c"/><circle class="bulbo" cx="201" cy="411" r="5" fill="#ffd45c"/><path d="M455 140 Q455.0 320.0 455 440" stroke="#0b1a14" stroke-width="2" fill="none" opacity=".7"/><circle class="bulbo" cx="455" cy="170" r="5" fill="#ffd45c"/><circle class="bulbo" cx="455" cy="198" r="5" fill="#ffd45c"/><circle class="bulbo" cx="455" cy="226" r="5" fill="#ffd45c"/><circle class="bulbo" cx="455" cy="253" r="5" fill="#ffd45c"/><circle class="bulbo" cx="455" cy="280" r="5" fill="#ffd45c"/><circle class="bulbo" cx="455" cy="305" r="5" fill="#ffd45c"/><circle class="bulbo" cx="455" cy="330" r="5" fill="#ffd45c"/><circle class="bulbo" cx="455" cy="353" r="5" fill="#ffd45c"/><circle class="bulbo" cx="455" cy="376" r="5" fill="#ffd45c"/><circle class="bulbo" cx="455" cy="398" r="5" fill="#ffd45c"/><circle class="bulbo" cx="455" cy="420" r="5" fill="#ffd45c"/>
+<g transform="translate(110 545)"><path d="M0 0 l12 -14 l12 14" fill="#ffd45c"/></g><text x="148" y="545" class="lc" fill="#ffd45c" text-anchor="start">Entrada</text>
+</svg><p class="nota">Algunos de los locales de la plaza de Samborondón. La versión final incluye a todos con su carta y su Instagram.</p></div>
+<aside class="ficha" aria-live="polite"><span class="cat" id="fc">Barra central</span><h3 id="fn">El corazón de la plaza</h3><p id="fd">Alrededor de la barra se arma todo: las mesas, las conversaciones y los brindis. Desde aquí se ve el escenario y se llega a todos los locales en pocos pasos.</p><a id="fl" href="https://www.instagram.com/foodgarden.ecu/" target="_blank" rel="noopener">Ver Instagram de la plaza →</a>
+<div class="lista" role="group" aria-label="Locales"><button type="button" data-sel="sazo">Sushi Sazo</button><button type="button" data-sel="rey">Rey Ceviche</button><button type="button" data-sel="cangrejo">La Ruta del Cangrejo</button><button type="button" data-sel="fogo">Fogo Nero Grill</button><button type="button" data-sel="fries">French Fries</button><button type="button" data-sel="antojos">Antojos Bake</button><button type="button" data-sel="machote">El Machote</button></div></aside></div>
+</div></section>
+
+<section class="sec mesa" id="mesa"><div class="w">
+<div class="hd" data-in><h2>¿Qué comemos hoy?</h2><p>La eterna discusión del grupo, resuelta. Agrega a cada amigo, marca su antojo y te decimos a qué locales ir. Spoiler: aquí nadie tiene que ceder.</p></div>
+<div class="amigos" id="amigos"></div>
+<div class="veredicto" aria-live="polite"><div class="big" id="vn">0</div><div><h3 id="vt">Agrega a tu grupo para empezar</h3><ul id="vl"></ul></div></div>
+</div></section>
+
+<section class="sec cartel" id="cartelera"><div class="w">
+<div class="hd" data-in><h2>Así suena la plaza</h2><p>Tributos, comedia, after office y noches especiales. Siempre hay algo en el escenario además de la comida.</p></div>
+<div class="posters"><article class="po p1"><span class="gen">Música en vivo</span><small>Viernes · 21:00</small><h3>Tributo a Luis Miguel</h3><p>Julio Parrales revive los grandes éxitos para cantar a todo pulmón con la familia y los amigos.</p></article><article class="po p2"><span class="gen">Comedia</span><small>Sábado · 20:00</small><h3>La Vecina Sin Censura</h3><p>Una noche de comedia para soltar las carcajadas. Área central VIP: $30 con $15 consumibles en bebidas y mesa techada.</p></article><article class="po p3"><span class="gen">Cada semana</span><small>Lunes a domingo</small><h3>After office</h3><p>Otro ambiente para salir de la rutina: algo rico de comer, tus bebidas favoritas y buena música.</p></article><article class="po p4"><span class="gen">Gastronomía</span><small>Ley seca</small><h3>Cambia el brindis por un buen plato</h3><p>Cuando no hay brindis, hay sabores: sushi, ceviche, parrilla, papas, postres y cangrejo.</p></article><article class="po p5"><span class="gen">Reserva tu fecha</span><small>Diciembre</small><h3>La fiesta navideña se vive aquí</h3><p>Cenas navideñas, bebidas y show en vivo para la empresa, la familia o el grupo de amigos.</p></article></div>
+<p style="margin-top:34px"><a class="btn btn-f" href="eventos.html">Ver eventos y reservar →</a></p>
+</div></section>
+
+<section class="sec" id="sedes"><div class="w"><div class="hd" data-in><h2>Dos plazas, el mismo plan</h2><p>Escoge la que te quede más cerca. En las dos te esperamos con comida, música y buen ambiente.</p></div><div class="plazas">
+<div class="pl" data-horario="13-21,13-21,13-21,13-21,13-23,13-23,13-21"><h3>Samborondón</h3><address>Food Garden Gourmet Park · Km 1,5 vía Samborondón, atrás de Riocentro Entre Ríos</address>
+<table><tr><td>Domingo a jueves</td><td>13:00 – 21:00</td></tr><tr><td>Viernes y sábado</td><td>13:00 – 23:00</td></tr></table><span class="estado">Horario</span></div>
+<div class="pl" data-horario="12-21,12-21,12-21,12-21,12-21,12-21,12-21"><h3>Urdesa</h3><address>Víctor Emilio Estrada, entre Laureles y Costanera</address>
+<table><tr><td>Lunes a domingo</td><td>12:00 – 21:00</td></tr><tr><td>Música y eventos</td><td>Según cartelera</td></tr></table><span class="estado">Horario</span></div></div></div></section>
+
+<section class="navi"><div class="w"><h2>¿Cena de empresa en diciembre? Nosotros nos encargamos.</h2><a class="btn btn-f" href="eventos.html#reserva">Reservar tu fecha</a></div></section>
+</main><footer><div class="w"><div><b>Food Garden Plaza</b><br>Gastronomía · Música en vivo · After office · De lunes a domingo</div><div><a href="https://www.instagram.com/foodgarden.ecu/">@foodgarden.ecu</a> · Propuesta de diseño por Jaredbro0o</div></div></footer>
+<script>
+(function(){
+  // Menú móvil: botón con [data-navbtn] alterna la clase nav-open en <body>
+  document.querySelectorAll('[data-navbtn]').forEach(function(b){
+    b.addEventListener('click',function(){var o=document.body.classList.toggle('nav-open');b.setAttribute('aria-expanded',o);});
+  });
+  document.querySelectorAll('[data-navlinks] a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('nav-open');});});
+  // Aparición al hacer scroll (opcional, cada sitio define .vis)
+  var rv=document.querySelectorAll('[data-in]');
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{threshold:.15});
+    rv.forEach(function(el){io.observe(el);});
+  } else rv.forEach(function(el){el.classList.add('vis');});
+  // Formularios -> mensaje de WhatsApp
+  document.querySelectorAll('form[data-wa]').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var err=f.querySelector('[data-err]'),ok=f.querySelector('[data-ok]'),falta=[],l=[f.dataset.intro||'Hola'];
+      f.querySelectorAll('[data-k]').forEach(function(el){
+        if((el.type==='radio'||el.type==='checkbox')&&!el.checked)return;
+        var v=el.value.trim();
+        if(el.required&&!v)falta.push(el.dataset.k.toLowerCase());
+        if(v)l.push(el.dataset.k+': '+v);
+      });
+      if(falta.length){if(err){err.textContent='Falta completar: '+falta.join(', ')+'.';err.style.display='block';}return;}
+      if(err)err.style.display='none';
+      window.sendWA(f.dataset.wa,l.join('\n'));
+      if(ok)ok.style.display='block';
+    });
+  });
+})();
+window.sendWA=function(w,txt){
+  if(w&&w.indexOf('http')===0){if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(function(){});window.open(w,'_blank','noopener');}
+  else if(w){window.open('https://wa.me/'+w+'?text='+encodeURIComponent(txt),'_blank','noopener');}
+};
+
+(function(){
+  var dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  function hm(x){var h=Math.floor(x),m=Math.round((x-h)*60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');}
+  var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Guayaquil'}));
+  var d=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+  document.querySelectorAll('[data-horario]').forEach(function(el){
+    var p=el.dataset.horario.split(','); // lun..dom
+    function rango(dd){var r=p[(dd+6)%7];if(!r||r==='-')return null;var a=r.split('-').map(Number);return a;}
+    var est=el.querySelector('.estado');if(!est)return;
+    var r=rango(d),ab=r&&h>=r[0]&&h<r[1],pr=rango((d+6)%7);
+    if(!ab&&pr&&pr[1]>24&&h<pr[1]-24){el.classList.add('abierto');est.textContent='Abierto ahora · cierra a las '+hm(pr[1]-24);return;}
+    el.classList.toggle('abierto',!!ab);
+    if(ab){est.textContent=(r[0]===0&&r[1]>=24)?'Abierto ahora · las 24 horas':'Abierto ahora · cierra a las '+hm(r[1]%24);return;}
+    if(r&&h<r[0]){est.textContent='Cerrado · abre hoy a las '+hm(r[0]);return;}
+    for(var i=1;i<8;i++){var dd=(d+i)%7,rr=rango(dd);if(rr){est.textContent='Cerrado · abre '+(i===1?'mañana':'el '+dias[dd])+' a las '+hm(rr[0]);return;}}
+  });
+})();
+
+var L={"sazo": ["Sushi Sazo", "Sushi", "Rolls para poner al centro de la mesa grande y compartir con todo el grupo.", "#ff6b57", "sushi.sazo", "sushi"], "rey": ["Rey Ceviche", "Ceviches", "El clásico de la costa, fresco, con su chifle y su canguil.", "#ffd45c", "reyceviche.ec", "mar"], "cangrejo": ["La Ruta del Cangrejo", "Cangrejos", "Para los que llegan con hambre de mazo y servilleta.", "#ef8354", "larutadelcangrejo", "mar"], "fogo": ["Fogo Nero Grill", "Parrilla", "Carnes al carbón para el plato fuerte de la noche.", "#e05d44", "elfogonerogrill", "parrilla"], "fries": ["French Fries", "Papas y snacks", "Papas para picar mientras empieza el show.", "#f2b134", "frenchfries_sambo", "picar"], "antojos": ["Antojos Bake", "Postres artesanales y brunch", "El final dulce de la noche, o el brunch del domingo.", "#f6a6c1", "antojosbake.ec", "dulce"], "machote": ["El Machote", "Platos fuertes", "Para los de buen diente que vienen a comer en serio.", "#86c77f", "elgranmachote", "fuerte"]},A=[["sushi", "Sushi", "🍣"], ["mar", "Mariscos", "🦐"], ["parrilla", "Parrilla", "🥩"], ["picar", "Algo para picar", "🍟"], ["fuerte", "Plato contundente", "🍛"], ["dulce", "Postre", "🍰"]],IGB='https://www.instagram.com/';
+var fc=document.getElementById('fc'),fn=document.getElementById('fn'),fd=document.getElementById('fd'),fl=document.getElementById('fl');
+var FIX={barra:['Barra central','El corazón de la plaza','Alrededor de la barra se arma todo: las mesas, las conversaciones y los brindis.'],escenario:['Escenario','Donde pasa la magia','Tributos, comedia, música en vivo y noches especiales. Revisa la cartelera para saber qué se viene.']};
+function sel(k){document.querySelectorAll('.loc').forEach(function(g){g.classList.toggle('on',g.dataset.loc===k)});
+ document.querySelectorAll('[data-sel]').forEach(function(b){b.classList.toggle('on',b.dataset.sel===k)});
+ if(L[k]){var v=L[k];fc.textContent=v[1];fn.textContent=v[0];fd.textContent=v[2];fl.href=IGB+v[4]+'/';fl.textContent='@'+v[4]+' en Instagram →';}
+ else{var f=FIX[k];fc.textContent=f[0];fn.textContent=f[1];fd.textContent=f[2];fl.href='https://www.instagram.com/foodgarden.ecu/';fl.textContent='Ver Instagram de la plaza →';}}
+document.querySelectorAll('.loc').forEach(function(g){g.addEventListener('click',function(){sel(g.dataset.loc)});g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(g.dataset.loc)}})});
+document.querySelectorAll('[data-sel]').forEach(function(b){b.onclick=function(){sel(b.dataset.sel)}});
+var grupo=[{n:'Tú',a:null},{n:'',a:null},{n:'',a:null}],box=document.getElementById('amigos');
+function dibuja(){box.innerHTML='';grupo.forEach(function(p,i){var d=document.createElement('div');d.className='amigo';
+ d.innerHTML='<label class="sr" for="am'+i+'">Nombre</label><input id="am'+i+'" placeholder="Amigo '+(i+1)+'" value="'+(p.n||'')+'">'+(grupo.length>1?'<button class="x" type="button" aria-label="Quitar">×</button>':'')+'<div class="an" role="group" aria-label="Antojo">'+A.map(function(a){return '<button type="button" data-a="'+a[0]+'" aria-pressed="'+(p.a===a[0])+'">'+a[2]+' '+a[1]+'</button>'}).join('')+'</div>';
+ d.querySelector('input').oninput=function(e){p.n=e.target.value;calc()};
+ var x=d.querySelector('.x');if(x)x.onclick=function(){grupo.splice(i,1);dibuja()};
+ d.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){p.a=b.dataset.a;dibuja()}});box.appendChild(d)});
+ if(grupo.length<8){var m=document.createElement('button');m.type='button';m.className='mas';m.textContent='+ Agregar amigo';m.onclick=function(){grupo.push({n:'',a:null});dibuja()};box.appendChild(m)}
+ calc()}
+function calc(){var con=grupo.filter(function(p){return p.a}),loc={};
+ con.forEach(function(p){Object.keys(L).forEach(function(k){if(L[k][5]===p.a){(loc[k]=loc[k]||[]).push(p.n||'Alguien')}})});
+ var ks=Object.keys(loc);document.getElementById('vn').textContent=con.length;
+ document.querySelectorAll('.loc:not(.fijo)').forEach(function(g){g.classList.toggle('apagado',ks.length>0&&ks.indexOf(g.dataset.loc)<0)});
+ document.getElementById('vt').textContent=!con.length?'Agrega a tu grupo y marca los antojos':(ks.length===1?'Todos al mismo local. ¡Qué milagro!':'Cada quien a su local, todos a la misma mesa');
+ document.getElementById('vl').innerHTML=ks.map(function(k){return '<li><b>'+L[k][0]+'</b> · '+loc[k].join(', ')+'</li>'}).join('');}
+dibuja();
+</script>
+</body>
+</html>

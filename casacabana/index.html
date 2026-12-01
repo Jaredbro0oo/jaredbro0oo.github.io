@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Cabana · Eclectic Dining Experience en Samborondón</title>
+<meta name="description" content="Casa Cabana: cocina ecléctica, mixología y música en vivo en Los Arcos Plaza, Samborondón. Cabana Lunch, sunset en la terraza y noches CBN.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html,body{overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--focus,#f60);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.demo-note{font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:7px 14px;background:#111;color:#eee;position:relative;z-index:200}
+[data-err]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+
+:root{--verde:#133a2c;--verde2:#1d5240;--vino:#6a1a2a;--laton:#c9a24a;--rosa:#efcdc5;--papel:#f6e7e1;--tinta:#151a17;--focus:#c9a24a}
+body{font-family:'Hanken Grotesk',system-ui,sans-serif;background:var(--papel);color:var(--tinta);line-height:1.6;font-size:17px}
+.bd{font-family:'Bodoni Moda',Georgia,serif}
+.w{width:min(1180px,92vw);margin-inline:auto}
+/* header */
+.top{position:sticky;top:0;z-index:50;background:var(--verde);color:var(--rosa);border-bottom:1px solid rgba(201,162,74,.35)}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+.logo b{font-family:'Bodoni Moda',serif;font-style:italic;font-weight:600;font-size:30px;color:#fff6f1;letter-spacing:-.5px}
+.logo small{font-weight:700;font-size:12px;letter-spacing:3px;color:var(--laton)}
+.nav{display:flex;gap:28px;align-items:center}
+.nav a{text-decoration:none;font-weight:500;font-size:15px}
+.nav a:hover{color:#fff}
+.nav .rsv{border:1.5px solid var(--laton);color:var(--laton);padding:9px 18px;border-radius:999px}
+.nav .rsv:hover{background:var(--laton);color:var(--verde)}
+.hb{display:none;background:none;border:0;width:44px;height:44px;position:relative}
+.hb span,.hb::before,.hb::after{content:"";position:absolute;left:10px;right:10px;height:2px;background:var(--rosa);transition:.3s}
+.hb::before{top:15px}.hb span{top:21px}.hb::after{top:27px}
+.nav-open .hb::before{top:21px;transform:rotate(45deg)}.nav-open .hb span{opacity:0}.nav-open .hb::after{top:21px;transform:rotate(-45deg)}
+@media(max-width:860px){.hb{display:block;z-index:60}
+.nav{position:fixed;inset:0;z-index:-1;opacity:0;visibility:hidden;flex-direction:column;justify-content:center;gap:30px;background:var(--verde);transition:opacity .3s,visibility .3s}
+.nav a{font-family:'Bodoni Moda',serif;font-size:32px;font-style:italic}.nav .rsv{font-family:'Hanken Grotesk',sans-serif;font-style:normal;font-size:18px}
+.nav-open .nav{opacity:1;visibility:visible;z-index:55}}
+/* hero */
+.hero{background:var(--verde);color:var(--rosa);padding:56px 0 84px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cpath d='M45 8 C55 30 70 34 82 45 C70 56 55 60 45 82 C35 60 20 56 8 45 C20 34 35 30 45 8Z' fill='none' stroke='%23c9a24a' stroke-opacity='.28' stroke-width='1.4'/%3E%3Ccircle cx='45' cy='45' r='3' fill='%23c9a24a' fill-opacity='.35'/%3E%3C/svg%3E");opacity:.6}
+.hero .w{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.hero h1{font-family:'Bodoni Moda',serif;font-weight:500;font-size:clamp(44px,6.4vw,86px);line-height:.98;color:#fff6f1;letter-spacing:-1.5px}
+.hero h1 i{color:var(--laton);font-weight:400}
+.hero p.lead{font-size:19px;max-width:30em;margin:24px 0 30px;color:#f3d9d2}
+.estado-chip{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.07);margin-bottom:26px}
+.estado-chip::before{content:"";width:9px;height:9px;border-radius:50%;background:#e05a5a}
+.abierto .estado-chip::before,.estado-chip.abierto::before{background:#7ad48b;box-shadow:0 0 0 4px rgba(122,212,139,.2)}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.b{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:16px;padding:15px 26px;border-radius:999px;border:0;transition:transform .2s,background .2s}
+.b svg{width:20px}
+.b-lat{background:var(--laton);color:var(--verde)}.b-lat:hover{background:#e0bd66;transform:translateY(-2px)}
+.b-lin{border:1.5px solid rgba(239,205,197,.55);color:var(--rosa)}.b-lin:hover{border-color:#fff;color:#fff}
+.b-vino{background:var(--vino);color:#fff6f1}.b-vino:hover{background:#82213a}
+/* tocadiscos */
+.tocad{position:relative}
+.disco{width:100%;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
+.vinilo{animation:gira 3.2s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes gira{to{transform:rotate(360deg)}}
+.etiqueta{fill:var(--vino);transition:fill .5s}
+.lado-b .etiqueta{fill:#c4612f}.lado-c .etiqueta{fill:#1d5240}
+.brazo{transform-origin:0 0;transform:rotate(14deg);transition:transform 1s cubic-bezier(.5,0,.2,1)}
+.lado-b .brazo{transform:rotate(21deg)}.lado-c .brazo{transform:rotate(28deg)}
+.lados{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.lados button{background:rgba(255,255,255,.05);border:1px solid rgba(201,162,74,.35);color:var(--rosa);border-radius:14px;padding:12px 10px;text-align:left;transition:.25s}
+.lados button small{display:block;font-size:12px;letter-spacing:1.5px;color:var(--laton);font-weight:700}
+.lados button b{font-family:'Bodoni Moda',serif;font-style:italic;font-weight:500;font-size:19px;color:#fff6f1}
+.lados button[aria-pressed=true]{background:var(--laton);border-color:var(--laton)}
+.lados button[aria-pressed=true] small{color:var(--vino)}.lados button[aria-pressed=true] b{color:var(--verde)}
+.pista{margin-top:16px;background:var(--papel);color:var(--tinta);border-radius:18px;padding:20px 22px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;min-height:150px}
+.pista .hora{font-family:'Bodoni Moda',serif;font-size:26px;font-weight:600;color:var(--vino);grid-row:span 2;line-height:1.1}
+.pista .hora small{display:block;font-family:'Hanken Grotesk';font-size:13px;color:#6b5a55;font-weight:600}
+.pista h3{font-family:'Bodoni Moda',serif;font-size:24px;font-weight:600;line-height:1.1}
+.pista p{font-size:15.5px;color:#3c3430}
+.pista a{grid-column:2;justify-self:start;margin-top:6px;font-weight:700;color:var(--vino);font-size:15px}
+@media(max-width:560px){.pista{grid-template-columns:1fr}.pista .hora{grid-row:auto;font-size:22px}.pista a{grid-column:1}.lados button b{font-size:16px}}
+/* franja */
+.franja{background:var(--vino);color:var(--rosa);padding:18px 0;overflow:hidden}
+.franja p{font-family:'Bodoni Moda',serif;font-style:italic;font-size:22px;white-space:nowrap;text-align:center}
+.franja span{color:var(--laton);margin:0 18px;font-style:normal}
+/* pared */
+.pared{padding:110px 0;background:var(--papel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cpath d='M45 8 C55 30 70 34 82 45 C70 56 55 60 45 82 C35 60 20 56 8 45 C20 34 35 30 45 8Z' fill='none' stroke='%23c9a24a' stroke-opacity='.28' stroke-width='1.4'/%3E%3Ccircle cx='45' cy='45' r='3' fill='%23c9a24a' fill-opacity='.35'/%3E%3C/svg%3E");}
+.tit{max-width:640px;margin-bottom:56px}
+.tit h2{font-family:'Bodoni Moda',serif;font-weight:500;font-size:clamp(36px,4.6vw,60px);line-height:1.02;letter-spacing:-1px;color:var(--verde)}
+.tit p{margin-top:16px;font-size:18px;color:#4a403c}
+.cuadros{display:grid;grid-template-columns:repeat(12,1fr);gap:28px;align-items:start}
+.cuadro{background:#fffaf7;padding:16px;border-radius:6px;box-shadow:0 2px 0 rgba(0,0,0,.04),0 18px 40px -18px rgba(70,20,30,.35);position:relative}
+.cuadro .lienzo{border:10px solid var(--laton);background:var(--verde);display:grid;place-items:center;padding:14px;aspect-ratio:1}
+.cuadro svg{width:86%;height:auto}
+.cuadro h3{font-family:'Bodoni Moda',serif;font-size:22px;font-weight:600;margin-top:14px;line-height:1.15}
+.cuadro p{font-size:15px;color:#5a4d48;margin-top:4px}
+.cuadro .chapa{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--laton);color:var(--verde);font-size:12px;font-weight:700;padding:3px 12px;border-radius:4px}
+.q1{grid-column:1/5;transform:rotate(-1.5deg)}
+.q1 .lienzo{border-radius:50%;background:var(--vino)}
+.q2{grid-column:5/9;margin-top:60px}
+.q2 .lienzo{aspect-ratio:4/3}
+.q3{grid-column:9/13;transform:rotate(1.2deg)}
+.q3 .lienzo{border-radius:140px 140px 0 0;aspect-ratio:3/4;background:#2a1420}
+.q4{grid-column:2/7;margin-top:-30px;transform:rotate(.8deg)}
+.q4 .lienzo{aspect-ratio:16/9;background:#1d5240}
+.q5{grid-column:7/12;transform:rotate(-1deg)}
+.q5 .lienzo{border-radius:50%;aspect-ratio:1;background:#c4612f}
+@media(max-width:860px){.cuadros{grid-template-columns:1fr 1fr;gap:22px}.q1,.q2,.q3,.q4,.q5{grid-column:auto;margin:0;transform:none}.q4{grid-column:1/-1}}
+@media(max-width:520px){.cuadros{grid-template-columns:1fr}}
+/* espacios */
+.espacios{background:var(--verde);color:var(--rosa);padding:110px 0}
+.espacios .tit h2{color:#fff6f1}.espacios .tit p{color:#e8c9c1}
+.sw{display:inline-flex;background:rgba(255,255,255,.07);border-radius:999px;padding:5px;margin-bottom:30px}
+.sw button{border:0;background:none;color:var(--rosa);font-weight:700;padding:11px 26px;border-radius:999px;font-size:15px}
+.sw button[aria-pressed=true]{background:var(--rosa);color:var(--verde)}
+.esc{display:grid;grid-template-columns:1.4fr 1fr;gap:44px;align-items:center}
+.esc .vis{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:520/320;border:1px solid rgba(201,162,74,.4)}
+.esc .vis svg{position:absolute;inset:0;width:100%;height:100%;transition:opacity .7s}
+.esc .vis .s2{opacity:0}.salon .esc .vis .s1{opacity:0}.salon .esc .vis .s2{opacity:1}
+.foco{animation:foco 2.4s ease-in-out infinite alternate}.foco:nth-child(3n){animation-delay:.8s}.foco:nth-child(4n){animation-delay:1.5s}
+@keyframes foco{to{opacity:.45}}
+.esc h3{font-family:'Bodoni Moda',serif;font-weight:500;font-style:italic;font-size:40px;color:#fff6f1;line-height:1.05}
+.esc .t2{display:none}.salon .esc .t1{display:none}.salon .esc .t2{display:block}
+.esc ul{margin-top:18px;display:grid;gap:10px}
+.esc li{padding-left:26px;position:relative}
+.esc li::before{content:"";position:absolute;left:0;top:11px;width:12px;height:2px;background:var(--laton)}
+@media(max-width:860px){.esc{grid-template-columns:1fr}.hero .w{grid-template-columns:1fr}}
+/* quiz */
+.quiz{padding:110px 0;background:var(--rosa)}
+.qz{background:#fffaf7;border-radius:28px;padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:44px;box-shadow:0 30px 60px -30px rgba(106,26,42,.4)}
+.qz .paso small{font-weight:700;color:var(--vino);font-size:14px}
+.qz .paso h3{font-family:'Bodoni Moda',serif;font-size:32px;font-weight:500;line-height:1.1;margin:8px 0 22px;color:var(--verde)}
+.ops{display:grid;gap:12px}
+.ops button{text-align:left;background:var(--papel);border:1.5px solid transparent;border-radius:16px;padding:16px 18px;font-size:16px;font-weight:500;transition:.2s}
+.ops button:hover{border-color:var(--vino)}
+.barra{height:4px;background:#ead6d0;border-radius:4px;margin-top:26px;overflow:hidden}.barra i{display:block;height:100%;background:var(--vino);width:0;transition:width .4s}
+.res{background:var(--verde);color:var(--rosa);border-radius:22px;padding:34px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.res::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;border:30px solid rgba(201,162,74,.18)}
+.res small{color:var(--laton);font-weight:700;font-size:13px;letter-spacing:1.5px}
+.res h4{font-family:'Bodoni Moda',serif;font-style:italic;font-weight:500;font-size:34px;color:#fff6f1;line-height:1.05;margin:10px 0 12px}
+.res dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:16px 0 22px;font-size:15px}.res dt{color:var(--laton);font-weight:700}
+.res .b{align-self:flex-start;position:relative;z-index:1}
+.res.vacio h4{font-size:28px}
+@media(max-width:860px){.qz{grid-template-columns:1fr;padding:26px}}
+/* agenda */
+.agenda{padding:110px 0;background:var(--papel)}
+.ag{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1.5px solid var(--verde)}
+.ag article{padding:30px 26px 34px 0;border-bottom:1.5px solid var(--verde)}
+.ag article:not(:nth-child(3n)){border-right:1px solid rgba(19,58,44,.2);margin-right:0}
+.ag article:not(:nth-child(3n+1)){padding-left:26px}
+.ag .cu{font-family:'Bodoni Moda',serif;font-size:15px;font-style:italic;color:var(--vino)}
+.ag h3{font-family:'Bodoni Moda',serif;font-weight:600;font-size:26px;line-height:1.1;margin:6px 0 10px;color:var(--verde)}
+.ag p{font-size:15.5px;color:#4a403c}
+@media(max-width:860px){.ag{grid-template-columns:1fr}.ag article{padding:24px 0!important;border-right:0!important}}
+/* visita */
+.visita{background:var(--vino);color:var(--rosa);padding:100px 0}
+.vg{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.visita h2{font-family:'Bodoni Moda',serif;font-weight:500;font-size:clamp(36px,4.6vw,58px);line-height:1;color:#fff6f1}
+.visita p{margin-top:16px;color:#f0d3cc}
+.horas{margin-top:26px;border-top:1px solid rgba(239,205,197,.3)}
+.horas div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(239,205,197,.3)}
+.horas b{color:#fff6f1}
+.plano{background:#fff6f1;border-radius:24px;padding:18px}
+.plano svg{width:100%;height:auto}
+@media(max-width:860px){.vg{grid-template-columns:1fr}}
+footer{background:var(--tinta);color:#bfb3ae;padding:44px 0;font-size:14px}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{font-family:'Bodoni Moda',serif;font-style:italic;color:#fff6f1;font-size:22px;font-weight:500}
+footer a{color:var(--laton)}
+.wa-f{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.wa-f svg{width:30px}
+</style>
+</head>
+<body class=" pg-index">
+<div class="demo-note" role="note">Página de muestra · Propuesta de diseño para Casa Cabana, hecha por Jaredbro0o. No es la página oficial.</div>
+<header class="top"><div class="w"><a class="logo" href="index.html"><b>Casa Cabana</b><small>CBN</small></a>
+<button class="hb" data-navbtn aria-label="Abrir menú" aria-expanded="false"><span></span></button>
+<nav class="nav" data-navlinks><a href="index.html#momentos">Momentos</a><a href="index.html#casa">La casa</a><a href="carta.html">Carta</a><a href="index.html#visita">Visítanos</a><a class="rsv" href="reservar.html">Reservar mesa</a></nav></div></header>
+<main>
+<section class="hero"><div class="w">
+<div data-horario="-,12-23.5,12-23.5,12-26,12-26,12-26,-"><span class="estado-chip"><span class="estado">Martes a sábado desde las 12:00</span></span>
+<h1>Una casa para quedarse <i>un ratito más.</i></h1>
+<p class="lead">Cocina ecléctica, mixología de autor y música en vivo en Los Arcos Plaza, Samborondón. Del almuerzo al último cóctel, cada hora tiene su propio disco.</p>
+<div class="btns"><a class="b b-lat" href="reservar.html">Reservar mesa</a><a class="b b-lin" href="carta.html">Ver la carta</a></div></div>
+<div class="tocad lado-a" id="momentos"><svg class="disco" viewBox="0 0 520 440" role="img" aria-label="Tocadiscos de Casa Cabana con un vinilo girando">
+<defs>
+<linearGradient id="ccMadera" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#7a3523"/><stop offset=".55" stop-color="#5a2418"/><stop offset="1" stop-color="#3d170f"/></linearGradient>
+<linearGradient id="ccLaton" x1="0" x2="1"><stop offset="0" stop-color="#8e6b23"/><stop offset=".5" stop-color="#e6c56f"/><stop offset="1" stop-color="#9a7428"/></linearGradient>
+</defs>
+<rect x="14" y="26" width="492" height="396" rx="30" fill="#2b100a" opacity=".45"/>
+<rect x="6" y="10" width="492" height="396" rx="30" fill="url(#ccMadera)"/>
+<rect x="22" y="26" width="460" height="364" rx="22" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="2"/>
+<circle cx="214" cy="208" r="184" fill="#1b1b1b"/><circle cx="214" cy="208" r="178" fill="url(#ccLaton)" opacity=".35"/>
+<g transform="translate(214 208)"><g class="vinilo">
+<circle r="172" fill="#0d0d0d"/><circle r="64" fill="none" stroke="#2a2a2a" stroke-width="1.2"/><circle r="71" fill="none" stroke="#2a2a2a" stroke-width="1.2"/><circle r="78" fill="none" stroke="#2a2a2a" stroke-width="1.2"/><circle r="85" fill="none" stroke="#2a2a2a" stroke-width="1.2"/><circle r="92" fill="none" stroke="#2a2a2a" stroke-width="1.2"/><circle r="99" fill="none" stroke="#2a2a2a" stroke-width="1.2"/><circle r="106" fill="none" stroke="#2a2a2a" stroke-width="1.2"/><circle r="113" fill="none" stroke="#2a2a2a" stroke-width="1.2"/><circle r="120" fill="none" stroke="#2a2a2a" stroke-width="1.2"/><circle r="127" fill="none" stroke="#2a2a2a" stroke-width="1.2"/><circle r="134" fill="none" stroke="#2a2a2a" stroke-width="1.2"/><circle r="141" fill="none" stroke="#2a2a2a" stroke-width="1.2"/><circle r="148" fill="none" stroke="#2a2a2a" stroke-width="1.2"/><circle r="155" fill="none" stroke="#2a2a2a" stroke-width="1.2"/><circle r="162" fill="none" stroke="#2a2a2a" stroke-width="1.2"/><path d="M-120 -96 A154 154 0 0 1 96 -120" stroke="rgba(255,255,255,.13)" stroke-width="16" fill="none" stroke-linecap="round"/>
+<circle class="etiqueta" r="56"/>
+<path id="ccCurva" d="M-40 0 A40 40 0 0 1 40 0" fill="none"/>
+<text font-family="Bodoni Moda, serif" font-style="italic" font-size="17" fill="#fff7f2" text-anchor="middle"><textPath href="#ccCurva" startOffset="50%">Casa Cabana</textPath></text>
+<text class="et-lado" y="22" font-family="Hanken Grotesk, sans-serif" font-weight="700" font-size="12" letter-spacing="2" fill="#fff7f2" text-anchor="middle">LADO A</text>
+<circle r="5" fill="#d9c08a"/></g></g>
+<g transform="translate(436 74)"><circle r="30" fill="url(#ccLaton)"/><circle r="16" fill="#2b100a"/>
+<g class="brazo"><path d="M0 0 L-8 214 L-46 252" stroke="url(#ccLaton)" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-66" y="242" width="34" height="22" rx="5" transform="rotate(40 -49 253)" fill="#d9c08a"/></g></g>
+<g fill="url(#ccLaton)"><circle cx="420" cy="350" r="18"/><circle cx="470" cy="350" r="12"/></g>
+<rect x="400" y="190" width="58" height="104" rx="10" fill="#2b100a"/><rect class="perilla" x="414" y="208" width="30" height="16" rx="4" fill="url(#ccLaton)"/>
+</svg>
+<div class="lados" role="group" aria-label="Elige un momento del día"><button type="button" data-lado="a" aria-pressed="true"><small>Lado A</small><b>Cabana Lunch</b></button><button type="button" data-lado="b" aria-pressed="false"><small>Lado B</small><b>Sunset & After Office</b></button><button type="button" data-lado="c" aria-pressed="false"><small>Lado C</small><b>Noche CBN</b></button></div>
+<div class="pista" aria-live="polite"><div class="hora">12:00 – 15:00<small>Martes a viernes</small></div><h3>Cabana Lunch</h3><p>Entrada, plato fuerte y bebida por $12,50 con impuestos incluidos. El menú cambia cada día para que la pausa del mediodía nunca sea la misma.</p><a href="https://wa.me/593986778307?text=Quiero%20reservar%20para%20el%20Cabana%20Lunch" target="_blank" rel="noopener">Quiero reservar para el Cabana Lunch →</a></div>
+</div></div></section>
+<div class="franja"><p>Live music<span>✦</span>Bar<span>✦</span>Food experiences<span>✦</span>Mixología CBN<span>✦</span>Sunset en la terraza</p></div>
+
+<section class="pared" id="casa"><div class="w">
+<div class="tit" data-in><h2>La pared de los favoritos</h2><p>Como en toda casa vieja, las paredes cuentan historias. Estas son las de la cocina y la barra de Cabana, cada una en su propio marco.</p></div>
+<div class="cuadros">
+<figure class="cuadro q1"><span class="chapa">Mixología CBN</span><div class="lienzo"><svg viewBox="0 0 200 220" aria-hidden="true"><ellipse cx="100" cy="196" rx="62" ry="10" fill="#000" opacity=".18"/>
+<path d="M48 70 H152 L142 188 Q140 196 132 196 H68 Q60 196 58 188Z" fill="#f6eee9" opacity=".35" stroke="#fff" stroke-width="3"/>
+<path d="M54 110 H146 L140 186 Q139 192 132 192 H68 Q61 192 60 186Z" fill="#3b1d10"/><path d="M52 92 H148 L146 112 H54Z" fill="#c98a2c"/>
+<g fill="#fff" opacity=".75"><rect x="70" y="78" width="26" height="24" rx="5" transform="rotate(-8 83 90)"/><rect x="102" y="82" width="26" height="24" rx="5" transform="rotate(10 115 94)"/></g>
+<path d="M60 118 Q100 128 140 118" stroke="#d9a46a" stroke-width="3" fill="none" opacity=".7"/>
+<g fill="#5a2c14"><ellipse cx="40" cy="196" rx="8" ry="5"/><ellipse cx="164" cy="194" rx="8" ry="5" transform="rotate(30 164 194)"/></g></svg></div><h3>Carajillo</h3><p>Espresso y Licor 43, servido al estilo Casa Cabana. Intensidad, aroma y carácter.</p></figure>
+<figure class="cuadro q2"><span class="chapa">Del chef</span><div class="lienzo"><svg viewBox="0 0 220 200" aria-hidden="true"><ellipse cx="110" cy="120" rx="98" ry="60" fill="#f7f1ea"/><ellipse cx="110" cy="120" rx="80" ry="46" fill="none" stroke="#e3d6c8" stroke-width="3"/>
+<g transform="translate(0 12)"><g transform="translate(52 0)"><rect x="-6" y="64" width="12" height="18" rx="5" fill="#f3e7d3"/><circle cy="62" r="7" fill="#f3e7d3"/></g><g transform="translate(74 0)"><rect x="-6" y="64" width="12" height="18" rx="5" fill="#f3e7d3"/><circle cy="62" r="7" fill="#f3e7d3"/></g><g transform="translate(96 0)"><rect x="-6" y="64" width="12" height="18" rx="5" fill="#f3e7d3"/><circle cy="62" r="7" fill="#f3e7d3"/></g><g transform="translate(118 0)"><rect x="-6" y="64" width="12" height="18" rx="5" fill="#f3e7d3"/><circle cy="62" r="7" fill="#f3e7d3"/></g><g transform="translate(140 0)"><rect x="-6" y="64" width="12" height="18" rx="5" fill="#f3e7d3"/><circle cy="62" r="7" fill="#f3e7d3"/></g><path d="M40 80 Q110 64 180 80 L176 132 Q110 150 44 132Z" fill="#7a2a14"/><path d="M48 88 Q110 74 172 88" stroke="#b5521f" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M50 108 Q110 96 170 108 M52 124 Q110 114 168 124" stroke="#4a160a" stroke-width="3" fill="none" opacity=".6"/></g>
+<g fill="#5d8b3a"><circle cx="58" cy="152" r="5"/><circle cx="66" cy="158" r="4"/><circle cx="160" cy="150" r="5"/></g></svg></div><h3>Baby back a cocción lenta</h3><p>Costillas que se cocinan sin apuro hasta que el sabor final te hace volver más de una vez.</p></figure>
+<figure class="cuadro q3"><span class="chapa">Para repetir</span><div class="lienzo"><svg viewBox="0 0 200 180" aria-hidden="true"><ellipse cx="100" cy="112" rx="88" ry="52" fill="#1d4a3a"/><ellipse cx="100" cy="104" rx="76" ry="42" fill="#fbf3e6"/>
+<ellipse cx="100" cy="106" rx="60" ry="30" fill="#f4e3bd"/><g transform="translate(72 98)"><ellipse rx="15" ry="10" fill="#f2d48a"/><path d="M-9 -3 Q0 2 9 -3 M-9 3 Q0 8 9 3" stroke="#d9b35c" stroke-width="2" fill="none"/></g><g transform="translate(100 90)"><ellipse rx="15" ry="10" fill="#f2d48a"/><path d="M-9 -3 Q0 2 9 -3 M-9 3 Q0 8 9 3" stroke="#d9b35c" stroke-width="2" fill="none"/></g><g transform="translate(128 98)"><ellipse rx="15" ry="10" fill="#f2d48a"/><path d="M-9 -3 Q0 2 9 -3 M-9 3 Q0 8 9 3" stroke="#d9b35c" stroke-width="2" fill="none"/></g><g transform="translate(86 116)"><ellipse rx="15" ry="10" fill="#f2d48a"/><path d="M-9 -3 Q0 2 9 -3 M-9 3 Q0 8 9 3" stroke="#d9b35c" stroke-width="2" fill="none"/></g><g transform="translate(116 118)"><ellipse rx="15" ry="10" fill="#f2d48a"/><path d="M-9 -3 Q0 2 9 -3 M-9 3 Q0 8 9 3" stroke="#d9b35c" stroke-width="2" fill="none"/></g><g transform="translate(100 104)"><ellipse rx="15" ry="10" fill="#f2d48a"/><path d="M-9 -3 Q0 2 9 -3 M-9 3 Q0 8 9 3" stroke="#d9b35c" stroke-width="2" fill="none"/></g><g transform="translate(140 114)"><ellipse rx="15" ry="10" fill="#f2d48a"/><path d="M-9 -3 Q0 2 9 -3 M-9 3 Q0 8 9 3" stroke="#d9b35c" stroke-width="2" fill="none"/></g><g transform="translate(60 114)"><ellipse rx="15" ry="10" fill="#f2d48a"/><path d="M-9 -3 Q0 2 9 -3 M-9 3 Q0 8 9 3" stroke="#d9b35c" stroke-width="2" fill="none"/></g><circle cx="80" cy="94" r="3" fill="#2e2018"/><circle cx="118" cy="108" r="2.5" fill="#2e2018"/><circle cx="98" cy="120" r="3" fill="#2e2018"/><circle cx="132" cy="96" r="2" fill="#2e2018"/><circle cx="68" cy="110" r="2" fill="#2e2018"/><path d="M70 82 q6 -10 14 -2 M120 84 q8 -8 12 2" stroke="#6c8f3c" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><h3>Gnocchi de papa asada</h3><p>Con salsa mornay perfumada con aceite de trufa.</p></figure>
+<figure class="cuadro q4"><span class="chapa">Oh yes</span><div class="lienzo"><svg viewBox="0 0 200 170" aria-hidden="true"><rect x="16" y="66" width="168" height="64" rx="10" fill="#c48a52"/><rect x="16" y="120" width="168" height="10" fill="#9b6537"/>
+<g transform="translate(48 96)"><circle r="17" fill="#1f2a24"/><circle r="13" fill="#fbfaf5"/><circle r="6" fill="#f07a5a"/></g><g transform="translate(84 96)"><circle r="17" fill="#1f2a24"/><circle r="13" fill="#fbfaf5"/><circle r="6" fill="#e9a23b"/></g><g transform="translate(120 96)"><circle r="17" fill="#1f2a24"/><circle r="13" fill="#fbfaf5"/><circle r="6" fill="#7fb069"/></g><g transform="translate(156 96)"><circle r="17" fill="#1f2a24"/><circle r="13" fill="#fbfaf5"/><circle r="6" fill="#f07a5a"/></g><path d="M30 140 H170" stroke="#000" opacity=".12" stroke-width="8" stroke-linecap="round"/>
+<g stroke="#3b2a20" stroke-width="5" stroke-linecap="round"><path d="M128 40 L184 66"/><path d="M134 32 L188 58"/></g><ellipse cx="38" cy="54" rx="14" ry="8" fill="#7fb069"/></svg></div><h3>Sushi en Casa Cabana</h3><p>Varias opciones para encontrar tu favorito y disfrutarlo con buen ambiente y buena compañía.</p></figure>
+<figure class="cuadro q5"><span class="chapa">Happy hour</span><div class="lienzo"><svg viewBox="0 0 180 220" aria-hidden="true"><path d="M30 50 Q90 132 150 50Z" fill="#c7e07a" opacity=".9"/><path d="M28 48 H152" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 6"/>
+<path d="M30 50 Q90 132 150 50" stroke="#fff" stroke-width="3" fill="none"/><path d="M90 104 V186" stroke="#fff" stroke-width="5"/><ellipse cx="90" cy="190" rx="34" ry="7" fill="#fff"/>
+<g transform="translate(142 46)"><circle r="22" fill="#5d9a2f"/><circle r="17" fill="#d8ef96"/><path d="M0 -17 V17 M-17 0 H17 M-12 -12 L12 12 M12 -12 L-12 12" stroke="#a8cf55" stroke-width="2"/></g></svg></div><h3>Margarita Fest</h3><p>2x1 de martes a viernes, de 16:00 a 20:00.</p></figure>
+</div></div></section>
+
+<section class="espacios" id="espacios"><div class="w">
+<div class="tit" data-in><h2>Dos casas en una</h2><p>Afuera, una terraza para ver caer el sol. Adentro, un salón con la magia vintage de una casa con historia. Elige dónde quieres tu mesa.</p></div>
+<div class="sw" role="group" aria-label="Elige el espacio"><button type="button" data-esp="terraza" aria-pressed="true">La terraza</button><button type="button" data-esp="salon" aria-pressed="false">El salón</button></div>
+<div class="esc"><div class="vis"><div class="s1"><svg viewBox="0 0 520 320" role="img" aria-label="Terraza de Casa Cabana al atardecer">
+<defs><linearGradient id="ccCielo" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3a1f4a"/><stop offset=".5" stop-color="#d1556a"/><stop offset="1" stop-color="#f6b15c"/></linearGradient></defs>
+<rect width="520" height="320" fill="url(#ccCielo)"/><circle cx="380" cy="196" r="58" fill="#ffd27a"/>
+<path d="M0 214 Q130 196 260 214 T520 210 V320 H0Z" fill="#3b1530"/>
+<path d="M0 40 Q130 70 260 44 T520 46" stroke="#2a1020" stroke-width="2" fill="none"/><circle cx="20" cy="45.88950454233074" r="5" fill="#ffd98a" class="foco"/><circle cx="54" cy="54.0998843732947" r="5" fill="#ffd98a" class="foco"/><circle cx="88" cy="57.90250127083101" r="5" fill="#ffd98a" class="foco"/><circle cx="122" cy="56.10861968454526" r="5" fill="#ffd98a" class="foco"/><circle cx="156" cy="49.27902469278635" r="5" fill="#ffd98a" class="foco"/><circle cx="190" cy="39.548715055686955" r="5" fill="#ffd98a" class="foco"/><circle cx="224" cy="29.95948154356092" r="5" fill="#ffd98a" class="foco"/><circle cx="258" cy="23.50901313850981" r="5" fill="#ffd98a" class="foco"/><circle cx="292" cy="22.21378989003538" r="5" fill="#ffd98a" class="foco"/><circle cx="326" cy="26.478711361424292" r="5" fill="#ffd98a" class="foco"/><circle cx="360" cy="34.970521032419335" r="5" fill="#ffd98a" class="foco"/><circle cx="394" cy="45.034595438417725" r="5" fill="#ffd98a" class="foco"/><circle cx="428" cy="53.524805650161305" r="5" fill="#ffd98a" class="foco"/><circle cx="462" cy="57.78702820978601" r="5" fill="#ffd98a" class="foco"/><circle cx="496" cy="56.48885030347364" r="5" fill="#ffd98a" class="foco"/>
+<g fill="#1d0b16"><path d="M72 320 C76 250 84 190 96 140" stroke="#1d0b16" stroke-width="9" fill="none"/>
+<path d="M96 140 q-60 -10 -90 30 q40 -26 90 -24Z M96 140 q-40 -40 -96 -36 q56 8 96 40Z M96 140 q20 -50 70 -60 q-50 30 -66 64Z M96 140 q60 -16 96 16 q-50 -20 -96 -12Z"/></g>
+<g><rect x="250" y="250" width="120" height="10" rx="4" fill="#efcdc5"/><path d="M264 260 V310 M356 260 V310" stroke="#efcdc5" stroke-width="6"/>
+<path d="M280 250 V226 h10 v24 M330 250 V230 q8 -16 16 0 V250" stroke="#fff" stroke-width="3" fill="none"/></g></svg></div><div class="s2"><svg viewBox="0 0 520 320" role="img" aria-label="Salón vintage de Casa Cabana con lámpara de araña">
+<rect width="520" height="320" fill="#5c1626"/><g opacity=".16" fill="#efcdc5"><path d="M10 20 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M10 64 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M10 108 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M10 152 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M10 196 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M54 20 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M54 64 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M54 108 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M54 152 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M54 196 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M98 20 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M98 64 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M98 108 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M98 152 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M98 196 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M142 20 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M142 64 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M142 108 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M142 152 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M142 196 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M186 20 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M186 64 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M186 108 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M186 152 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M186 196 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M230 20 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M230 64 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M230 108 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M230 152 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M230 196 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M274 20 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M274 64 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M274 108 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M274 152 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M274 196 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M318 20 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M318 64 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M318 108 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M318 152 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M318 196 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M362 20 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M362 64 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M362 108 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M362 152 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M362 196 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M406 20 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M406 64 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M406 108 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M406 152 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M406 196 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M450 20 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M450 64 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M450 108 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M450 152 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M450 196 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M494 20 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M494 64 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M494 108 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M494 152 q10 -16 20 0 q-10 16 -20 0Z"/><path d="M494 196 q10 -16 20 0 q-10 16 -20 0Z"/></g>
+<rect x="40" y="60" width="70" height="90" rx="3" fill="#1b3c2e" stroke="#c9a24a" stroke-width="6"/><rect x="126" y="46" width="56" height="56" rx="3" fill="#1b3c2e" stroke="#efcdc5" stroke-width="6"/><rect x="126" y="114" width="56" height="46" rx="3" fill="#1b3c2e" stroke="#c9a24a" stroke-width="6"/><rect x="360" y="52" width="110" height="76" rx="3" fill="#1b3c2e" stroke="#c9a24a" stroke-width="6"/><rect x="390" y="140" width="50" height="50" rx="3" fill="#1b3c2e" stroke="#efcdc5" stroke-width="6"/>
+<path d="M260 0 V54" stroke="#c9a24a" stroke-width="4"/><ellipse cx="260" cy="70" rx="58" ry="14" fill="none" stroke="#c9a24a" stroke-width="5"/>
+<path d="M210 74 Q260 120 310 74" stroke="#c9a24a" stroke-width="4" fill="none"/><path d="M212 120 l-5 12 q5 8 10 0Z" fill="#ffe8b8"/><path d="M224 116 l-5 12 q5 8 10 0Z" fill="#ffe8b8"/><path d="M236 112 l-5 12 q5 8 10 0Z" fill="#ffe8b8"/><path d="M248 108 l-5 12 q5 8 10 0Z" fill="#ffe8b8"/><path d="M260 104 l-5 12 q5 8 10 0Z" fill="#ffe8b8"/><path d="M272 108 l-5 12 q5 8 10 0Z" fill="#ffe8b8"/><path d="M284 112 l-5 12 q5 8 10 0Z" fill="#ffe8b8"/><path d="M296 116 l-5 12 q5 8 10 0Z" fill="#ffe8b8"/><path d="M308 120 l-5 12 q5 8 10 0Z" fill="#ffe8b8"/><g fill="#ffe2a0"><circle cx="210" cy="64" r="7"/><circle cx="240" cy="58" r="7"/><circle cx="280" cy="58" r="7"/><circle cx="310" cy="64" r="7"/></g>
+<rect x="0" y="236" width="520" height="84" fill="#2b0b14"/>
+<path d="M60 236 V196 Q60 176 80 176 H200 Q220 176 220 196 V236Z" fill="#163a2c"/><path d="M80 200 V236 M110 200 V236 M140 200 V236 M170 200 V236 M200 200 V236" stroke="#0f2a20" stroke-width="3"/>
+<ellipse cx="320" cy="250" rx="70" ry="12" fill="#efcdc5"/><path d="M320 262 V306" stroke="#c9a24a" stroke-width="6"/>
+<path d="M300 246 q8 -22 16 0 M330 246 l4 -20 h10 l4 20" stroke="#fff" stroke-width="3" fill="none"/></svg></div></div>
+<div><div class="t1"><h3>Sunset, focos y una brisa de río</h3><ul><li>La mejor hora para salir ahora es temprano</li><li>Sunset drinks y DJ desde las 18:00</li><li>Perfecta para el after office con tu equipo</li></ul></div>
+<div class="t2"><h3>Lámpara de araña, terciopelo y cuadros</h3><ul><li>Para un date con cócteles y música en vivo</li><li>Cenas largas y sobremesa con carajillo</li><li>Celebraciones con toda la mesa junta</li></ul></div>
+<a class="b b-lat" style="margin-top:26px" href="reservar.html">Reservar en este espacio</a></div></div>
+</div></section>
+
+<section class="quiz" id="personaje"><div class="w">
+<div class="tit" data-in><h2>¿Qué personaje Cabana eres?</h2><p>Todos llegamos con un estilo distinto, pero terminamos coincidiendo en algo: las ganas de quedarnos un ratito más. Tres preguntas y te decimos qué pedir.</p></div>
+<div class="qz"><div class="paso" aria-live="polite"><small id="qn">Pregunta 1 de 3</small><h3 id="qp">¿A qué hora llegas a Casa Cabana?</h3><div class="ops" id="qo"></div><div class="barra"><i id="qb"></i></div></div>
+<div class="res vacio" id="qr"><small>TU RESULTADO</small><h4>Responde y descubre tu mesa ideal</h4><p>Hay cuatro personajes en esta casa. Uno de ellos eres tú.</p></div></div>
+</div></section>
+
+<section class="agenda"><div class="w">
+<div class="tit" data-in><h2>Siempre pasa algo en CBN</h2><p>La casa cambia de ritmo según el día. Esto es lo que te espera cada semana y en las fechas especiales.</p></div>
+<div class="ag">
+<article><span class="cu">Martes a viernes · 12:00</span><h3>Cabana Lunch</h3><p>Un menú diferente cada día y cada semana. Entrada, fuerte y bebida por $12,50.</p></article>
+<article><span class="cu">Martes a viernes · 16:00</span><h3>Break de Bar</h3><p>Margaritas 2x1, cócteles y cervezas 3x2, botellas seleccionadas en promoción.</p></article>
+<article><span class="cu">After office · 18:00</span><h3>DJ al atardecer</h3><p>Buena música para empezar la noche desde temprano, con la terraza encendida.</p></article>
+<article><span class="cu">Fines de semana</span><h3>Música en vivo</h3><p>Noches de cocteles, sabores y grandes momentos que hacen que el fin de semana se sienta diferente.</p></article>
+<article><span class="cu">Fechas especiales</span><h3>Noches temáticas</h3><p>Como Halloween: premio al mejor disfraz de cada noche y free shots para la mesa más animada.</p></article>
+<article><span class="cu">Cuando juega la Tri</span><h3>Match Days</h3><p>Pantalla gigante, combos de plato con cerveza fría y el mejor ambiente para cada jugada.</p></article>
+</div></div></section>
+
+<section class="visita" id="visita"><div class="w vg">
+<div data-horario="-,12-23.5,12-23.5,12-26,12-26,12-26,-"><h2>Te esperamos en Los Arcos Plaza</h2><p>Av. Los Arcos 335, Samborondón. Llegar es fácil: puedes ingresar por cualquiera de las dos entradas del centro comercial.</p>
+<span class="estado-chip" style="margin-top:22px"><span class="estado">Martes a sábado</span></span>
+<div class="horas"><div><span>Martes y miércoles</span><b>12:00 – 23:30</b></div><div><span>Jueves, viernes y sábado</span><b>12:00 – 02:00</b></div><div><span>Domingo y lunes</span><b>Cerrado</b></div></div>
+<div class="btns" style="margin-top:28px"><a class="b b-lat" href="reservar.html">Reservar mesa</a><a class="b b-lin" href="https://www.instagram.com/casacabana.ec/" target="_blank" rel="noopener">Instagram</a></div></div>
+<div class="plano"><svg viewBox="0 0 520 330" role="img" aria-label="Plano: Casa Cabana dentro de Los Arcos Plaza, con dos entradas">
+<rect width="520" height="330" rx="16" fill="#f3e3dc"/><path d="M0 40 H520" stroke="#fff" stroke-width="40"/><text x="20" y="46" font-family="Hanken Grotesk" font-weight="700" font-size="14" fill="#6a1a2a">Av. Samborondón · km 1,5</text>
+<path d="M440 60 V330" stroke="#fff" stroke-width="34"/><text x="452" y="200" font-family="Hanken Grotesk" font-weight="700" font-size="13" fill="#6a1a2a" transform="rotate(90 452 200)">Av. Los Arcos</text>
+<rect x="50" y="90" width="350" height="200" rx="14" fill="#fff" stroke="#133a2c" stroke-width="3"/>
+<text x="70" y="118" font-family="Bodoni Moda" font-size="18" fill="#133a2c">Los Arcos Plaza</text>
+<rect x="210" y="160" width="160" height="104" rx="10" fill="#133a2c"/><text x="290" y="208" text-anchor="middle" font-family="Bodoni Moda" font-style="italic" font-size="22" fill="#fff6f1">Casa Cabana</text>
+<text x="290" y="232" text-anchor="middle" font-family="Hanken Grotesk" font-weight="700" font-size="12" fill="#c9a24a">TERRAZA + SALÓN</text>
+<g fill="#6a1a2a"><path d="M120 80 l10 -16 l10 16Z"/><path d="M400 200 l16 -10 v20Z"/></g>
+<text x="130" y="140" text-anchor="middle" font-family="Hanken Grotesk" font-weight="700" font-size="12" fill="#6a1a2a">Entrada 1</text>
+<text x="350" y="146" text-anchor="end" font-family="Hanken Grotesk" font-weight="700" font-size="12" fill="#6a1a2a">Entrada 2 →</text>
+<path d="M130 150 C150 200 170 212 206 212" stroke="#c9a24a" stroke-width="4" stroke-dasharray="8 7" fill="none"/><path d="M396 204 H374" stroke="#c9a24a" stroke-width="4" stroke-dasharray="8 7"/></svg></div></div></section>
+</main><footer><div class="w"><div><b>Casa Cabana</b><br>Eclectic Dining Experience · Los Arcos Plaza, Av. Los Arcos 335, Samborondón</div>
+<div>Reservas: <a href="https://wa.me/593986778307?text=Hola%20Casa%20Cabana%2C%20quiero%20reservar%20una%20mesa">+593 98 677 8307</a> · <a href="https://www.instagram.com/casacabana.ec/">@casacabana.ec</a><br>Propuesta de diseño por Jaredbro0o</div></div></footer>
+<a class="wa-f" href="https://wa.me/593986778307?text=Hola%20Casa%20Cabana%2C%20quiero%20reservar%20una%20mesa" aria-label="Escribir a Casa Cabana por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></a>
+<script>
+(function(){
+  // Menú móvil: botón con [data-navbtn] alterna la clase nav-open en <body>
+  document.querySelectorAll('[data-navbtn]').forEach(function(b){
+    b.addEventListener('click',function(){var o=document.body.classList.toggle('nav-open');b.setAttribute('aria-expanded',o);});
+  });
+  document.querySelectorAll('[data-navlinks] a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('nav-open');});});
+  // Aparición al hacer scroll (opcional, cada sitio define .vis)
+  var rv=document.querySelectorAll('[data-in]');
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{threshold:.15});
+    rv.forEach(function(el){io.observe(el);});
+  } else rv.forEach(function(el){el.classList.add('vis');});
+  // Formularios -> mensaje de WhatsApp
+  document.querySelectorAll('form[data-wa]').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var err=f.querySelector('[data-err]'),ok=f.querySelector('[data-ok]'),falta=[],l=[f.dataset.intro||'Hola'];
+      f.querySelectorAll('[data-k]').forEach(function(el){
+        if((el.type==='radio'||el.type==='checkbox')&&!el.checked)return;
+        var v=el.value.trim();
+        if(el.required&&!v)falta.push(el.dataset.k.toLowerCase());
+        if(v)l.push(el.dataset.k+': '+v);
+      });
+      if(falta.length){if(err){err.textContent='Falta completar: '+falta.join(', ')+'.';err.style.display='block';}return;}
+      if(err)err.style.display='none';
+      window.sendWA(f.dataset.wa,l.join('\n'));
+      if(ok)ok.style.display='block';
+    });
+  });
+})();
+window.sendWA=function(w,txt){
+  if(w&&w.indexOf('http')===0){if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(function(){});window.open(w,'_blank','noopener');}
+  else if(w){window.open('https://wa.me/'+w+'?text='+encodeURIComponent(txt),'_blank','noopener');}
+};
+
+(function(){
+  var dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  function hm(x){var h=Math.floor(x),m=Math.round((x-h)*60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');}
+  var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Guayaquil'}));
+  var d=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+  document.querySelectorAll('[data-horario]').forEach(function(el){
+    var p=el.dataset.horario.split(','); // lun..dom
+    function rango(dd){var r=p[(dd+6)%7];if(!r||r==='-')return null;var a=r.split('-').map(Number);return a;}
+    var est=el.querySelector('.estado');if(!est)return;
+    var r=rango(d),ab=r&&h>=r[0]&&h<r[1],pr=rango((d+6)%7);
+    if(!ab&&pr&&pr[1]>24&&h<pr[1]-24){el.classList.add('abierto');est.textContent='Abierto ahora · cierra a las '+hm(pr[1]-24);return;}
+    el.classList.toggle('abierto',!!ab);
+    if(ab){est.textContent=(r[0]===0&&r[1]>=24)?'Abierto ahora · las 24 horas':'Abierto ahora · cierra a las '+hm(r[1]%24);return;}
+    if(r&&h<r[0]){est.textContent='Cerrado · abre hoy a las '+hm(r[0]);return;}
+    for(var i=1;i<8;i++){var dd=(d+i)%7,rr=rango(dd);if(rr){est.textContent='Cerrado · abre '+(i===1?'mañana':'el '+dias[dd])+' a las '+hm(rr[0]);return;}}
+  });
+})();
+
+var LADOS=[["a", "Lado A", "Cabana Lunch", "12:00 – 15:00", "Martes a viernes", "Entrada, plato fuerte y bebida por $12,50 con impuestos incluidos. El menú cambia cada día para que la pausa del mediodía nunca sea la misma.", "Quiero reservar para el Cabana Lunch"], ["b", "Lado B", "Sunset & After Office", "16:00 – 20:00", "Martes a viernes", "Terraza, caída del sol y DJ desde las 18:00. Margaritas 2x1 y cócteles y cervezas 3x2 mientras dura el happy hour.", "Quiero reservar para el after office"], ["c", "Lado C", "Noche CBN", "hasta las 02:00", "Jueves, viernes y sábado", "Música en vivo, mixología de la casa y ese momento en que la noche se complica, probablemente después del segundo cóctel.", "Quiero reservar para la noche"]],WAN='593986778307';
+var td=document.querySelector('.tocad'),pi=td.querySelector('.pista'),et=td.querySelector('.et-lado');
+td.querySelectorAll('[data-lado]').forEach(function(b){b.addEventListener('click',function(){
+ var k=b.dataset.lado,L=LADOS.filter(function(x){return x[0]===k})[0];
+ td.className='tocad lado-'+k;td.querySelectorAll('[data-lado]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+ et.textContent=L[1].toUpperCase();
+ pi.innerHTML='<div class="hora">'+L[3]+'<small>'+L[4]+'</small></div><h3>'+L[2]+'</h3><p>'+L[5]+'</p><a target="_blank" rel="noopener" href="https://wa.me/'+WAN+'?text='+encodeURIComponent(L[6])+'">'+L[6]+' →</a>';
+})});
+document.querySelectorAll('[data-esp]').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelector('.espacios').classList.toggle('salon',b.dataset.esp==='salon');
+ document.querySelectorAll('[data-esp]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+})});
+var Q=[["¿A qué hora llegas a Casa Cabana?", [["A mediodía, con hambre de verdad", "carajillo"], ["Cuando el sol empieza a bajar", "sunset"], ["Saliendo de la oficina", "office"], ["Tarde, cuando suena la música", "pista"]]], ["¿Qué pides primero?", [["Algo para compartir al centro", "office"], ["Un cóctel bien frío", "sunset"], ["El plato fuerte, sin rodeos", "carajillo"], ["La primera ronda para la mesa", "pista"]]], ["¿Dónde te sientas?", [["En la terraza, mirando el cielo", "sunset"], ["En el salón, bajo la lámpara", "carajillo"], ["En la barra, cerca del DJ", "office"], ["Donde se pueda bailar", "pista"]]]],P={"sunset": ["El del sunset en la terraza", "Llega temprano, pide algo para picar y se queda viendo cómo se apaga el cielo.", "Margarita clásica (2x1 en happy hour)", "Sushi para compartir", "Terraza, martes a viernes desde las 16:00"], "carajillo": ["La del carajillo", "Sabe que la sobremesa es el mejor plato. Espresso, Licor 43 y conversación larga.", "Carajillo de la casa", "Gnocchi de papa asada con mornay y trufa", "Salón vintage, después del almuerzo"], "office": ["El del after office", "Sale del trabajo con una sola misión: soltar el día con su gente.", "Cócteles 3x2 del Break de Bar", "Baby back a cocción lenta", "Barra, con DJ desde las 18:00"], "pista": ["La reina de la noche", "Llega cuando empieza la música en vivo y no se va hasta la última canción.", "Daiquiri de fresa", "Algo rico para picar al centro", "Jueves a sábado, hasta las 02:00"]},i=0,pts={};
+var qn=document.getElementById('qn'),qp=document.getElementById('qp'),qo=document.getElementById('qo'),qb=document.getElementById('qb'),qr=document.getElementById('qr');
+function pinta(){qn.textContent='Pregunta '+(i+1)+' de '+Q.length;qp.textContent=Q[i][0];qo.innerHTML='';
+ Q[i][1].forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o[0];b.onclick=function(){pts[o[1]]=(pts[o[1]]||0)+1;i++;qb.style.width=(i/Q.length*100)+'%';if(i<Q.length)pinta();else fin();};qo.appendChild(b)});}
+function fin(){var best=Object.keys(pts).sort(function(a,b){return pts[b]-pts[a]})[0],r=P[best];
+ qn.textContent='¡Listo!';qp.textContent='Ya sabemos qué pedirte.';qo.innerHTML='<button type="button" id="qz0">Volver a jugar</button>';
+ document.getElementById('qz0').onclick=function(){i=0;pts={};qb.style.width='0';pinta();qr.className='res vacio';qr.innerHTML='<small>TU RESULTADO</small><h4>Responde y descubre tu mesa ideal</h4><p>Hay cuatro personajes en esta casa. Uno de ellos eres tú.</p>';};
+ var msg='Hola Casa Cabana, me salió "'+r[0]+'" en su web. Quiero reservar: '+r[4];
+ qr.className='res';qr.innerHTML='<small>ERES</small><h4>'+r[0]+'</h4><p>'+r[1]+'</p><dl><dt>Para tomar</dt><dd>'+r[2]+'</dd><dt>Para comer</dt><dd>'+r[3]+'</dd><dt>Tu mesa</dt><dd>'+r[4]+'</dd></dl><a class="b b-lat" target="_blank" rel="noopener" href="https://wa.me/'+WAN+'?text='+encodeURIComponent(msg)+'">Reservar mi mesa</a>';}
+pinta();
+</script>
+</body>
+</html>

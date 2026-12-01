@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arma tu torta · Nallely</title>
+<meta name="description" content="Diseña tu torta en Nallely: tamaño, bizcocho, relleno, cobertura y decoración, y pídela por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sansita:ital,wght@0,700;0,800;1,700;1,800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html,body{overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--focus,#f60);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.demo-note{font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:7px 14px;background:#111;color:#eee;position:relative;z-index:200}
+[data-err]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+
+:root{--frambuesa:#c8325f;--frambuesa2:#a8204a;--pista:#9cc27a;--pista2:#dfeccb;--choco:#4b2a20;--mango:#ffb347;--rosa:#fdeef0;--blanco:#fffaf7;--focus:#c8325f}
+body{font-family:'Nunito',system-ui,sans-serif;background:var(--rosa);color:var(--choco);font-size:17px;line-height:1.6}
+.w{width:min(1180px,92vw);margin-inline:auto}
+.sa{font-family:'Sansita',system-ui,sans-serif}
+.top{position:sticky;top:0;z-index:50;background:var(--blanco);box-shadow:0 1px 0 #f3d3da}
+.top .w{display:flex;justify-content:space-between;align-items:center;height:76px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo .sello{width:52px;height:52px;border-radius:50%;background:var(--frambuesa);display:grid;place-items:center;color:#fff;font-family:'Sansita';font-weight:800;font-size:30px;font-style:italic;box-shadow:0 0 0 4px var(--blanco),0 0 0 6px var(--frambuesa)}
+.logo b{font-family:'Sansita';font-weight:800;font-style:italic;font-size:28px;color:var(--frambuesa);line-height:1}
+.logo small{display:block;font-weight:700;font-size:12px;color:#8a6a5e}
+.nav{display:flex;gap:26px;align-items:center}
+.nav a{text-decoration:none;font-weight:700;font-size:16px}
+.nav a:hover{color:var(--frambuesa)}
+.nav .cta{background:var(--frambuesa);color:#fff;padding:11px 20px;border-radius:999px}
+.nav .cta:hover{background:var(--frambuesa2);color:#fff}
+.hb{display:none;background:none;border:0;width:44px;height:44px;position:relative}
+.hb span,.hb::before,.hb::after{content:"";position:absolute;left:10px;right:10px;height:3px;border-radius:3px;background:var(--choco);transition:.3s}
+.hb::before{top:14px}.hb span{top:21px}.hb::after{top:28px}
+.nav-open .hb::before{top:21px;transform:rotate(45deg)}.nav-open .hb span{opacity:0}.nav-open .hb::after{top:21px;transform:rotate(-45deg)}
+@media(max-width:880px){.hb{display:block;z-index:60}.nav{position:fixed;inset:0;z-index:-1;opacity:0;visibility:hidden;flex-direction:column;justify-content:center;background:var(--blanco);transition:.3s}
+.nav a{font-family:'Sansita';font-size:34px;font-style:italic}.nav .cta{font-size:24px}.nav-open .nav{opacity:1;visibility:visible;z-index:55}}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:17px;padding:15px 26px;border-radius:999px;border:0;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:20px}
+.btn-f{background:var(--frambuesa);color:#fff}.btn-c{background:var(--choco);color:#fff}.btn-b{background:#fff;color:var(--choco);box-shadow:inset 0 0 0 2px var(--choco)}
+/* hero */
+.hero{padding:60px 0 0;background:var(--blanco);position:relative;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.hero .anios{display:inline-flex;align-items:center;gap:10px;background:var(--pista2);color:#3f5b24;padding:8px 16px;border-radius:999px;font-weight:800;font-size:15px}
+.hero h1{font-family:'Sansita';font-weight:800;font-size:clamp(54px,7.4vw,108px);line-height:.92;margin:18px 0 18px;color:var(--frambuesa)}
+.hero h1 i{color:var(--choco);font-style:italic}
+.hero p{font-size:19px;max-width:28em}
+.hero .aviso{margin-top:18px;font-size:15px;font-weight:700;color:#8a6a5e;display:flex;gap:8px;align-items:center}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.vitrina{position:relative}
+.vitrina svg{width:100%;height:auto}
+.llama{animation:llama .9s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes llama{to{transform:scaleY(.8) scaleX(1.1)}}
+.onda{display:block;width:100%;height:60px;margin-top:-1px}
+@media(max-width:880px){.hero .w{grid-template-columns:1fr}}
+/* rueda */
+.sec{padding:100px 0}
+.th{text-align:center;max-width:720px;margin:0 auto 54px}
+.th h2{font-family:'Sansita';font-weight:800;font-size:clamp(42px,5.6vw,74px);line-height:.95;color:var(--choco)}
+.th h2 i{color:var(--frambuesa)}
+.th p{font-size:18px;margin-top:14px;color:#6e4e42}
+.ano{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.rueda{width:100%;max-width:520px;justify-self:center}
+.seg{cursor:pointer;transition:transform .3s;transform-origin:260px 260px;outline:none}
+.seg path{stroke:#fff;stroke-width:4}
+.seg:hover,.seg:focus-visible{transform:scale(1.04)}
+.seg.on path{fill:var(--frambuesa)!important}
+.seg.on text{fill:#fff}
+.seg text{font:800 15px 'Nunito';fill:var(--choco);pointer-events:none}
+.seg .hoy{font:800 11px 'Nunito';fill:var(--frambuesa)}
+.seg.on .hoy{fill:#fff}
+.centro text{font-family:'Sansita';font-weight:800}
+.temp{background:#fff;border-radius:32px;padding:38px;box-shadow:0 30px 60px -30px rgba(200,50,95,.35)}
+.temp small{font-weight:800;color:var(--frambuesa);font-size:15px}
+.temp h3{font-family:'Sansita';font-weight:800;font-size:46px;line-height:1;margin:8px 0 12px}
+.temp ul{margin:18px 0 24px;display:grid;gap:10px}
+.temp li{background:var(--rosa);border-radius:14px;padding:12px 16px;font-weight:700}
+@media(max-width:880px){.ano{grid-template-columns:1fr}}
+/* vitrina categorias */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cat{background:#fff;border-radius:28px;padding:26px 22px 28px;text-align:center;transition:transform .25s}
+.cat:hover{transform:translateY(-6px) rotate(-1deg)}
+.cat svg{width:120px;height:110px;margin:0 auto 10px}
+.cat h3{font-family:'Sansita';font-weight:800;font-size:28px;line-height:1}
+.cat p{font-size:15px;color:#6e4e42;margin-top:6px}
+.cat:nth-child(2n){background:var(--pista2)}
+.cat:nth-child(3){background:#ffe7c7}
+@media(max-width:900px){.cats{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.cats{grid-template-columns:1fr}}
+/* banda */
+.banda{background:var(--frambuesa);color:#fff;padding:90px 0;position:relative;overflow:hidden}
+.banda .w{display:grid;grid-template-columns:auto 1fr;gap:50px;align-items:center}
+.banda .num{font-family:'Sansita';font-weight:800;font-size:clamp(140px,20vw,260px);line-height:.8;color:#ffd7e1}
+.banda h2{font-family:'Sansita';font-weight:800;font-size:clamp(36px,4.4vw,56px);line-height:1}
+.banda p{margin-top:14px;font-size:18px;color:#ffe3ea;max-width:34em}
+@media(max-width:760px){.banda .w{grid-template-columns:1fr;gap:10px}}
+/* apps */
+.apps{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;background:#fff;border-radius:36px;padding:44px}
+.apps h2{font-family:'Sansita';font-weight:800;font-size:44px;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.chips span{padding:12px 20px;border-radius:999px;font-weight:800;color:#fff}
+.dir{background:var(--choco);color:#fff;border-radius:26px;padding:30px}
+.dir b{font-family:'Sansita';font-size:28px;display:block;line-height:1.1}
+.dir p{color:#e8d3cb;margin:10px 0 18px}
+@media(max-width:860px){.apps{grid-template-columns:1fr;padding:26px}}
+footer{background:var(--choco);color:#d9c1b6;padding:44px 0;font-size:14px}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{font-family:'Sansita';font-style:italic;font-size:26px;color:#fff}
+footer a{color:#ffc2d1}
+.wa-f{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.wa-f svg{width:30px}
+
+.tb{padding:50px 0 100px}
+.tb h1{font-family:'Sansita';font-weight:800;font-size:clamp(46px,6.4vw,92px);line-height:.92;color:var(--frambuesa);text-align:center}
+.tb .sub{text-align:center;max-width:36em;margin:14px auto 40px;font-size:18px}
+.taller{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
+.mesa{position:sticky;top:96px;background:radial-gradient(circle at 50% 40%,#fff4f6,#f9d2dc);border-radius:36px;padding:20px;box-shadow:0 30px 60px -30px rgba(200,50,95,.4)}
+.mesa svg{width:100%;height:auto}
+.mesa .res{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px 4px;font-weight:700;font-size:15px}
+.paso{background:#fff;border-radius:26px;padding:24px;margin-bottom:16px}
+.paso h2{font-family:'Sansita';font-weight:800;font-size:28px;display:flex;align-items:center;gap:12px}
+.paso h2 span{width:34px;height:34px;border-radius:50%;background:var(--frambuesa);color:#fff;font-size:18px;display:grid;place-items:center;font-family:'Nunito'}
+.op{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.op button{border:2px solid #f0d3da;background:#fff;border-radius:999px;padding:9px 14px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
+.op button i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.op button[aria-pressed=true]{border-color:var(--frambuesa);background:var(--rosa)}
+.paso input,.paso textarea{width:100%;margin-top:12px;padding:13px 14px;border-radius:14px;border:2px solid #f0d3da;font-size:16px}
+.paso input:focus,.paso textarea:focus{border-color:var(--frambuesa);outline:none}
+.paso small{display:block;margin-top:8px;color:#8a6a5e;font-weight:600}
+.err{color:var(--frambuesa);font-weight:700;display:none;margin-top:10px}
+@media(max-width:900px){.taller{grid-template-columns:1fr}.mesa{position:static}}
+</style>
+</head>
+<body class=" pg-torta">
+<div class="demo-note" role="note">Página de muestra · Propuesta de diseño para Pastelería &amp; Panadería Nallely, hecha por Jaredbro0o. No es la página oficial.</div>
+<header class="top"><div class="w"><a class="logo" href="index.html"><span class="sello" aria-hidden="true">N</span><span><b>Nallely</b><small>Pastelería & Panadería</small></span></a>
+<button class="hb" data-navbtn aria-label="Abrir menú" aria-expanded="false"><span></span></button>
+<nav class="nav" data-navlinks><a href="index.html#temporadas">Temporadas</a><a href="index.html#vitrina">Vitrina</a><a href="bocaditos.html">Bocaditos</a><a href="index.html#visitanos">Visítanos</a><a class="cta" href="torta.html">Arma tu torta</a></nav></div></header><main class="tb"><div class="w"><h1>Arma tu torta</h1><p class="sub">Elige tamaño, bizcocho, relleno, cobertura y decoración. La torta se arma frente a tus ojos y al final nos envías el pedido por WhatsApp.</p>
+<div class="taller"><div class="mesa"><div id="cake" aria-live="polite"></div><div class="res"><span id="r1"></span><span id="r2"></span></div></div>
+<div><div class="paso"><h2><span>1</span>Tamaño</h2><div class="op" role="group" aria-label="Tamaño"><button type="button" data-g="tam" data-v="10" aria-pressed="false">10 porciones</button><button type="button" data-g="tam" data-v="20" aria-pressed="true">20 porciones</button><button type="button" data-g="tam" data-v="30" aria-pressed="false">30 porciones</button><button type="button" data-g="tam" data-v="50" aria-pressed="false">50 porciones</button></div></div><div class="paso"><h2><span>2</span>Bizcocho</h2><div class="op" role="group" aria-label="Bizcocho"><button type="button" data-g="biz" data-v="Vainilla" aria-pressed="true"><i style="background:#f3d9a0"></i>Vainilla</button><button type="button" data-g="biz" data-v="Chocolate" aria-pressed="false"><i style="background:#6b3a28"></i>Chocolate</button><button type="button" data-g="biz" data-v="Pistacho" aria-pressed="false"><i style="background:#b9cf8a"></i>Pistacho</button></div></div><div class="paso"><h2><span>3</span>Relleno</h2><div class="op" role="group" aria-label="Relleno"><button type="button" data-g="rel" data-v="Manjar" aria-pressed="true"><i style="background:#c98a3a"></i>Manjar</button><button type="button" data-g="rel" data-v="Crema pastelera" aria-pressed="false"><i style="background:#f6dc84"></i>Crema pastelera</button><button type="button" data-g="rel" data-v="Frutos rojos" aria-pressed="false"><i style="background:#b8324e"></i>Frutos rojos</button><button type="button" data-g="rel" data-v="Pistacho" aria-pressed="false"><i style="background:#8fb35a"></i>Pistacho</button><button type="button" data-g="rel" data-v="Nido" aria-pressed="false"><i style="background:#fbf3e3"></i>Nido</button><button type="button" data-g="rel" data-v="Maracuyá y mango" aria-pressed="false"><i style="background:#f5a623"></i>Maracuyá y mango</button></div></div><div class="paso"><h2><span>4</span>Cobertura</h2><div class="op" role="group" aria-label="Cobertura"><button type="button" data-g="cob" data-v="Merengue blanco" aria-pressed="true"><i style="background:#fffaf7"></i>Merengue blanco</button><button type="button" data-g="cob" data-v="Chocolate" aria-pressed="false"><i style="background:#4b2a20"></i>Chocolate</button><button type="button" data-g="cob" data-v="Rosa" aria-pressed="false"><i style="background:#f4a7b9"></i>Rosa</button><button type="button" data-g="cob" data-v="Celeste" aria-pressed="false"><i style="background:#a8d8f0"></i>Celeste</button><button type="button" data-g="cob" data-v="Pistacho" aria-pressed="false"><i style="background:#c6dc9a"></i>Pistacho</button><button type="button" data-g="cob" data-v="Lila" aria-pressed="false"><i style="background:#cdb6e8"></i>Lila</button></div></div><div class="paso"><h2><span>5</span>Decoración</h2><div class="op" role="group" aria-label="Decoración"><button type="button" data-g="dec" data-v="frutas" data-multi aria-pressed="true">Frutas</button><button type="button" data-g="dec" data-v="chispas" data-multi aria-pressed="false">Chispas</button><button type="button" data-g="dec" data-v="velas" data-multi aria-pressed="true">Velitas</button><button type="button" data-g="dec" data-v="flores" data-multi aria-pressed="false">Flores</button></div></div>
+<div class="paso"><h2><span>6</span>Mensaje y fecha</h2><label class="sr" for="msj">Mensaje</label><input id="msj" maxlength="22" placeholder="Ej.: Feliz cumple, Sofi" value="Feliz cumple">
+<label class="sr" for="fec">Fecha de entrega</label><input id="fec" type="date"><small>Recuerda: los pedidos se hacen con un día de anticipación.</small>
+<p class="err" id="err">Elige una fecha desde mañana en adelante.</p>
+<button class="btn btn-f" type="button" id="env" style="margin-top:16px;width:100%;justify-content:center"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg> Pedir esta torta</button></div></div></div></div></main><footer><div class="w"><div><b>Nallely</b><br>Pastelería & Panadería · Florida Norte, manzana 403, villa 2 · Guayaquil</div>
+<div>WhatsApp <a href="https://wa.me/593985491750?text=Hola%20Nallely%2C%20quiero%20hacer%20un%20pedido">098 549 1750</a> · Teléfono <a href="tel:+59342652300">04 265 2300</a> · <a href="https://www.instagram.com/pastelerianallely.ec/">@pastelerianallely.ec</a><br>Propuesta de diseño por Jaredbro0o</div></div></footer>
+<a class="wa-f" href="https://wa.me/593985491750?text=Hola%20Nallely%2C%20quiero%20hacer%20un%20pedido" aria-label="Pedir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></a>
+<script>
+(function(){
+  // Menú móvil: botón con [data-navbtn] alterna la clase nav-open en <body>
+  document.querySelectorAll('[data-navbtn]').forEach(function(b){
+    b.addEventListener('click',function(){var o=document.body.classList.toggle('nav-open');b.setAttribute('aria-expanded',o);});
+  });
+  document.querySelectorAll('[data-navlinks] a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('nav-open');});});
+  // Aparición al hacer scroll (opcional, cada sitio define .vis)
+  var rv=document.querySelectorAll('[data-in]');
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{threshold:.15});
+    rv.forEach(function(el){io.observe(el);});
+  } else rv.forEach(function(el){el.classList.add('vis');});
+  // Formularios -> mensaje de WhatsApp
+  document.querySelectorAll('form[data-wa]').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var err=f.querySelector('[data-err]'),ok=f.querySelector('[data-ok]'),falta=[],l=[f.dataset.intro||'Hola'];
+      f.querySelectorAll('[data-k]').forEach(function(el){
+        if((el.type==='radio'||el.type==='checkbox')&&!el.checked)return;
+        var v=el.value.trim();
+        if(el.required&&!v)falta.push(el.dataset.k.toLowerCase());
+        if(v)l.push(el.dataset.k+': '+v);
+      });
+      if(falta.length){if(err){err.textContent='Falta completar: '+falta.join(', ')+'.';err.style.display='block';}return;}
+      if(err)err.style.display='none';
+      window.sendWA(f.dataset.wa,l.join('\n'));
+      if(ok)ok.style.display='block';
+    });
+  });
+})();
+window.sendWA=function(w,txt){
+  if(w&&w.indexOf('http')===0){if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(function(){});window.open(w,'_blank','noopener');}
+  else if(w){window.open('https://wa.me/'+w+'?text='+encodeURIComponent(txt),'_blank','noopener');}
+};
+
+(function(){
+  var dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  function hm(x){var h=Math.floor(x),m=Math.round((x-h)*60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');}
+  var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Guayaquil'}));
+  var d=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+  document.querySelectorAll('[data-horario]').forEach(function(el){
+    var p=el.dataset.horario.split(','); // lun..dom
+    function rango(dd){var r=p[(dd+6)%7];if(!r||r==='-')return null;var a=r.split('-').map(Number);return a;}
+    var est=el.querySelector('.estado');if(!est)return;
+    var r=rango(d),ab=r&&h>=r[0]&&h<r[1],pr=rango((d+6)%7);
+    if(!ab&&pr&&pr[1]>24&&h<pr[1]-24){el.classList.add('abierto');est.textContent='Abierto ahora · cierra a las '+hm(pr[1]-24);return;}
+    el.classList.toggle('abierto',!!ab);
+    if(ab){est.textContent=(r[0]===0&&r[1]>=24)?'Abierto ahora · las 24 horas':'Abierto ahora · cierra a las '+hm(r[1]%24);return;}
+    if(r&&h<r[0]){est.textContent='Cerrado · abre hoy a las '+hm(r[0]);return;}
+    for(var i=1;i<8;i++){var dd=(d+i)%7,rr=rango(dd);if(rr){est.textContent='Cerrado · abre '+(i===1?'mañana':'el '+dias[dd])+' a las '+hm(rr[0]);return;}}
+  });
+})();
+
+var O={"tam": [["10", "10 porciones"], ["20", "20 porciones"], ["30", "30 porciones"], ["50", "50 porciones"]], "biz": [["Vainilla", "#f3d9a0"], ["Chocolate", "#6b3a28"], ["Pistacho", "#b9cf8a"]], "rel": [["Manjar", "#c98a3a"], ["Crema pastelera", "#f6dc84"], ["Frutos rojos", "#b8324e"], ["Pistacho", "#8fb35a"], ["Nido", "#fbf3e3"], ["Maracuyá y mango", "#f5a623"]], "cob": [["Merengue blanco", "#fffaf7"], ["Chocolate", "#4b2a20"], ["Rosa", "#f4a7b9"], ["Celeste", "#a8d8f0"], ["Pistacho", "#c6dc9a"], ["Lila", "#cdb6e8"]], "dec": [["frutas", "Frutas"], ["chispas", "Chispas"], ["velas", "Velitas"], ["flores", "Flores"]]},st={tam:'20',biz:'Vainilla',rel:'Manjar',cob:'Merengue blanco',dec:{frutas:true,chispas:false,velas:true,flores:false}};
+function col(g,v){return O[g].filter(function(x){return x[0]===v})[0][1]}
+function osc(h,f){var n=parseInt(h.slice(1),16),r=(n>>16)*f,g=(n>>8&255)*f,b=(n&255)*f;return 'rgb('+Math.round(r)+','+Math.round(g)+','+Math.round(b)+')'}
+var PISOS={'10':[[220,110]],'20':[[270,112]],'30':[[270,96],[196,84]],'50':[[290,88],[220,78],[150,68]]};
+function rnd(s){return function(){s=(s*9301+49297)%233280;return s/233280}}
+function dibuja(){var p=PISOS[st.tam],cb=col('cob',st.cob),bz=col('biz',st.biz),rl=col('rel',st.rel),yb=388,svg='',topY=0,topW=0,r=rnd(7);
+ svg+='<ellipse cx="220" cy="400" rx="180" ry="22" fill="#e85d84"/><ellipse cx="220" cy="394" rx="170" ry="18" fill="#f7b4c6"/>';
+ p.forEach(function(t,i){var w=t[0],h=t[1],x=220-w/2,y=yb-h;
+  svg+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="10" fill="'+cb+'" stroke="rgba(75,42,32,.15)"/>';
+  if(i===0){var cx=x+w*.6,cw=w*.26,yy=y+22;svg+='<rect x="'+cx+'" y="'+(y+18)+'" width="'+cw+'" height="'+(h-24)+'" fill="'+bz+'"/>';while(yy<yb-14){svg+='<rect x="'+cx+'" y="'+yy+'" width="'+cw+'" height="7" fill="'+rl+'"/>';yy+=22}}
+  var d='M'+x+' '+(y+2);var n=Math.round(w/26);for(var k=0;k<n;k++){var a=x+k*w/n,b=a+w/n,m=(a+b)/2,dep=10+r()*22;d+=' C'+(a+3)+' '+(y+dep)+' '+(b-3)+' '+(y+dep)+' '+b+' '+(y+2)}d+='Z';
+  svg+='<path d="'+d+'" fill="'+osc(cb,.9)+'"/><ellipse cx="220" cy="'+y+'" rx="'+(w/2)+'" ry="16" fill="'+cb+'"/><ellipse cx="220" cy="'+y+'" rx="'+(w/2)+'" ry="16" fill="#fff" opacity=".25"/>';
+  if(st.dec.chispas){for(var s=0;s<Math.round(w/9);s++){var sx=x+8+r()*(w-16),sy=y+20+r()*(h-28);svg+='<rect x="'+sx.toFixed(0)+'" y="'+sy.toFixed(0)+'" width="9" height="3" rx="1.5" fill="'+['#c8325f','#ffb347','#9cc27a','#a8d8f0'][s%4]+'" transform="rotate('+Math.round(r()*180)+' '+sx.toFixed(0)+' '+sy.toFixed(0)+')"/>'}}
+  topY=y;topW=w;yb=y+6;});
+ var tx=220,ty=topY;
+ if(st.dec.frutas){for(var f=0;f<7;f++){var ang=Math.PI*(f/6),fx=tx-(topW/2-18)*Math.cos(ang),fy=ty-6+10*Math.sin(ang);svg+='<circle cx="'+fx.toFixed(0)+'" cy="'+fy.toFixed(0)+'" r="9" fill="#c8325f"/><circle cx="'+(fx-3).toFixed(0)+'" cy="'+(fy-3).toFixed(0)+'" r="2.5" fill="#fff" opacity=".6"/>'}}
+ if(st.dec.flores){[-0.55,0,0.55].forEach(function(o){var fx=tx+o*topW/2,fy=ty+4;for(var q=0;q<5;q++){var a=q*1.2566;svg+='<circle cx="'+(fx+9*Math.cos(a)).toFixed(1)+'" cy="'+(fy+7*Math.sin(a)).toFixed(1)+'" r="7" fill="#f7b4c6" stroke="#fff"/>'}svg+='<circle cx="'+fx+'" cy="'+fy+'" r="5" fill="#ffb347"/>'})}
+ if(st.dec.velas){[-28,0,28].forEach(function(o,j){svg+='<rect x="'+(tx+o-5)+'" y="'+(ty-52)+'" width="10" height="46" rx="3" fill="'+(j===1?'#fff':'#ffb347')+'" stroke="#c8325f" stroke-width="1.5"/><path class="llama" d="M'+(tx+o)+' '+(ty-54)+' c-8 -10 0 -22 0 -26 c4 8 10 14 0 26Z" fill="#ff8a3d"/>'})}
+ var m=document.getElementById('msj').value.trim();
+ if(m){svg+='<g transform="translate('+(220-p[0][0]*.12)+' '+(388-p[0][1]/2+18)+')"><rect x="-86" y="-18" width="172" height="34" rx="17" fill="#fff" opacity=".9"/><text y="6" text-anchor="middle" font-family="Sansita" font-weight="800" font-size="18" fill="#c8325f">'+m.replace(/[<>&]/g,'')+'</text></g>'}
+ var vy=Math.max(0,topY-(st.dec.velas?90:50));document.getElementById('cake').innerHTML='<svg viewBox="0 '+vy+' 440 '+(430-vy)+'" role="img" aria-label="Vista previa de tu torta">'+svg+'</svg>';
+ document.getElementById('r1').textContent=O.tam.filter(function(x){return x[0]===st.tam})[0][1]+' · '+st.biz;
+ document.getElementById('r2').textContent=st.rel+' · '+st.cob;}
+document.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){var g=b.dataset.g,v=b.dataset.v;
+ if(b.hasAttribute('data-multi')){st.dec[v]=!st.dec[v];b.setAttribute('aria-pressed',st.dec[v])}
+ else{st[g]=v;document.querySelectorAll('[data-g="'+g+'"]').forEach(function(x){x.setAttribute('aria-pressed',x===b)})}dibuja()}});
+document.getElementById('msj').oninput=dibuja;
+var fec=document.getElementById('fec'),m=new Date();m.setDate(m.getDate()+1);fec.min=m.toISOString().slice(0,10);
+document.getElementById('env').onclick=function(){var e=document.getElementById('err');if(!fec.value||fec.value<fec.min){e.style.display='block';fec.focus();return}e.style.display='none';
+ var dec=Object.keys(st.dec).filter(function(k){return st.dec[k]});
+ var t='Hola Nallely, quiero pedir esta torta:\nTamaño: '+st.tam+' porciones\nBizcocho: '+st.biz+'\nRelleno: '+st.rel+'\nCobertura: '+st.cob+'\nDecoración: '+(dec.join(', ')||'sencilla')+'\nMensaje: '+(document.getElementById('msj').value||'sin mensaje')+'\nFecha de entrega: '+fec.value;
+ window.sendWA('593985491750',t)};
+dibuja();
+</script>
+</body>
+</html>

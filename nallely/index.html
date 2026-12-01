@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pastelería &amp; Panadería Nallely · 23 años en la Florida Norte</title>
+<meta name="description" content="Nallely: tortas, bocaditos, desayunos y panes de temporada en Florida Norte, Guayaquil. Pedidos con un día de anticipación.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sansita:ital,wght@0,700;0,800;1,700;1,800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html,body{overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--focus,#f60);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.demo-note{font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:7px 14px;background:#111;color:#eee;position:relative;z-index:200}
+[data-err]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+
+:root{--frambuesa:#c8325f;--frambuesa2:#a8204a;--pista:#9cc27a;--pista2:#dfeccb;--choco:#4b2a20;--mango:#ffb347;--rosa:#fdeef0;--blanco:#fffaf7;--focus:#c8325f}
+body{font-family:'Nunito',system-ui,sans-serif;background:var(--rosa);color:var(--choco);font-size:17px;line-height:1.6}
+.w{width:min(1180px,92vw);margin-inline:auto}
+.sa{font-family:'Sansita',system-ui,sans-serif}
+.top{position:sticky;top:0;z-index:50;background:var(--blanco);box-shadow:0 1px 0 #f3d3da}
+.top .w{display:flex;justify-content:space-between;align-items:center;height:76px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo .sello{width:52px;height:52px;border-radius:50%;background:var(--frambuesa);display:grid;place-items:center;color:#fff;font-family:'Sansita';font-weight:800;font-size:30px;font-style:italic;box-shadow:0 0 0 4px var(--blanco),0 0 0 6px var(--frambuesa)}
+.logo b{font-family:'Sansita';font-weight:800;font-style:italic;font-size:28px;color:var(--frambuesa);line-height:1}
+.logo small{display:block;font-weight:700;font-size:12px;color:#8a6a5e}
+.nav{display:flex;gap:26px;align-items:center}
+.nav a{text-decoration:none;font-weight:700;font-size:16px}
+.nav a:hover{color:var(--frambuesa)}
+.nav .cta{background:var(--frambuesa);color:#fff;padding:11px 20px;border-radius:999px}
+.nav .cta:hover{background:var(--frambuesa2);color:#fff}
+.hb{display:none;background:none;border:0;width:44px;height:44px;position:relative}
+.hb span,.hb::before,.hb::after{content:"";position:absolute;left:10px;right:10px;height:3px;border-radius:3px;background:var(--choco);transition:.3s}
+.hb::before{top:14px}.hb span{top:21px}.hb::after{top:28px}
+.nav-open .hb::before{top:21px;transform:rotate(45deg)}.nav-open .hb span{opacity:0}.nav-open .hb::after{top:21px;transform:rotate(-45deg)}
+@media(max-width:880px){.hb{display:block;z-index:60}.nav{position:fixed;inset:0;z-index:-1;opacity:0;visibility:hidden;flex-direction:column;justify-content:center;background:var(--blanco);transition:.3s}
+.nav a{font-family:'Sansita';font-size:34px;font-style:italic}.nav .cta{font-size:24px}.nav-open .nav{opacity:1;visibility:visible;z-index:55}}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:17px;padding:15px 26px;border-radius:999px;border:0;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:20px}
+.btn-f{background:var(--frambuesa);color:#fff}.btn-c{background:var(--choco);color:#fff}.btn-b{background:#fff;color:var(--choco);box-shadow:inset 0 0 0 2px var(--choco)}
+/* hero */
+.hero{padding:60px 0 0;background:var(--blanco);position:relative;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.hero .anios{display:inline-flex;align-items:center;gap:10px;background:var(--pista2);color:#3f5b24;padding:8px 16px;border-radius:999px;font-weight:800;font-size:15px}
+.hero h1{font-family:'Sansita';font-weight:800;font-size:clamp(54px,7.4vw,108px);line-height:.92;margin:18px 0 18px;color:var(--frambuesa)}
+.hero h1 i{color:var(--choco);font-style:italic}
+.hero p{font-size:19px;max-width:28em}
+.hero .aviso{margin-top:18px;font-size:15px;font-weight:700;color:#8a6a5e;display:flex;gap:8px;align-items:center}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.vitrina{position:relative}
+.vitrina svg{width:100%;height:auto}
+.llama{animation:llama .9s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes llama{to{transform:scaleY(.8) scaleX(1.1)}}
+.onda{display:block;width:100%;height:60px;margin-top:-1px}
+@media(max-width:880px){.hero .w{grid-template-columns:1fr}}
+/* rueda */
+.sec{padding:100px 0}
+.th{text-align:center;max-width:720px;margin:0 auto 54px}
+.th h2{font-family:'Sansita';font-weight:800;font-size:clamp(42px,5.6vw,74px);line-height:.95;color:var(--choco)}
+.th h2 i{color:var(--frambuesa)}
+.th p{font-size:18px;margin-top:14px;color:#6e4e42}
+.ano{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.rueda{width:100%;max-width:520px;justify-self:center}
+.seg{cursor:pointer;transition:transform .3s;transform-origin:260px 260px;outline:none}
+.seg path{stroke:#fff;stroke-width:4}
+.seg:hover,.seg:focus-visible{transform:scale(1.04)}
+.seg.on path{fill:var(--frambuesa)!important}
+.seg.on text{fill:#fff}
+.seg text{font:800 15px 'Nunito';fill:var(--choco);pointer-events:none}
+.seg .hoy{font:800 11px 'Nunito';fill:var(--frambuesa)}
+.seg.on .hoy{fill:#fff}
+.centro text{font-family:'Sansita';font-weight:800}
+.temp{background:#fff;border-radius:32px;padding:38px;box-shadow:0 30px 60px -30px rgba(200,50,95,.35)}
+.temp small{font-weight:800;color:var(--frambuesa);font-size:15px}
+.temp h3{font-family:'Sansita';font-weight:800;font-size:46px;line-height:1;margin:8px 0 12px}
+.temp ul{margin:18px 0 24px;display:grid;gap:10px}
+.temp li{background:var(--rosa);border-radius:14px;padding:12px 16px;font-weight:700}
+@media(max-width:880px){.ano{grid-template-columns:1fr}}
+/* vitrina categorias */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cat{background:#fff;border-radius:28px;padding:26px 22px 28px;text-align:center;transition:transform .25s}
+.cat:hover{transform:translateY(-6px) rotate(-1deg)}
+.cat svg{width:120px;height:110px;margin:0 auto 10px}
+.cat h3{font-family:'Sansita';font-weight:800;font-size:28px;line-height:1}
+.cat p{font-size:15px;color:#6e4e42;margin-top:6px}
+.cat:nth-child(2n){background:var(--pista2)}
+.cat:nth-child(3){background:#ffe7c7}
+@media(max-width:900px){.cats{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.cats{grid-template-columns:1fr}}
+/* banda */
+.banda{background:var(--frambuesa);color:#fff;padding:90px 0;position:relative;overflow:hidden}
+.banda .w{display:grid;grid-template-columns:auto 1fr;gap:50px;align-items:center}
+.banda .num{font-family:'Sansita';font-weight:800;font-size:clamp(140px,20vw,260px);line-height:.8;color:#ffd7e1}
+.banda h2{font-family:'Sansita';font-weight:800;font-size:clamp(36px,4.4vw,56px);line-height:1}
+.banda p{margin-top:14px;font-size:18px;color:#ffe3ea;max-width:34em}
+@media(max-width:760px){.banda .w{grid-template-columns:1fr;gap:10px}}
+/* apps */
+.apps{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;background:#fff;border-radius:36px;padding:44px}
+.apps h2{font-family:'Sansita';font-weight:800;font-size:44px;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.chips span{padding:12px 20px;border-radius:999px;font-weight:800;color:#fff}
+.dir{background:var(--choco);color:#fff;border-radius:26px;padding:30px}
+.dir b{font-family:'Sansita';font-size:28px;display:block;line-height:1.1}
+.dir p{color:#e8d3cb;margin:10px 0 18px}
+@media(max-width:860px){.apps{grid-template-columns:1fr;padding:26px}}
+footer{background:var(--choco);color:#d9c1b6;padding:44px 0;font-size:14px}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{font-family:'Sansita';font-style:italic;font-size:26px;color:#fff}
+footer a{color:#ffc2d1}
+.wa-f{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.wa-f svg{width:30px}
+</style>
+</head>
+<body class=" pg-index">
+<div class="demo-note" role="note">Página de muestra · Propuesta de diseño para Pastelería &amp; Panadería Nallely, hecha por Jaredbro0o. No es la página oficial.</div>
+<header class="top"><div class="w"><a class="logo" href="index.html"><span class="sello" aria-hidden="true">N</span><span><b>Nallely</b><small>Pastelería & Panadería</small></span></a>
+<button class="hb" data-navbtn aria-label="Abrir menú" aria-expanded="false"><span></span></button>
+<nav class="nav" data-navlinks><a href="index.html#temporadas">Temporadas</a><a href="index.html#vitrina">Vitrina</a><a href="bocaditos.html">Bocaditos</a><a href="index.html#visitanos">Visítanos</a><a class="cta" href="torta.html">Arma tu torta</a></nav></div></header>
+<main>
+<section class="hero"><div class="w"><div><span class="anios">🎂 23 años en la Florida Norte</span>
+<h1>Endulzamos <i>tus momentos</i></h1>
+<p>Tortas, bocaditos, desayunos y panes de temporada hechos con el mismo sabor y creatividad que nos acompaña desde el primer día.</p>
+<p class="aviso">⏰ Realiza tus pedidos con un día de anticipación</p>
+<div class="btns"><a class="btn btn-f" href="torta.html">Arma tu torta</a><a class="btn btn-b" href="bocaditos.html">Calcula tus bocaditos</a></div></div>
+<div class="vitrina"><svg viewBox="0 0 520 480" role="img" aria-label="Torta de dos pisos con velas encendidas sobre una base de pastelería">
+<ellipse cx="260" cy="440" rx="210" ry="26" fill="#f3d3da"/>
+<path d="M90 420 h340 l-30 30 h-280Z" fill="#c8325f"/><ellipse cx="260" cy="420" rx="170" ry="20" fill="#e85d84"/>
+<rect x="110" y="300" width="300" height="118" rx="14" fill="#f39ab3"/><ellipse cx="260" cy="300" rx="150" ry="22" fill="#f7b4c6"/>
+<path d="M110 302 C120 330 134 330 140 304 C150 344 166 342 172 306 C182 330 196 332 204 306 C214 352 232 350 238 308 C248 330 262 332 270 308 C280 344 296 344 304 306 C314 330 330 330 338 306 C346 348 362 346 370 304 C380 328 398 328 410 302Z" fill="#fffaf7"/>
+<rect x="290" y="330" width="80" height="88" fill="#4b2a20"/><g><rect x="290" y="344" width="80" height="8" fill="#9cc27a"/><rect x="290" y="372" width="80" height="8" fill="#9cc27a"/><rect x="290" y="400" width="80" height="8" fill="#9cc27a"/></g>
+<rect x="160" y="200" width="200" height="104" rx="12" fill="#9cc27a"/><ellipse cx="260" cy="200" rx="100" ry="16" fill="#b9d696"/>
+<path d="M160 202 C168 224 178 224 184 204 C192 236 206 234 210 206 C218 226 230 226 236 206 C244 240 260 238 264 206 C272 226 284 226 290 206 C298 236 312 234 316 206 C324 226 336 226 342 204 C348 230 356 228 360 202Z" fill="#fffaf7"/>
+<g fill="#c8325f"><circle cx="190" cy="196" r="9"/><circle cx="226" cy="190" r="9"/><circle cx="294" cy="190" r="9"/><circle cx="330" cy="196" r="9"/></g>
+<g fill="#4b2a20" opacity=".8"><rect x="140" y="380" width="8" height="3" rx="1.5" transform="rotate(30 140 380)"/><rect x="180" y="395" width="8" height="3" rx="1.5" transform="rotate(-20 180 395)"/><rect x="220" y="360" width="8" height="3" rx="1.5" transform="rotate(60 220 360)"/><rect x="200" y="400" width="8" height="3" rx="1.5" transform="rotate(10 200 400)"/><rect x="150" y="350" width="8" height="3" rx="1.5" transform="rotate(-40 150 350)"/><rect x="250" y="390" width="8" height="3" rx="1.5" transform="rotate(20 250 390)"/><rect x="130" y="410" width="8" height="3" rx="1.5" transform="rotate(70 130 410)"/></g>
+<g><rect x="238" y="140" width="10" height="52" rx="3" fill="#ffb347"/><rect x="258" y="130" width="10" height="62" rx="3" fill="#fff" stroke="#c8325f" stroke-width="2"/><rect x="278" y="140" width="10" height="52" rx="3" fill="#ffb347"/>
+<path class="llama" d="M243 138 c-8 -10 0 -22 0 -26 c4 8 10 14 0 26Z" fill="#ffb347"/><path class="llama" d="M263 128 c-8 -10 0 -22 0 -26 c4 8 10 14 0 26Z" fill="#ff8a3d"/><path class="llama" d="M283 138 c-8 -10 0 -22 0 -26 c4 8 10 14 0 26Z" fill="#ffb347"/></g>
+<g transform="translate(70 120)"><circle r="40" fill="#ffd7e1"/><text y="-4" text-anchor="middle" font-family="Sansita" font-weight="800" font-size="30" fill="#c8325f">23</text><text y="16" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="12" fill="#c8325f">AÑOS</text></g>
+<g transform="translate(450 250) rotate(12)"><rect x="-40" y="-18" width="80" height="36" rx="18" fill="#4b2a20"/><text y="6" text-anchor="middle" font-family="Sansita" font-weight="800" font-size="18" fill="#fff">¡Mmm!</text></g></svg></div></div>
+<svg class="onda" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1440 V20 C1320 60 1200 0 1080 30 C960 60 840 0 720 30 C600 60 480 0 360 30 C240 60 120 0 0 30Z" fill="#fffaf7"/></svg></section>
+
+<section class="sec" id="temporadas"><div class="w"><div class="th" data-in><h2>El año <i>dulce</i></h2><p>Cada mes tiene su antojo. Toca un mes en la rueda para ver qué sale del horno en esa temporada. El mes de hoy ya está marcado.</p></div>
+<div class="ano"><svg class="rueda" viewBox="0 0 520 520" role="group" aria-label="Rueda del año dulce: toca un mes"><g class="seg" data-m="0" tabindex="0" role="button" aria-label="Enero: Roscas de Reyes"><path d="M195.3 18.5 A250 250 0 0 1 324.7 18.5 L291.1 144.1 A120 120 0 0 0 228.9 144.1Z" fill="#f7b4c6"/>
+<text x="260.0" y="70.0" text-anchor="middle" dominant-baseline="middle" transform="rotate(0 260.0 70.0)">Ene</text><text class="hoy" x="260.0" y="112.0" text-anchor="middle" dominant-baseline="middle"></text></g><g class="seg" data-m="1" tabindex="0" role="button" aria-label="Febrero: San Valentín"><path d="M324.7 18.5 A250 250 0 0 1 436.8 83.2 L344.9 175.1 A120 120 0 0 0 291.1 144.1Z" fill="#dfeccb"/>
+<text x="355.0" y="95.5" text-anchor="middle" dominant-baseline="middle" transform="rotate(30 355.0 95.5)">Feb</text><text class="hoy" x="334.0" y="131.8" text-anchor="middle" dominant-baseline="middle"></text></g><g class="seg" data-m="2" tabindex="0" role="button" aria-label="Marzo: Día de la Mujer"><path d="M436.8 83.2 A250 250 0 0 1 501.5 195.3 L375.9 228.9 A120 120 0 0 0 344.9 175.1Z" fill="#ffe0b5"/>
+<text x="424.5" y="165.0" text-anchor="middle" dominant-baseline="middle" transform="rotate(60 424.5 165.0)">Mar</text><text class="hoy" x="388.2" y="186.0" text-anchor="middle" dominant-baseline="middle"></text></g><g class="seg" data-m="3" tabindex="0" role="button" aria-label="Abril: Pascua"><path d="M501.5 195.3 A250 250 0 0 1 501.5 324.7 L375.9 291.1 A120 120 0 0 0 375.9 228.9Z" fill="#f7b4c6"/>
+<text x="450.0" y="260.0" text-anchor="middle" dominant-baseline="middle" transform="rotate(90 450.0 260.0)">Abr</text><text class="hoy" x="408.0" y="260.0" text-anchor="middle" dominant-baseline="middle"></text></g><g class="seg" data-m="4" tabindex="0" role="button" aria-label="Mayo: Día de la Madre"><path d="M501.5 324.7 A250 250 0 0 1 436.8 436.8 L344.9 344.9 A120 120 0 0 0 375.9 291.1Z" fill="#dfeccb"/>
+<text x="424.5" y="355.0" text-anchor="middle" dominant-baseline="middle" transform="rotate(-60 424.5 355.0)">May</text><text class="hoy" x="388.2" y="334.0" text-anchor="middle" dominant-baseline="middle"></text></g><g class="seg" data-m="5" tabindex="0" role="button" aria-label="Junio: Día del Niño"><path d="M436.8 436.8 A250 250 0 0 1 324.7 501.5 L291.1 375.9 A120 120 0 0 0 344.9 344.9Z" fill="#ffe0b5"/>
+<text x="355.0" y="424.5" text-anchor="middle" dominant-baseline="middle" transform="rotate(-30 355.0 424.5)">Jun</text><text class="hoy" x="334.0" y="388.2" text-anchor="middle" dominant-baseline="middle"></text></g><g class="seg" data-m="6" tabindex="0" role="button" aria-label="Julio: Bautizos"><path d="M324.7 501.5 A250 250 0 0 1 195.3 501.5 L228.9 375.9 A120 120 0 0 0 291.1 375.9Z" fill="#f7b4c6"/>
+<text x="260.0" y="450.0" text-anchor="middle" dominant-baseline="middle" transform="rotate(0 260.0 450.0)">Jul</text><text class="hoy" x="260.0" y="408.0" text-anchor="middle" dominant-baseline="middle"></text></g><g class="seg" data-m="7" tabindex="0" role="button" aria-label="Agosto: Desayunos sorpresa"><path d="M195.3 501.5 A250 250 0 0 1 83.2 436.8 L175.1 344.9 A120 120 0 0 0 228.9 375.9Z" fill="#dfeccb"/>
+<text x="165.0" y="424.5" text-anchor="middle" dominant-baseline="middle" transform="rotate(30 165.0 424.5)">Ago</text><text class="hoy" x="186.0" y="388.2" text-anchor="middle" dominant-baseline="middle"></text></g><g class="seg" data-m="8" tabindex="0" role="button" aria-label="Septiembre: Bocaditos para eventos"><path d="M83.2 436.8 A250 250 0 0 1 18.5 324.7 L144.1 291.1 A120 120 0 0 0 175.1 344.9Z" fill="#ffe0b5"/>
+<text x="95.5" y="355.0" text-anchor="middle" dominant-baseline="middle" transform="rotate(60 95.5 355.0)">Sep</text><text class="hoy" x="131.8" y="334.0" text-anchor="middle" dominant-baseline="middle"></text></g><g class="seg" data-m="9" tabindex="0" role="button" aria-label="Octubre: Halloween"><path d="M18.5 324.7 A250 250 0 0 1 18.5 195.3 L144.1 228.9 A120 120 0 0 0 144.1 291.1Z" fill="#f7b4c6"/>
+<text x="70.0" y="260.0" text-anchor="middle" dominant-baseline="middle" transform="rotate(270 70.0 260.0)">Oct</text><text class="hoy" x="112.0" y="260.0" text-anchor="middle" dominant-baseline="middle"></text></g><g class="seg" data-m="10" tabindex="0" role="button" aria-label="Noviembre: Guaguas de pan"><path d="M18.5 195.3 A250 250 0 0 1 83.2 83.2 L175.1 175.1 A120 120 0 0 0 144.1 228.9Z" fill="#dfeccb"/>
+<text x="95.5" y="165.0" text-anchor="middle" dominant-baseline="middle" transform="rotate(300 95.5 165.0)">Nov</text><text class="hoy" x="131.8" y="186.0" text-anchor="middle" dominant-baseline="middle"></text></g><g class="seg" data-m="11" tabindex="0" role="button" aria-label="Diciembre: Pan de Pascua"><path d="M83.2 83.2 A250 250 0 0 1 195.3 18.5 L228.9 144.1 A120 120 0 0 0 175.1 175.1Z" fill="#ffe0b5"/>
+<text x="165.0" y="95.5" text-anchor="middle" dominant-baseline="middle" transform="rotate(330 165.0 95.5)">Dic</text><text class="hoy" x="186.0" y="131.8" text-anchor="middle" dominant-baseline="middle"></text></g>
+<g class="centro"><circle cx="260" cy="260" r="112" fill="#c8325f"/><circle cx="260" cy="260" r="100" fill="none" stroke="#ffd7e1" stroke-width="2" stroke-dasharray="4 7"/>
+<text x="260" y="250" text-anchor="middle" font-size="34" fill="#fff">El año</text><text x="260" y="290" text-anchor="middle" font-size="34" fill="#ffd7e1">dulce</text></g></svg><div class="temp" aria-live="polite"><small id="tm">DICIEMBRE</small><h3 id="tt">Pan de Pascua</h3><p id="td"></p><ul id="tl"></ul><a class="btn btn-f" id="tw" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg> Separar el mío</a></div></div></div></section>
+
+<section class="sec" id="vitrina" style="padding-top:0"><div class="w"><div class="th" data-in><h2>La vitrina</h2><p>Tenemos tantos sabores que es imposible elegir solo un favorito.</p></div>
+<div class="cats"><article class="cat"><svg viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="98" rx="52" ry="8" fill="#e85d84"/><rect x="18" y="52" width="84" height="44" rx="8" fill="#fffaf7" stroke="#4b2a20" stroke-width="3"/><path d="M18 56 q8 14 14 0 q8 16 14 0 q8 14 14 0 q8 16 14 0 q8 14 14 0 q6 12 14 0" fill="#f7b4c6" stroke="#4b2a20" stroke-width="3"/><rect x="56" y="28" width="8" height="24" rx="2" fill="#ffb347"/><path class="llama" d="M60 26 c-6 -8 0 -16 0 -18 c3 6 8 10 0 18Z" fill="#ff8a3d"/></svg><h3>Tortas y postres</h3><p>Personalizadas para cumpleaños, bautizos y cada celebración.</p></article>
+<article class="cat"><svg viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="90" rx="54" ry="12" fill="#cfe2b5"/><g stroke="#4b2a20" stroke-width="3"><circle cx="34" cy="74" r="14" fill="#c8325f"/><circle cx="62" cy="68" r="14" fill="#ffb347"/><circle cx="88" cy="76" r="14" fill="#4b2a20"/><path d="M40 52 l14 -12 l10 14Z" fill="#f6dc84"/></g><g fill="#fff"><circle cx="30" cy="70" r="3"/><circle cx="58" cy="64" r="3"/></g></svg><h3>Bocaditos</h3><p>Dulces y de sal para tus reuniones, por docena o por ciento.</p></article>
+<article class="cat"><svg viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="74" rx="52" ry="26" fill="#fff" stroke="#4b2a20" stroke-width="3"/><path d="M30 70 q30 -20 60 0 q-30 16 -60 0Z" fill="#d9a65b" stroke="#4b2a20" stroke-width="3"/><ellipse cx="60" cy="60" rx="20" ry="12" fill="#fffaf7" stroke="#4b2a20" stroke-width="3"/><circle cx="60" cy="58" r="7" fill="#ffb347"/><path d="M44 52 q16 -8 32 0" stroke="#f6dc84" stroke-width="5" fill="none"/></svg><h3>Desayunos</h3><p>Para empezar el día rico o sorprender a alguien especial.</p></article>
+<article class="cat"><svg viewBox="0 0 120 110" aria-hidden="true"><path d="M36 40 h48 l-6 62 h-36Z" fill="#9cc27a" stroke="#4b2a20" stroke-width="3"/><path d="M32 40 q28 -26 56 0Z" fill="#fffaf7" stroke="#4b2a20" stroke-width="3"/><circle cx="60" cy="18" r="7" fill="#c8325f"/><path d="M72 30 l12 -26" stroke="#4b2a20" stroke-width="5" stroke-linecap="round"/><path d="M42 60 h36" stroke="#fff" stroke-width="4" opacity=".6"/></svg><h3>Antojos</h3><p>Milkshakes, cinnamon roll de pistacho y el postre de arándanos con Nido.</p></article></div></div></section>
+
+<section class="banda"><div class="w"><span class="num">23</span><div><h2>Años celebrando con el mismo sabor</h2><p>Seguimos aquí, celebrando lo que hemos construido y ese sabor que nos ha acompañado desde el primer día. Gracias a nuestro equipo y a cada cliente por ser parte de esta historia.</p></div></div></section>
+
+<section class="sec" id="visitanos"><div class="w"><div class="apps"><div><h2>Visítanos o pide sin salir de casa</h2><p style="margin-top:12px">Encuéntranos en tu app preferida o escríbenos directo para pedidos especiales.</p>
+<div class="chips"><span style="background:#ff441f">Rappi</span><span style="background:#06c167">Uber Eats</span><span style="background:#e4002b">PedidosYa</span><span style="background:#25d366">WhatsApp</span></div></div>
+<div class="dir"><b>Florida Norte, manzana 403, villa 2</b><p>Guayaquil. Pedidos con un día de anticipación al 098 549 1750 o al 04 265 2300.</p><a class="btn btn-f" href="https://wa.me/593985491750?text=Hola%20Nallely%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg> Escribir ahora</a></div></div></div></section>
+</main><footer><div class="w"><div><b>Nallely</b><br>Pastelería & Panadería · Florida Norte, manzana 403, villa 2 · Guayaquil</div>
+<div>WhatsApp <a href="https://wa.me/593985491750?text=Hola%20Nallely%2C%20quiero%20hacer%20un%20pedido">098 549 1750</a> · Teléfono <a href="tel:+59342652300">04 265 2300</a> · <a href="https://www.instagram.com/pastelerianallely.ec/">@pastelerianallely.ec</a><br>Propuesta de diseño por Jaredbro0o</div></div></footer>
+<a class="wa-f" href="https://wa.me/593985491750?text=Hola%20Nallely%2C%20quiero%20hacer%20un%20pedido" aria-label="Pedir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></a>
+<script>
+(function(){
+  // Menú móvil: botón con [data-navbtn] alterna la clase nav-open en <body>
+  document.querySelectorAll('[data-navbtn]').forEach(function(b){
+    b.addEventListener('click',function(){var o=document.body.classList.toggle('nav-open');b.setAttribute('aria-expanded',o);});
+  });
+  document.querySelectorAll('[data-navlinks] a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('nav-open');});});
+  // Aparición al hacer scroll (opcional, cada sitio define .vis)
+  var rv=document.querySelectorAll('[data-in]');
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{threshold:.15});
+    rv.forEach(function(el){io.observe(el);});
+  } else rv.forEach(function(el){el.classList.add('vis');});
+  // Formularios -> mensaje de WhatsApp
+  document.querySelectorAll('form[data-wa]').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var err=f.querySelector('[data-err]'),ok=f.querySelector('[data-ok]'),falta=[],l=[f.dataset.intro||'Hola'];
+      f.querySelectorAll('[data-k]').forEach(function(el){
+        if((el.type==='radio'||el.type==='checkbox')&&!el.checked)return;
+        var v=el.value.trim();
+        if(el.required&&!v)falta.push(el.dataset.k.toLowerCase());
+        if(v)l.push(el.dataset.k+': '+v);
+      });
+      if(falta.length){if(err){err.textContent='Falta completar: '+falta.join(', ')+'.';err.style.display='block';}return;}
+      if(err)err.style.display='none';
+      window.sendWA(f.dataset.wa,l.join('\n'));
+      if(ok)ok.style.display='block';
+    });
+  });
+})();
+window.sendWA=function(w,txt){
+  if(w&&w.indexOf('http')===0){if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(function(){});window.open(w,'_blank','noopener');}
+  else if(w){window.open('https://wa.me/'+w+'?text='+encodeURIComponent(txt),'_blank','noopener');}
+};
+
+(function(){
+  var dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  function hm(x){var h=Math.floor(x),m=Math.round((x-h)*60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');}
+  var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Guayaquil'}));
+  var d=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+  document.querySelectorAll('[data-horario]').forEach(function(el){
+    var p=el.dataset.horario.split(','); // lun..dom
+    function rango(dd){var r=p[(dd+6)%7];if(!r||r==='-')return null;var a=r.split('-').map(Number);return a;}
+    var est=el.querySelector('.estado');if(!est)return;
+    var r=rango(d),ab=r&&h>=r[0]&&h<r[1],pr=rango((d+6)%7);
+    if(!ab&&pr&&pr[1]>24&&h<pr[1]-24){el.classList.add('abierto');est.textContent='Abierto ahora · cierra a las '+hm(pr[1]-24);return;}
+    el.classList.toggle('abierto',!!ab);
+    if(ab){est.textContent=(r[0]===0&&r[1]>=24)?'Abierto ahora · las 24 horas':'Abierto ahora · cierra a las '+hm(r[1]%24);return;}
+    if(r&&h<r[0]){est.textContent='Cerrado · abre hoy a las '+hm(r[0]);return;}
+    for(var i=1;i<8;i++){var dd=(d+i)%7,rr=rango(dd);if(rr){est.textContent='Cerrado · abre '+(i===1?'mañana':'el '+dias[dd])+' a las '+hm(rr[0]);return;}}
+  });
+})();
+
+var M=[["Enero", "Roscas de Reyes", "La rosca para compartir en familia y empezar el año con algo dulce.", ["Roscas de Reyes para compartir", "Pedidos con un día de anticipación"]], ["Febrero", "San Valentín", "Tortas, postres y detalles para decirlo con azúcar.", ["Tortas en forma de corazón", "Cajitas de postres", "Desayunos sorpresa"]], ["Marzo", "Día de la Mujer", "Detalles dulces para celebrar a las mujeres de tu vida.", ["Mini tortas", "Cajas de postres"]], ["Abril", "Pascua", "Temporada de pascua con postres y detalles para la familia.", ["Postres de temporada", "Bocaditos dulces"]], ["Mayo", "Día de la Madre", "La torta de mamá, hecha con el mismo cariño de siempre.", ["Tortas decoradas", "Desayunos para mamá", "Postres individuales"]], ["Junio", "Día del Niño", "Tortas temáticas y bocaditos para la fiesta de los chicos.", ["Tortas temáticas", "Bocaditos dulces y de sal"]], ["Julio", "Bautizos", "Tortas y bocaditos para ese día tan especial de la familia.", ["Tortas de bautizo", "Bocaditos dulces y de sal"]], ["Agosto", "Desayunos sorpresa", "Para empezar el día rico o sorprender a alguien especial.", ["Desayunos completos", "Postres para acompañar"]], ["Septiembre", "Bocaditos para eventos", "Dulces y de sal para reuniones, oficinas y celebraciones.", ["Bocaditos dulces", "Bocaditos de sal", "Tortas para compartir"]], ["Octubre", "Halloween", "Nuestros chicos se toman Halloween muy en serio. Y los milkshakes también.", ["Boo Berry Shake", "Monster Shake", "Oreo Ghost Shake", "Tortas personalizadas"]], ["Noviembre", "Guaguas de pan", "Tradicionales y especiales, recién salidas del horno.", ["Manjar, membrillo, crema pastelera y chocolate", "Nido con frutos rojos, pistacho y avellanas", "Nueva Guagua Tropical: maracuyá y mango con ganache de chocolate blanco"]], ["Diciembre", "Pan de Pascua", "El favorito de la Navidad, para separar, cotizar y regalar.", ["Tradicional", "Choco nueces", "Masa de chocolate y chispas", "Relleno de pistacho", "Relleno de Nido"]]],WAN='593985491750',hoy=new Date().getMonth();
+function sel(i){document.querySelectorAll('.seg').forEach(function(g){g.classList.toggle('on',+g.dataset.m===i)});var m=M[i];
+ document.getElementById('tm').textContent=m[0].toUpperCase()+(i===hoy?' · ESTE MES':'');document.getElementById('tt').textContent=m[1];document.getElementById('td').textContent=m[2];
+ document.getElementById('tl').innerHTML=m[3].map(function(x){return '<li>'+x+'</li>'}).join('');
+ document.getElementById('tw').href='https://wa.me/'+WAN+'?text='+encodeURIComponent('Hola Nallely, quiero separar productos de '+m[1]+' ('+m[0]+').');}
+document.querySelectorAll('.seg').forEach(function(g){g.addEventListener('click',function(){sel(+g.dataset.m)});g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(+g.dataset.m)}})});
+var h=document.querySelector('.seg[data-m="'+hoy+'"] .hoy');if(h)h.textContent='HOY';sel(hoy);
+</script>
+</body>
+</html>

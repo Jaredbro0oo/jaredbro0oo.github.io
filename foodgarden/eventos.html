@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eventos y reservas · Food Garden Plaza</title>
+<meta name="description" content="Cenas navideñas, cumpleaños y after office en Food Garden Plaza. Reserva tu fecha en Samborondón o Urdesa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html,body{overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--focus,#f60);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.demo-note{font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:7px 14px;background:#111;color:#eee;position:relative;z-index:200}
+[data-err]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+
+:root{--noche:#0f2a22;--noche2:#183a2d;--hoja:#2f7d4f;--foco:#ffd45c;--coral:#ff6b57;--rosa:#f6a6c1;--menta:#eef5e9;--tinta:#10201a;--focus:#ffd45c}
+body{font-family:'Outfit',system-ui,sans-serif;background:var(--menta);color:var(--tinta);font-size:17px;line-height:1.55}
+.w{width:min(1200px,92vw);margin-inline:auto}
+.fat{font-family:'Bagel Fat One',system-ui,sans-serif;font-weight:400}
+.top{position:sticky;top:0;z-index:50;background:var(--noche);color:#fff}
+.top .w{display:flex;justify-content:space-between;align-items:center;height:70px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:40px;height:40px}
+.logo b{font-family:'Bagel Fat One';font-weight:400;font-size:26px;letter-spacing:.5px}
+.logo b span{color:var(--foco)}
+.nav{display:flex;gap:26px;align-items:center}
+.nav a{text-decoration:none;font-weight:600;font-size:15px}
+.nav a:hover{color:var(--foco)}
+.nav .cta{background:var(--foco);color:var(--noche);padding:10px 18px;border-radius:12px}
+.nav .cta:hover{color:var(--noche);background:#ffe17f}
+.hb{display:none;background:none;border:0;width:44px;height:44px;position:relative}
+.hb span,.hb::before,.hb::after{content:"";position:absolute;left:10px;right:10px;height:3px;border-radius:3px;background:#fff;transition:.3s}
+.hb::before{top:14px}.hb span{top:21px}.hb::after{top:28px}
+.nav-open .hb::before{top:21px;transform:rotate(45deg)}.nav-open .hb span{opacity:0}.nav-open .hb::after{top:21px;transform:rotate(-45deg)}
+@media(max-width:860px){.hb{display:block;z-index:60}.nav{position:fixed;inset:0;z-index:-1;opacity:0;visibility:hidden;flex-direction:column;justify-content:center;background:var(--noche);transition:.3s}
+.nav a{font-family:'Bagel Fat One';font-weight:400;font-size:34px}.nav .cta{font-size:22px}.nav-open .nav{opacity:1;visibility:visible;z-index:55}}
+/* hero */
+.hero{background:var(--noche);color:#fff;padding:70px 0 0;position:relative;overflow:hidden}
+.hero .w{position:relative;z-index:2;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end;padding-bottom:40px}
+.hero h1{font-family:'Bagel Fat One';font-weight:400;font-size:clamp(54px,8.4vw,124px);line-height:.9;letter-spacing:-1px}
+.hero h1 span{color:var(--foco);display:block}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero p{font-size:20px;color:#cfe3d8;margin-top:22px;max-width:28em}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.tags span{border:1.5px solid rgba(255,255,255,.25);padding:7px 14px;border-radius:999px;font-weight:600;font-size:15px}
+.sedes{background:var(--noche2);border-radius:22px;padding:22px;display:grid;gap:12px}
+.sede{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.05)}
+.sede b{font-size:19px}
+.sede small{grid-column:1;color:#a9c4b7;font-size:14px}
+.sede .estado{grid-row:1/3;grid-column:2;align-self:center;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;background:rgba(255,107,87,.18);color:#ffb3a8;text-align:center;max-width:150px}
+.sede.abierto .estado{background:rgba(134,199,127,.2);color:#b9f0b2}
+.toldos{display:block;width:100%;height:200px;position:relative;z-index:1}
+.bulbo{animation:bri 1.8s ease-in-out infinite alternate}.bulbo:nth-of-type(2n){animation-delay:.6s}.bulbo:nth-of-type(3n){animation-delay:1.2s}
+@keyframes bri{from{opacity:1}to{opacity:.35}}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:17px;padding:15px 24px;border-radius:14px;border:0;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-f{background:var(--foco);color:var(--noche)}.btn-c{background:var(--coral);color:#fff}.btn-l{border:2px solid currentColor}
+.sec{padding:100px 0}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px;flex-wrap:wrap}
+.hd h2{font-family:'Bagel Fat One';font-weight:400;font-size:clamp(40px,5.4vw,72px);line-height:.95;color:var(--noche)}
+.hd p{max-width:30em;font-size:18px;color:#36504a}
+/* mapa */
+.mapa{display:grid;grid-template-columns:1.7fr 1fr;gap:28px;align-items:start}
+.plano{width:100%;height:auto;border-radius:28px;box-shadow:0 30px 60px -30px rgba(15,42,34,.6)}
+.ln{font:800 15px 'Outfit',sans-serif;fill:#12241d}
+.lc{font:600 12px 'Outfit',sans-serif;fill:#12241d}
+.lc2{font:700 12px 'Outfit',sans-serif;fill:#cfe3d8}
+.ls{font-size:13px}
+.loc{cursor:pointer;outline:none}
+.loc .caja{transition:stroke-width .2s}
+.loc:hover .caja,.loc:focus-visible .caja,.loc.on .caja{stroke-width:7;stroke:#fff}
+.loc.on:not(.fijo) .caja{filter:drop-shadow(0 0 14px rgba(255,212,92,.8))}
+.loc.apagado{opacity:.28}
+.ficha{background:var(--noche);color:#fff;border-radius:24px;padding:28px;position:sticky;top:90px}
+.ficha .cat{display:inline-block;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;background:var(--foco);color:var(--noche)}
+.ficha h3{font-family:'Bagel Fat One';font-weight:400;font-size:36px;line-height:1;margin:14px 0 10px}
+.ficha p{color:#cfe3d8}
+.ficha a{display:inline-block;margin-top:16px;color:var(--foco);font-weight:700}
+.lista{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.lista button{border:1.5px solid rgba(255,255,255,.2);background:none;color:#fff;border-radius:999px;padding:7px 12px;font-size:14px;font-weight:600}
+.lista button.on{background:#fff;color:var(--noche)}
+.nota{font-size:14px;color:#5c7468;margin-top:16px}
+@media(max-width:900px){.mapa{grid-template-columns:1fr}.ficha{position:static}.hero .w{grid-template-columns:1fr}}
+/* que comemos */
+.mesa{background:var(--foco)}
+.mesa .hd h2{color:var(--noche)}.mesa .hd p{color:#4a3f12}
+.amigos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.amigo{background:#fff8dc;border-radius:22px;padding:18px;border:2.5px solid var(--noche);position:relative}
+.amigo input{width:100%;border:0;border-bottom:2px dashed #c9ad48;background:none;font-weight:700;font-size:18px;padding:4px 0 8px;margin-bottom:12px}
+.amigo input:focus{outline:none;border-bottom-color:var(--noche)}
+.an{display:flex;flex-wrap:wrap;gap:6px}
+.an button{border:1.5px solid #d7bd5c;background:#fff;border-radius:999px;padding:6px 11px;font-size:14px;font-weight:600}
+.an button[aria-pressed=true]{background:var(--noche);color:#fff;border-color:var(--noche)}
+.amigo .x{position:absolute;top:10px;right:10px;border:0;background:none;font-size:20px;line-height:1;color:#8a7a30;width:30px;height:30px}
+.mas{border:2.5px dashed var(--noche);background:none;border-radius:22px;font-weight:800;font-size:18px;color:var(--noche);min-height:160px}
+.veredicto{margin-top:28px;background:var(--noche);color:#fff;border-radius:26px;padding:30px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+.veredicto .big{font-family:'Bagel Fat One';font-size:78px;line-height:1;color:var(--foco)}
+.veredicto h3{font-family:'Bagel Fat One';font-weight:400;font-size:30px;line-height:1.05}
+.veredicto ul{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.veredicto li{background:rgba(255,255,255,.08);border-radius:12px;padding:8px 12px;font-size:15px}
+.veredicto li b{color:var(--foco)}
+@media(max-width:600px){.veredicto{grid-template-columns:1fr}}
+/* cartelera */
+.cartel{background:var(--noche);color:#fff}
+.cartel .hd h2{color:#fff}.cartel .hd p{color:#cfe3d8}
+.posters{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.po{border-radius:18px;padding:22px 18px;min-height:380px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.po small{font-weight:700;font-size:13px}
+.po h3{font-family:'Bagel Fat One';font-weight:400;font-size:30px;line-height:.98;margin:12px 0}
+.po p{font-size:15px;margin-top:auto}
+.po .gen{position:absolute;top:16px;right:-36px;transform:rotate(35deg);background:var(--tinta);color:#fff;font-size:11px;font-weight:800;padding:4px 40px}
+.p1{background:var(--coral);color:#fff;transform:rotate(-1.5deg)}
+.p1 h3{font-size:38px}
+.p2{background:var(--rosa);color:var(--noche);transform:rotate(1deg)}
+.p3{background:var(--foco);color:var(--noche)}
+.p4{background:#86c77f;color:var(--noche);transform:rotate(-1deg)}
+.p5{background:#fff;color:var(--noche);transform:rotate(1.5deg)}
+.p5 h3{color:var(--coral)}
+.po::before{content:"";position:absolute;left:50%;top:-8px;width:44px;height:18px;background:rgba(255,255,255,.55);transform:translateX(-50%) rotate(-3deg)}
+@media(max-width:1000px){.posters{grid-template-columns:repeat(2,1fr)}.po{min-height:300px}}
+@media(max-width:520px){.posters{grid-template-columns:1fr}.po{transform:none}}
+/* dos plazas */
+.plazas{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pl{background:#fff;border-radius:26px;padding:34px;border:2.5px solid var(--noche)}
+.pl h3{font-family:'Bagel Fat One';font-weight:400;font-size:42px;color:var(--noche);line-height:1}
+.pl address{font-style:normal;margin:10px 0 18px;color:#36504a}
+.pl table{width:100%;border-collapse:collapse;font-size:16px}
+.pl td{padding:10px 0;border-top:1px solid #d8e5dc}.pl td:last-child{text-align:right;font-weight:700}
+.pl .estado{display:inline-block;margin-top:18px;font-weight:700;font-size:14px;padding:7px 12px;border-radius:999px;background:#ffe1dc;color:#a8321f}
+.pl.abierto .estado{background:#dcf3da;color:#256b32}
+@media(max-width:760px){.plazas{grid-template-columns:1fr}}
+.navi{background:var(--coral);color:#fff;padding:70px 0}
+.navi .w{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.navi h2{font-family:'Bagel Fat One';font-weight:400;font-size:clamp(36px,4.6vw,60px);line-height:.95;max-width:12em}
+footer{background:var(--tinta);color:#a9c4b7;padding:40px 0;font-size:14px}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{font-family:'Bagel Fat One';font-weight:400;color:#fff;font-size:22px}
+footer a{color:var(--foco)}
+
+.eh{background:var(--noche);color:#fff;padding:80px 0 60px;position:relative;overflow:hidden}
+.eh h1{font-family:'Bagel Fat One';font-weight:400;font-size:clamp(50px,7.6vw,110px);line-height:.9}
+.eh h1 span{color:var(--foco)}
+.eh p{max-width:34em;font-size:19px;color:#cfe3d8;margin-top:20px}
+.planes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.plan{background:#fff;border-radius:24px;padding:28px;border:2.5px solid var(--noche);display:flex;flex-direction:column}
+.plan .ico{font-size:42px}
+.plan h3{font-family:'Bagel Fat One';font-weight:400;font-size:30px;line-height:1;color:var(--noche);margin:12px 0 10px}
+.plan ul{margin-top:12px;display:grid;gap:8px}
+.plan li{padding-left:22px;position:relative}.plan li::before{content:"";position:absolute;left:0;top:9px;width:10px;height:10px;border-radius:50%;background:var(--coral)}
+.plan.dest{background:var(--foco)}
+.form-ev{background:var(--noche);color:#fff;border-radius:30px;padding:40px;display:grid;grid-template-columns:1fr 1.3fr;gap:40px}
+.form-ev h2{font-family:'Bagel Fat One';font-weight:400;font-size:clamp(38px,4.6vw,58px);line-height:.95}
+.form-ev h2 span{color:var(--foco)}
+.form-ev p{color:#cfe3d8;margin-top:14px}
+.ff{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ff label{display:grid;gap:6px;font-weight:600;font-size:14px;color:#cfe3d8}
+.ff .full{grid-column:1/-1}
+.ff input,.ff select,.ff textarea{background:#183a2d;border:2px solid #2c5a48;border-radius:12px;padding:13px;color:#fff;font-size:16px}
+.ff input:focus,.ff select:focus,.ff textarea:focus{border-color:var(--foco);outline:none}
+.ff [data-err]{color:#ffb3a8;font-weight:700}
+.ff [data-ok]{display:none;color:#b9f0b2;font-weight:600}
+.ff button{grid-column:1/-1;justify-content:center}
+.cnt{display:flex;align-items:center;gap:0;border:2px solid #2c5a48;border-radius:12px;overflow:hidden;width:max-content}
+.cnt button{width:46px;height:46px;border:0;background:#183a2d;color:#fff;font-size:22px;font-weight:700}
+.cnt output{min-width:64px;text-align:center;font-weight:800;font-size:20px}
+.faq details{border-bottom:2px solid #cfe0d4;padding:18px 0}
+.faq summary{font-weight:700;font-size:20px;cursor:pointer;color:var(--noche)}
+.faq p{margin-top:8px;color:#36504a}
+@media(max-width:900px){.planes{grid-template-columns:1fr}.form-ev{grid-template-columns:1fr;padding:26px}}
+@media(max-width:520px){.ff{grid-template-columns:1fr}}
+</style>
+</head>
+<body class=" pg-eventos">
+<div class="demo-note" role="note">Página de muestra · Propuesta de diseño para Food Garden Plaza, hecha por Jaredbro0o. No es la página oficial.</div>
+<header class="top"><div class="w"><a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#ffd45c"/><path d="M20 30 V14 M20 20 q-8 -2 -10 -10 q8 0 10 8 M20 17 q7 -2 9 -9 q-8 0 -9 7" stroke="#0f2a22" stroke-width="3" fill="none" stroke-linecap="round"/></svg><b>Food <span>Garden</span></b></a>
+<button class="hb" data-navbtn aria-label="Abrir menú" aria-expanded="false"><span></span></button>
+<nav class="nav" data-navlinks><a href="index.html#mapa">La plaza</a><a href="index.html#mesa">¿Qué comemos?</a><a href="eventos.html">Eventos</a><a href="index.html#sedes">Cómo llegar</a><a class="cta" href="eventos.html#reserva">Reservar tu fecha</a></nav></div></header>
+<main><section class="eh"><div class="w"><h1>Tu fiesta, <span>nuestra plaza</span></h1><p>Cenas navideñas, celebraciones de empresa, cumpleaños o una noche especial en familia: nos encargamos de que tu celebración sea espectacular para que tú solo disfrutes.</p>
+<a class="btn btn-f" style="margin-top:26px" href="#reserva">Reservar tu fecha</a></div></section>
+<section class="sec"><div class="w"><div class="hd"><h2>Planes para grupos</h2><p>Encontrarás todo lo que necesitas para celebrar sin preocuparte por la organización.</p></div>
+<div class="planes"><article class="plan dest"><span class="ico" aria-hidden="true">🎄</span><h3>Cena navideña de empresa</h3><p>Para cerrar el año con todo el equipo.</p><ul><li>Deliciosas cenas navideñas</li><li>Bebidas para el brindis</li><li>Show en vivo</li></ul></article>
+<article class="plan"><span class="ico" aria-hidden="true">🎂</span><h3>Cumpleaños y celebraciones</h3><p>Cada invitado escoge lo que más le gusta entre todos los locales.</p><ul><li>Mesa para tu grupo</li><li>Variedad para todos los gustos</li><li>Música en vivo de fondo</li></ul></article>
+<article class="plan"><span class="ico" aria-hidden="true">🍻</span><h3>After office</h3><p>Otro ambiente para salir de la rutina con tu equipo, de lunes a domingo.</p><ul><li>Algo rico de comer</li><li>Tus bebidas favoritas</li><li>Pantallas y buena música</li></ul></article></div></div></section>
+<section class="sec cartel"><div class="w"><div class="hd"><h2>Lo que ha pasado en el escenario</h2><p>Una muestra de las noches que se viven en la plaza.</p></div><div class="posters"><article class="po p1"><span class="gen">Música en vivo</span><small>Viernes · 21:00</small><h3>Tributo a Luis Miguel</h3><p>Julio Parrales revive los grandes éxitos para cantar a todo pulmón con la familia y los amigos.</p></article><article class="po p2"><span class="gen">Comedia</span><small>Sábado · 20:00</small><h3>La Vecina Sin Censura</h3><p>Una noche de comedia para soltar las carcajadas. Área central VIP: $30 con $15 consumibles en bebidas y mesa techada.</p></article><article class="po p3"><span class="gen">Cada semana</span><small>Lunes a domingo</small><h3>After office</h3><p>Otro ambiente para salir de la rutina: algo rico de comer, tus bebidas favoritas y buena música.</p></article><article class="po p4"><span class="gen">Gastronomía</span><small>Ley seca</small><h3>Cambia el brindis por un buen plato</h3><p>Cuando no hay brindis, hay sabores: sushi, ceviche, parrilla, papas, postres y cangrejo.</p></article><article class="po p5"><span class="gen">Reserva tu fecha</span><small>Diciembre</small><h3>La fiesta navideña se vive aquí</h3><p>Cenas navideñas, bebidas y show en vivo para la empresa, la familia o el grupo de amigos.</p></article></div></div></section>
+<section class="sec" id="reserva"><div class="w"><form class="form-ev" data-wa="https://ig.me/m/foodgarden.ecu" data-intro="Hola Food Garden, quiero reservar una fecha:" novalidate>
+<div><h2>Reserva <span>tu fecha</span></h2><p>Completa los datos y se abrirá su Instagram con el mensaje copiado. Solo pégalo y envíalo.</p></div>
+<div class="ff"><label>Tu nombre<input data-k="Nombre" required autocomplete="name"></label>
+<label>Tipo de evento<select data-k="Evento"><option>Cena navideña de empresa</option><option>Cumpleaños</option><option>After office</option><option>Graduación</option><option>Otro</option></select></label>
+<label>Plaza<select data-k="Plaza"><option>Samborondón</option><option>Urdesa</option></select></label>
+<label>Fecha<input type="date" data-k="Fecha" required></label>
+<div class="full"><label>Personas</label><div class="cnt"><button type="button" data-m="-1" aria-label="Menos">−</button><output id="pc">20</output><button type="button" data-m="1" aria-label="Más">+</button></div><input type="hidden" data-k="Personas" id="pi" value="20"></div>
+<label class="full">Detalles<textarea data-k="Detalles" rows="3" placeholder="Horario, si quieren show, decoración…"></textarea></label>
+<p data-err class="full"></p><button class="btn btn-f" type="submit">Enviar por Instagram</button>
+<p data-ok class="full">Mensaje copiado. Pégalo en el chat de Instagram que se abrió.</p></div></form></div></section>
+<section class="sec" style="padding-top:0"><div class="w faq"><div class="hd"><h2>Preguntas rápidas</h2></div>
+<details><summary>¿Qué días abren?</summary><p>De lunes a domingo. Samborondón abre de 13:00 a 21:00 de domingo a jueves y hasta las 23:00 viernes y sábado. Urdesa abre todos los días de 12:00 a 21:00.</p></details>
+<details><summary>¿Los eventos con show tienen entrada?</summary><p>Depende del evento. Por ejemplo, en el show de comedia el área central VIP costaba $30 con $15 consumibles en bebidas y mesa en el área techada.</p></details>
+<details><summary>¿Puedo ir con niños?</summary><p>Sí, la plaza es para toda la familia. Cada uno escoge lo que quiere comer y todos comparten la misma mesa.</p></details>
+</div></section>
+<section class="sec" style="padding-top:0"><div class="w"><div class="hd"><h2>Las dos plazas</h2></div><div class="plazas">
+<div class="pl" data-horario="13-21,13-21,13-21,13-21,13-23,13-23,13-21"><h3>Samborondón</h3><address>Food Garden Gourmet Park · Km 1,5 vía Samborondón, atrás de Riocentro Entre Ríos</address>
+<table><tr><td>Domingo a jueves</td><td>13:00 – 21:00</td></tr><tr><td>Viernes y sábado</td><td>13:00 – 23:00</td></tr></table><span class="estado">Horario</span></div>
+<div class="pl" data-horario="12-21,12-21,12-21,12-21,12-21,12-21,12-21"><h3>Urdesa</h3><address>Víctor Emilio Estrada, entre Laureles y Costanera</address>
+<table><tr><td>Lunes a domingo</td><td>12:00 – 21:00</td></tr><tr><td>Música y eventos</td><td>Según cartelera</td></tr></table><span class="estado">Horario</span></div></div></div></section></main><footer><div class="w"><div><b>Food Garden Plaza</b><br>Gastronomía · Música en vivo · After office · De lunes a domingo</div><div><a href="https://www.instagram.com/foodgarden.ecu/">@foodgarden.ecu</a> · Propuesta de diseño por Jaredbro0o</div></div></footer>
+<script>
+(function(){
+  // Menú móvil: botón con [data-navbtn] alterna la clase nav-open en <body>
+  document.querySelectorAll('[data-navbtn]').forEach(function(b){
+    b.addEventListener('click',function(){var o=document.body.classList.toggle('nav-open');b.setAttribute('aria-expanded',o);});
+  });
+  document.querySelectorAll('[data-navlinks] a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('nav-open');});});
+  // Aparición al hacer scroll (opcional, cada sitio define .vis)
+  var rv=document.querySelectorAll('[data-in]');
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{threshold:.15});
+    rv.forEach(function(el){io.observe(el);});
+  } else rv.forEach(function(el){el.classList.add('vis');});
+  // Formularios -> mensaje de WhatsApp
+  document.querySelectorAll('form[data-wa]').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var err=f.querySelector('[data-err]'),ok=f.querySelector('[data-ok]'),falta=[],l=[f.dataset.intro||'Hola'];
+      f.querySelectorAll('[data-k]').forEach(function(el){
+        if((el.type==='radio'||el.type==='checkbox')&&!el.checked)return;
+        var v=el.value.trim();
+        if(el.required&&!v)falta.push(el.dataset.k.toLowerCase());
+        if(v)l.push(el.dataset.k+': '+v);
+      });
+      if(falta.length){if(err){err.textContent='Falta completar: '+falta.join(', ')+'.';err.style.display='block';}return;}
+      if(err)err.style.display='none';
+      window.sendWA(f.dataset.wa,l.join('\n'));
+      if(ok)ok.style.display='block';
+    });
+  });
+})();
+window.sendWA=function(w,txt){
+  if(w&&w.indexOf('http')===0){if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(function(){});window.open(w,'_blank','noopener');}
+  else if(w){window.open('https://wa.me/'+w+'?text='+encodeURIComponent(txt),'_blank','noopener');}
+};
+
+(function(){
+  var dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  function hm(x){var h=Math.floor(x),m=Math.round((x-h)*60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');}
+  var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Guayaquil'}));
+  var d=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+  document.querySelectorAll('[data-horario]').forEach(function(el){
+    var p=el.dataset.horario.split(','); // lun..dom
+    function rango(dd){var r=p[(dd+6)%7];if(!r||r==='-')return null;var a=r.split('-').map(Number);return a;}
+    var est=el.querySelector('.estado');if(!est)return;
+    var r=rango(d),ab=r&&h>=r[0]&&h<r[1],pr=rango((d+6)%7);
+    if(!ab&&pr&&pr[1]>24&&h<pr[1]-24){el.classList.add('abierto');est.textContent='Abierto ahora · cierra a las '+hm(pr[1]-24);return;}
+    el.classList.toggle('abierto',!!ab);
+    if(ab){est.textContent=(r[0]===0&&r[1]>=24)?'Abierto ahora · las 24 horas':'Abierto ahora · cierra a las '+hm(r[1]%24);return;}
+    if(r&&h<r[0]){est.textContent='Cerrado · abre hoy a las '+hm(r[0]);return;}
+    for(var i=1;i<8;i++){var dd=(d+i)%7,rr=rango(dd);if(rr){est.textContent='Cerrado · abre '+(i===1?'mañana':'el '+dias[dd])+' a las '+hm(rr[0]);return;}}
+  });
+})();
+var pc=document.getElementById('pc'),pi=document.getElementById('pi');document.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){var v=Math.max(2,Math.min(300,(+pi.value)+(+b.dataset.m)*(+pi.value>=30?10:2)));pi.value=v;pc.textContent=v}});</script>
+</body>
+</html>
