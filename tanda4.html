@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tanda 4 · 8 propuestas para revisar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Unbounded:wght@600&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#1B1F3A; --mut:#5B6178; --line:#DCDFEA; --brand:#4B3FE0; --bg:#F3F4F9 }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html, body { height: 100% }
+body { font-family: 'Hanken Grotesk', system-ui, sans-serif; color: var(--ink); background: var(--bg); display: grid; grid-template-columns: 300px 1fr; height: 100vh; overflow: hidden }
+aside { background: #fff; border-right: 1px solid var(--line); display: flex; flex-direction: column; overflow-y: auto }
+.top { padding: 22px 20px 16px }
+.top h1 { font-family: 'Unbounded', sans-serif; font-weight: 600; font-size: 17px; line-height: 1.25; margin-bottom: 6px }
+.top p { font-size: 13px; color: var(--mut); line-height: 1.45 }
+ol { list-style: none; padding: 0 10px 16px }
+ol button { width: 100%; text-align: left; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; padding: 11px 12px; border-radius: 10px; display: grid; grid-template-columns: 28px 1fr; gap: 0 4px; align-items: start }
+ol button:hover { background: var(--bg) }
+ol button:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px }
+ol button[aria-current="true"] { background: #EEECFD }
+ol .n { grid-row: span 2; font-family: 'Unbounded', sans-serif; font-size: 13px; color: var(--brand); padding-top: 1px }
+ol b { font-size: 14.5px; font-weight: 700 }
+ol span.d { font-size: 12.5px; color: var(--mut); line-height: 1.4; margin-top: 2px }
+.foot { margin-top: auto; padding: 14px 20px 20px; font-size: 12px; color: var(--mut); border-top: 1px solid var(--line); line-height: 1.5 }
+main { display: flex; flex-direction: column; min-width: 0 }
+.bar { display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--line); flex-wrap: wrap }
+.bar h2 { font-size: 15px; font-weight: 700; margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px }
+.seg button, .bar .btn { border: 0; background: none; font: inherit; font-size: 13px; font-weight: 600; color: var(--mut); padding: 6px 13px; border-radius: 999px; cursor: pointer }
+.seg button[aria-pressed="true"] { background: var(--ink); color: #fff }
+.bar .btn { border: 1px solid var(--line); color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 6px }
+.bar .btn:hover, .seg button:hover:not([aria-pressed="true"]) { background: var(--bg) }
+.nav { display: inline-flex; gap: 6px }
+.stage { flex: 1; display: flex; justify-content: center; align-items: stretch; padding: 16px; overflow: auto }
+.frame { width: 100%; height: 100%; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 24px rgba(27,31,58,.10); border: 1px solid var(--line); transition: width .25s ease }
+.stage.movil .frame { width: 400px; max-height: 860px; border: 10px solid #23263A; border-radius: 34px }
+iframe { width: 100%; height: 100%; border: 0; display: block }
+.menu-movil { display: none }
+@media (max-width: 860px) {
+  body { grid-template-columns: 1fr; grid-template-rows: auto 1fr }
+  aside { display: none }
+  .menu-movil { display: block; padding: 10px 12px; background: #fff; border-bottom: 1px solid var(--line) }
+  .menu-movil select { width: 100%; font: inherit; font-size: 15px; padding: 10px; border-radius: 10px; border: 1px solid var(--line) }
+  .seg { display: none }
+  .stage { padding: 0 }
+  .frame { border-radius: 0; border: 0 }
+}
+@media (prefers-reduced-motion: reduce) { .frame { transition: none } }
+</style>
+</head>
+<body>
+<aside>
+  <div class="top">
+    <h1>Tanda 4: 8 propuestas</h1>
+    <p>Elige un negocio y prueba su página completa. Todo funciona: menús, herramientas y páginas internas.</p>
+  </div>
+  <ol id="lista"></ol>
+  <div class="foot">Propuestas de diseño de Jaredbro0o. Usa las flechas ← → del teclado para pasar de una a otra.</div>
+</aside>
+<div class="menu-movil"><label class="sr" for="sel" style="position:absolute;left:-9999px">Elegir página</label><select id="sel"></select></div>
+<main>
+  <div class="bar">
+    <h2 id="titulo"></h2>
+    <div class="seg" role="group" aria-label="Tamaño de pantalla">
+      <button type="button" data-v="pc" aria-pressed="true">Computadora</button>
+      <button type="button" data-v="movil" aria-pressed="false">Celular</button>
+    </div>
+    <div class="nav">
+      <button type="button" class="btn" id="ant" aria-label="Página anterior">←</button>
+      <button type="button" class="btn" id="sig" aria-label="Página siguiente">→</button>
+    </div>
+    <a class="btn" id="abrir" target="_blank" rel="noopener">Abrir en pestaña nueva</a>
+  </div>
+  <div class="stage" id="stage"><div class="frame"><iframe id="vista" title="Vista de la página"></iframe></div></div>
+</main>
+<script>
+const BASE = 'https://jaredbro0oo.github.io/';
+const S = [
+  ['frida', 'Frida Luxury Fashion', 'Moda importada: lookbook por ocasión y color, y pase de abordar con cuenta regresiva.'],
+  ['hometown', 'HomeTown Gym', '7 sedes en mapa tipo metro: encuentra la más cercana y arma tu semana.'],
+  ['medicalvet', 'Medical Vet', 'Clínica 24/7: edificio interactivo, carnet descargable y agenda de peluquería.'],
+  ['panaderiauno', 'Panadería Uno', '3 locales: reloj de pedidos de 48 horas, porciones por invitados y Navidad.'],
+  ['legacy', 'Legacy Fitness Club', 'Pizarra de tiza con el WOD del día, cronómetro y calculadora Manmakers.'],
+  ['faw', 'FAW Fitness and Wellness', 'Radar de punto de partida, reto de 7 días y respiración guiada de KALMA.'],
+  ['atarazana', 'Hospedaje Atarazana', 'Suites amobladas: planificador de llegada y guía de Guayaquil.'],
+  ['mardelplata', 'Hostal Mar del Plata', 'Hostal en el centro: rutas a pie y creador de postales.']
+];
+const lista = document.getElementById('lista'), sel = document.getElementById('sel');
+const vista = document.getElementById('vista'), titulo = document.getElementById('titulo'), abrir = document.getElementById('abrir');
+S.forEach(([k, n, d], i) => {
+  lista.insertAdjacentHTML('beforeend', `<li><button type="button" data-i="${i}"><span class="n">${i + 1}</span><b>${n}</b><span class="d">${d}</span></button></li>`);
+  sel.insertAdjacentHTML('beforeend', `<option value="${i}">${i + 1}. ${n}</option>`);
+});
+let actual = 0;
+function ver(i) {
+  actual = (i + S.length) % S.length;
+  const [k, n] = S[actual];
+  vista.src = BASE + k + '/';
+  titulo.textContent = `${actual + 1}. ${n}`;
+  abrir.href = BASE + k + '/';
+  sel.value = actual;
+  lista.querySelectorAll('button').forEach(b => b.setAttribute('aria-current', b.dataset.i == actual));
+  try { history.replaceState(null, '', '#' + k); } catch (e) {}
+}
+lista.addEventListener('click', e => { const b = e.target.closest('button'); if (b) ver(+b.dataset.i); });
+sel.addEventListener('change', () => ver(+sel.value));
+document.getElementById('ant').onclick = () => ver(actual - 1);
+document.getElementById('sig').onclick = () => ver(actual + 1);
+document.addEventListener('keydown', e => {
+  if (e.target.closest('select,input,textarea')) return;
+  if (e.key === 'ArrowRight') ver(actual + 1);
+  if (e.key === 'ArrowLeft') ver(actual - 1);
+});
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.getElementById('stage').classList.toggle('movil', b.dataset.v === 'movil');
+});
+const h = location.hash.slice(1), j = S.findIndex(s => s[0] === h);
+ver(j >= 0 ? j : 0);
+</script>
+</body>
+</html>
