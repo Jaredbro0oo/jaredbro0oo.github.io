@@ -1,12 +1,29 @@
 """Genera el portafolio de Jared Andrade (Jaredbro0o). Ejecuta: python3 build.py"""
 import os, html
 OUT = os.path.dirname(os.path.abspath(__file__))
-DEMO = "https://jaredbro0o.netlify.app/"
+DEMO = "https://jaredbro0oo.github.io/"
+PRIME_URL = DEMO + "PRIME-JS.html"
 WA = "593979589676"
 IRKANO_URL = ""  # pega aquí el link de Irkano Suites cuando esté publicado
 
 # (archivo de captura, nombre, rubro, ruta en Netlify, lo que tiene)
 WEBS = [
+    ("frida", "Frida Luxury Fashion", "moda", "frida/", "Moda importada: lookbook filtrable y un pase de abordar con la cuenta regresiva a tu evento."),
+    ("hometown", "HomeTown Gym", "salud", "hometown/", "Gimnasio con 7 sedes: mapa tipo metro que encuentra la sede más cercana y arma tu semana."),
+    ("medicalvet", "Medical Vet", "mascotas", "medicalvet/", "Clínica veterinaria 24/7: edificio interactivo y un carnet de la mascota que se descarga."),
+    ("panaderiauno", "Panadería Uno", "comida", "panaderiauno/", "Panadería con 3 locales: reloj de 48 horas para pedidos, porciones por invitados y Navidad."),
+    ("legacy", "Legacy Fitness Club", "salud", "legacy/", "Box de entrenamiento: pizarra de tiza con el WOD del día y cronómetro."),
+    ("faw", "FAW Fitness and Wellness", "salud", "faw/", "Fitness y wellness: radar de punto de partida, reto de 7 días y respiración guiada."),
+    ("atarazana", "Hospedaje Atarazana", "hospedaje", "atarazana/", "Suites amobladas: planificador de llegada en avión, bus o carro."),
+    ("mardelplata", "Hostal Mar del Plata", "hospedaje", "mardelplata/", "Hostal en el centro: rutas a pie y un creador de postales de Guayaquil."),
+    ("casacabana", "Casa Cabana", "comida", "casacabana/", "Restaurante: tocadiscos con lados A, B y C del menú y reservas."),
+    ("foodgarden", "Food Garden", "comida", "foodgarden/", "Patio de comidas: mapa de la plaza y \"¿qué comemos hoy?\" para grupos."),
+    ("bravas", "Bravas", "moda", "bravas/", "Moda de mujer: probador por ocasión y catálogo con envíos."),
+    ("demarquet", "Barbería Demarquet", "moda", "demarquet/", "Barbería: tablero de servicios y comparador de antes y después."),
+    ("nallely", "Pastelería Nallely", "comida", "nallely/", "Pastelería: rueda del año y armador de tortas por pisos."),
+    ("theking", "The King Fitness Club", "salud", "theking/", "Gimnasio: corona, excusas descartadas y primera clase."),
+    ("petssalud", "Pet's Salud", "mascotas", "petssalud/", "Veterinaria 24 horas: reloj de emergencias y calendario del cachorro."),
+    ("yuhotels", "YU! Smarthotels", "hospedaje", "yuhotels/", "Hotel inteligente: panel de la habitación y mapa caminable."),
     ("rukito", "Rukito Grill & Drink", "comida", "rukito/", "Parrilla con 7 locales: menú con filtros, promo del día, horarios en vivo y reservas por WhatsApp."),
     ("prego", "Prego", "comida", "prego/", "Sandwichería: el sánduche se arma capa por capa y el carrito envía el pedido a WhatsApp."),
     ("fibydog", "FibyDog", "comida", "fibydog/", "Hot dogs: lluvia de cebolla animada y un armador de hot dog personalizado."),
@@ -28,7 +45,7 @@ WEBS = [
     ("giftlab", "Gift Lab", "comercio", "giftlab/", "Tienda de regalos: arma tu regalo y el pedido llega listo a WhatsApp."),
     ("mirasol", "Hotel Mirasol", "hospedaje", "hotel-mirasol.html", "Hotel: saludo según la hora del día y consulta de disponibilidad."),
 ]
-RUBROS = [("todos", "Todos"), ("comida", "Comida"), ("salud", "Salud y bienestar"), ("mascotas", "Mascotas"), ("comercio", "Comercio y servicios"), ("hospedaje", "Hospedaje")]
+RUBROS = [("todos", "Todos"), ("comida", "Comida"), ("salud", "Salud y bienestar"), ("mascotas", "Mascotas"), ("moda", "Moda y belleza"), ("comercio", "Comercio y servicios"), ("hospedaje", "Hospedaje")]
 
 PANDA = ["......hhhh......", "....hhhhhhhh....", "..HHHHHHHHHHHH..", "..kwwwwwwwwwwk..", "..wkkwwwwwwkkw..", "..wkrwwwwwwrkw..",
          "..wwwwwkkwwwww..", "...wwwwwwwwww...", "...rrrrrrrrrrrr.", "..kkkwwwwwwkkk.r", "..kkwwwwwwwwkk.r", "..kkwwwwwwwwkk..",
@@ -39,14 +56,14 @@ panda_svg = '<svg class="panda" viewBox="0 0 16 14" shape-rendering="crispEdges"
 
 def card(w):
     k, n, r, ruta, d = w
-    return f'''<article class="web" data-r="{r}"><a class="shot" href="{DEMO}{ruta}" target="_blank" rel="noopener"><span class="barra" aria-hidden="true"><i></i><i></i><i></i><em>jaredbro0o.netlify.app/{ruta}</em></span><img src="assets/shots/{k}.webp" alt="Página de {html.escape(n)}" loading="lazy" width="800" height="500"></a>
+    return f'''<article class="web" data-r="{r}"><a class="shot" href="{DEMO}{ruta}" target="_blank" rel="noopener"><span class="barra" aria-hidden="true"><i></i><i></i><i></i><em>jaredbro0oo.github.io/{ruta}</em></span><img src="assets/shots/{k}.webp" alt="Página de {html.escape(n)}" loading="lazy" width="800" height="500"></a>
 <div class="info"><h3>{html.escape(n)}</h3><p>{d}</p><a class="lnk" href="{DEMO}{ruta}" target="_blank" rel="noopener">Abrir la demo<span class="sr"> de {html.escape(n)}</span></a></div></article>'''
 
 col = lambda ks: "".join(f'<img src="assets/shots/{k}.webp" alt="" loading="eager" width="800" height="500">' for k in ks)
 muro = f'''<div class="muro" aria-hidden="true">
-<div class="c c1">{col(["rukito","giftlab","midoc","zhuangmonar","pietrain"]*2)}</div>
-<div class="c c2">{col(["prego","centerfit","donkeyswings","alphapeople","mirasol"]*2)}</div>
-<div class="c c3">{col(["fibydog","medesthetique","jaes","pepezu","rehi"]*2)}</div></div>'''
+<div class="c c1">{col(["prime","rukito","frida","midoc","legacy"]*2)}</div>
+<div class="c c2">{col(["hometown","prego","medicalvet","giftlab","faw"]*2)}</div>
+<div class="c c3">{col(["panaderiauno","fibydog","mardelplata","medesthetique","atarazana"]*2)}</div></div>'''
 
 irk_btn = (f'<a class="btn luz" href="{IRKANO_URL}" target="_blank" rel="noopener">Ver Irkano Suites</a>' if IRKANO_URL
            else f'<a class="btn luz" href="https://wa.me/{WA}?text=Hola%20Jared%2C%20quiero%20ver%20la%20demo%20de%20Irkano%20Suites" target="_blank" rel="noopener">Pedir el recorrido de la demo</a>')
@@ -59,7 +76,7 @@ doc = f'''<!DOCTYPE html>
 <title>Jared Andrade · Jaredbro0o — Páginas web, soporte IT y contenido</title>
 <meta name="description" content="Portafolio de Jared Andrade (Jaredbro0o): páginas web para negocios de Guayaquil, soporte técnico IT y creación de contenido.">
 <meta property="og:title" content="Jared Andrade · Jaredbro0o">
-<meta property="og:description" content="Páginas web para negocios, soporte técnico IT y creación de contenido. Durán – Guayaquil, Ecuador.">
+<meta property="og:description" content="Páginas web para negocios, soporte técnico IT y creación de contenido. Guayaquil, Ecuador.">
 <meta property="og:image" content="assets/shots/rukito.webp">
 <meta name="theme-color" content="#14161B">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -83,7 +100,7 @@ doc = f'''<!DOCTYPE html>
 <h1>Páginas web que hacen que tu negocio <span class="sub">reciba pedidos.</span></h1>
 <p class="lead">Soy Jared Andrade. Diseño páginas web para negocios de Guayaquil, doy soporte técnico IT y creo contenido digital. Cada página tiene su propia identidad y lleva al cliente directo a tu WhatsApp.</p>
 <div class="btns"><a class="btn azul" href="#trabajos">Ver mis páginas</a><a class="btn borde" href="https://wa.me/{WA}?text=Hola%20Jared%2C%20quiero%20una%20p%C3%A1gina%20web%20para%20mi%20negocio" target="_blank" rel="noopener">Escribirme por WhatsApp</a></div>
-<dl class="cifras"><div><dt>Páginas de muestra</dt><dd><span data-n="{len(WEBS)+1}">0</span></dd></div><div><dt>Rubros distintos</dt><dd><span data-n="5">0</span></dd></div><div><dt>Responsive</dt><dd>100%</dd></div></dl>
+<dl class="cifras"><div><dt>Páginas de muestra</dt><dd><span data-n="{len(WEBS)+2}">0</span></dd></div><div><dt>Rubros distintos</dt><dd><span data-n="6">0</span></dd></div><div><dt>Responsive</dt><dd>100%</dd></div></dl>
 </div>
 {muro}
 </div></section>
@@ -100,6 +117,12 @@ doc = f'''<!DOCTYPE html>
 <div class="cab"><div><h2 class="tit rv">Páginas web</h2><p class="intro rv">Propuestas de diseño que preparé para negocios reales de Guayaquil. Cada una es una demo funcionando: ábrela y pruébala.</p></div>
 <div class="filtros rv" role="group" aria-label="Filtrar por rubro">{"".join(f'<button type="button" data-f="{k}" aria-pressed="{"true" if k=="todos" else "false"}">{l}</button>' for k, l in RUBROS)}</div></div>
 
+<article class="destacado rv" data-r="moda">
+<div class="dimg"><img src="assets/shots/prime.webp" alt="Página de PRIME JS" loading="lazy" width="800" height="500"><img class="foto" src="assets/shots/prime-movil.webp" alt="PRIME JS en el celular" loading="lazy"></div>
+<div class="dtxt"><p class="etq">Proyecto real · 2026</p><h3>PRIME JS</h3><p>Tienda de zapatillas Nike, Jordan, Adidas, New Balance, Vans y Converse. El cliente explora el catálogo, elige modelo y talla, y el pedido llega listo al WhatsApp de la dueña, sin registrarse ni pagar en la página.</p>
+<ul class="lista"><li>Catálogo con marcas, destacados, filtros y orden por precio</li><li>Pedido especial: si no está el modelo, se lo consiguen</li><li>Cómo comprar, pagos, envíos y cambios explicados paso a paso</li><li>Guía de tallas y modo claro y oscuro</li></ul><a class="btn luz" href="{PRIME_URL}" target="_blank" rel="noopener">Ver PRIME JS</a></div>
+</article>
+
 <article class="destacado rv" data-r="hospedaje">
 <div class="dimg"><img src="assets/shots/irkano.webp" alt="Página de Irkano Suites" loading="lazy" width="800" height="500"><img class="foto" src="assets/shots/irkano-foto.webp" alt="Suite de Irkano Suites" loading="lazy"></div>
 <div class="dtxt"><p class="etq">Proyecto destacado · 2026</p><h3>Irkano Suites</h3><p>Sitio de 7 páginas para un edificio de 26 suites. Lo más llamativo es el plano interactivo del edificio, donde el cliente toca una puerta, ve si la suite está libre y la reserva.</p>
@@ -107,7 +130,7 @@ doc = f'''<!DOCTYPE html>
 </article>
 
 <div class="webs">{"".join(card(w) for w in WEBS)}</div>
-<p class="aviso rv">Son propuestas de diseño: cada demo indica que no es la página oficial del negocio. Todas están publicadas en <a href="{DEMO}" target="_blank" rel="noopener">jaredbro0o.netlify.app</a>.</p>
+<p class="aviso rv">Son propuestas de diseño: cada demo indica que no es la página oficial del negocio. Todas están publicadas en <a href="{DEMO}" target="_blank" rel="noopener">jaredbro0oo.github.io</a>.</p>
 </div></section>
 
 <section class="proceso"><div class="wrap">
@@ -139,7 +162,7 @@ doc = f'''<!DOCTYPE html>
 <div><h2 class="tit rv">Experiencia</h2>
 <ol class="linea">
 <li class="rv"><span class="fecha">2026 – Actualidad</span><h3>Asistente del Área de Sistemas</h3><p class="emp">Tractodiesel</p><ul><li>Diagnóstico y solución de problemas de PC en hardware y software, presencial y remoto.</li><li>Ponchado y tendido de cable de red UTP y organización de racks de comunicaciones.</li><li>Instalación y configuración de DVR, cámaras de seguridad y access points.</li><li>Soporte a usuarios en incidencias de equipos, programas y conectividad.</li></ul></li>
-<li class="rv"><span class="fecha">2026 – Actualidad</span><h3>Diseño web freelance</h3><p class="emp">Jaredbro0o</p><ul><li>Más de 20 páginas de muestra para negocios de comida, salud, mascotas, comercio y hospedaje.</li><li>Contacto directo con los negocios y presentación de propuestas.</li></ul></li>
+<li class="rv"><span class="fecha">2026 – Actualidad</span><h3>Diseño web freelance</h3><p class="emp">Jaredbro0o</p><ul><li>Más de 40 páginas de muestra para negocios de comida, salud, mascotas, moda, comercio y hospedaje.</li><li>Sitio de PRIME JS, tienda de zapatillas con catálogo y pedidos por WhatsApp.</li><li>Contacto directo con los negocios y presentación de propuestas.</li></ul></li>
 <li class="rv"><span class="fecha">2025 – 2026</span><h3>Soporte de Ventas FVD</h3><p class="emp">CANTEC</p><ul><li>Ingreso y registro de información de clientes en el sistema.</li><li>Gestión de solicitudes de clientes y seguimiento hasta su cierre.</li></ul></li>
 <li class="rv"><span class="fecha">2025</span><h3>Asesor de Ventas</h3><p class="emp">CANTEC</p><ul><li>Asesoría a clientes y venta de equipos electrónicos y servicios de telecomunicaciones.</li></ul></li>
 <li class="rv"><span class="fecha">2019 – 2025</span><h3>Bachiller Técnico en Informática</h3><p class="emp">Unidad Educativa Fiscal Durán</p></li>
@@ -155,7 +178,7 @@ doc = f'''<!DOCTYPE html>
 
 <section id="contacto" class="contacto"><div class="wrap">
 <h2 class="tit grande rv">¿Tu negocio necesita su página?</h2>
-<p class="intro rv">Te preparo una demo de tu página para que la veas funcionando antes de decidir. Trabajo presencial, híbrido o remoto desde Durán – Guayaquil.</p>
+<p class="intro rv">Te preparo una demo de tu página para que la veas funcionando antes de decidir. Trabajo presencial, híbrido o remoto desde Guayaquil.</p>
 <div class="btns rv"><a class="btn luz" href="https://wa.me/{WA}?text=Hola%20Jared%2C%20quiero%20una%20p%C3%A1gina%20web%20para%20mi%20negocio" target="_blank" rel="noopener">WhatsApp +593 97 958 9676</a><a class="btn borde claro" href="mailto:jaredelsalto@gmail.com">jaredelsalto@gmail.com</a></div>
 </div></section>
 </main>

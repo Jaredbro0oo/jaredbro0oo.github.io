@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rutas a pie desde el hostal · Hostal Mar del Plata</title>
+<meta name="description" content="Croquis con rutas a pie desde Hostal Mar del Plata (Junín y Boyacá) al Malecón 2000, Parque Seminario, Las Peñas, Puerto Santa Ana, MAAC y el Palacio Municipal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Courier+Prime:wght@400;700&family=Karla:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html,body{overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--focus,#f60);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.demo-note{font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:7px 14px;background:#111;color:#eee;position:relative;z-index:200}
+[data-err]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+
+:root{--mar:#123a5a;--mar2:#0b2740;--espuma:#e6f1ee;--papel:#f4ead6;--kraft:#e2cfa9;--rojo:#c8342c;--ocre:#d9952b;--tinta:#1f2328;--focus:#d9952b}
+body{font-family:'Karla',system-ui,sans-serif;background:var(--papel);color:var(--tinta);font-size:17px;line-height:1.65}
+fieldset{border:0;min-width:0}
+.w{width:min(1160px,92vw);margin-inline:auto}
+.sl{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;line-height:1.02}
+.mono{font-family:'Courier Prime',monospace}
+.cinta-postal{height:12px;background:repeating-linear-gradient(135deg,var(--rojo) 0 16px,#fff 16px 32px,var(--mar) 32px 48px,#fff 48px 64px)}
+.top{position:sticky;top:0;z-index:50;background:var(--papel);border-bottom:2px solid var(--mar)}
+.top .w{display:flex;justify-content:space-between;align-items:center;height:76px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:46px}
+.logo b{font-family:'Alfa Slab One';font-weight:400;font-size:22px;line-height:1;color:var(--mar)}
+.logo small{display:block;font-family:'Courier Prime';font-size:12px;letter-spacing:.12em}
+.nav{display:flex;gap:26px;align-items:center}
+.nav a{text-decoration:none;font-weight:700;font-size:15.5px}
+.nav a:hover,.nav a[aria-current]{color:var(--rojo)}
+.nav .cta{background:var(--mar);color:#fff;padding:11px 18px;border-radius:4px}
+.nav .cta:hover{background:var(--rojo);color:#fff}
+.hb{display:none;background:var(--mar);color:#fff;border:0;width:46px;height:44px;border-radius:4px;font-size:20px}
+@media(max-width:900px){.hb{display:block}.nav{position:fixed;inset:88px 0 auto;background:var(--papel);flex-direction:column;padding:24px;gap:16px;display:none;border-bottom:2px solid var(--mar)}.nav-open .nav{display:flex}}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:16px;padding:15px 24px;border-radius:4px;border:0}
+.btn svg{width:22px}
+.bm{background:var(--mar);color:#fff}.bm:hover{background:var(--mar2)}
+.br{background:var(--rojo);color:#fff}.br:hover{background:#a8271f}
+.bp{background:transparent;color:var(--mar);box-shadow:inset 0 0 0 2px var(--mar)}.bp:hover{background:var(--espuma)}
+.hero{padding:60px 0 90px;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1fr 1.05fr;gap:50px;align-items:center}
+.matasello{display:inline-flex;align-items:center;gap:10px;font-family:'Courier Prime';font-weight:700;letter-spacing:.12em;font-size:13px;color:var(--rojo);border:2px solid var(--rojo);border-radius:99px;padding:6px 14px;transform:rotate(-3deg)}
+.hero h1{font-family:'Alfa Slab One';font-weight:400;font-size:clamp(46px,6.2vw,84px);line-height:1;color:var(--mar);margin:20px 0}
+.hero h1 em{font-style:normal;color:var(--rojo)}
+.hero p.lead{font-size:19px;max-width:500px}
+.hero .acc{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.postal{background:#fffaf0;box-shadow:0 30px 60px rgba(18,58,90,.22),0 0 0 1px rgba(0,0,0,.05);padding:18px;transform:rotate(2.5deg);position:relative}
+.postal::before{content:"";position:absolute;inset:8px;border:2px dashed rgba(18,58,90,.25);pointer-events:none}
+.postal svg{width:100%;height:auto;display:block}
+.sello{position:absolute;right:-18px;top:-26px;width:110px;transform:rotate(10deg)}
+.ola{animation:ola 4s ease-in-out infinite}
+@keyframes ola{50%{transform:translateX(-14px)}}
+.barco{animation:barco 5s ease-in-out infinite;transform-origin:center}
+@keyframes barco{50%{transform:translateY(-4px) rotate(-2deg)}}
+section.s{padding:96px 0}
+.tit{font-family:'Alfa Slab One';font-weight:400;font-size:clamp(36px,4.8vw,60px);line-height:1.04;color:var(--mar)}
+.tit em{font-style:normal;color:var(--rojo)}
+.sub{font-size:18px;max-width:640px;margin-top:14px}
+.ventajas{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.vent{background:#fffaf0;padding:28px;position:relative;box-shadow:0 10px 24px rgba(18,58,90,.08)}
+.vent::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--papel) 0 8px,transparent 8px 16px) top/100% 6px no-repeat,repeating-linear-gradient(90deg,var(--papel) 0 8px,transparent 8px 16px) bottom/100% 6px no-repeat;pointer-events:none}
+.vent i{font-style:normal;font-size:38px}
+.vent h3{font-family:'Alfa Slab One';font-weight:400;font-size:24px;color:var(--mar);margin:10px 0 6px}
+.vent p{font-size:15.5px}
+.ruta{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:start;margin-top:40px}
+.mapa{background:#fffaf0;padding:14px;box-shadow:0 20px 40px rgba(18,58,90,.12)}
+.mapa svg{width:100%;height:auto;display:block}
+.spot{cursor:pointer}
+.spot circle.c{transition:r .25s}
+.spot:hover circle.c,.spot.on circle.c{r:15}
+.spot.on circle.c{fill:var(--rojo)}
+#linea{stroke-dasharray:6 8;animation:march 1s linear infinite}
+@keyframes march{to{stroke-dashoffset:-28}}
+.lista{display:grid;gap:10px}
+.lista button{display:grid;grid-template-columns:1fr auto;gap:10px;text-align:left;background:#fffaf0;border:0;border-left:6px solid var(--kraft);padding:14px 16px;font-weight:700;box-shadow:0 6px 14px rgba(18,58,90,.06)}
+.lista button[aria-pressed=true]{border-color:var(--rojo);background:#fff}
+.lista button span{font-family:'Courier Prime';color:var(--rojo);font-weight:700;white-space:nowrap}
+.ficha{background:var(--mar);color:#fff;padding:22px 24px;margin-top:14px}
+.ficha b{font-family:'Alfa Slab One';font-weight:400;font-size:22px;display:block}
+.ficha p{color:#cfe0ea;font-size:15.5px}
+.nota{font-size:13.5px;color:#6b6252;margin-top:10px}
+.reserva{background:var(--mar);color:#fff;padding:56px;display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;position:relative}
+.reserva .tit{color:#fff}.reserva .tit em{color:var(--ocre)}
+.reserva .sub{color:#cfe0ea}
+.reserva form{display:grid;gap:14px;background:#fffaf0;color:var(--tinta);padding:26px}
+.reserva label{font-weight:700;font-size:15px;display:grid;gap:6px}
+.reserva input,.reserva select{padding:12px 14px;border:2px solid var(--kraft);background:#fff;border-radius:2px;font-weight:600}
+.reserva .dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.reserva .ck{display:flex;gap:10px;align-items:center;font-weight:700}
+.reserva .ck input{width:20px;height:20px;accent-color:var(--rojo)}
+[data-err]{color:var(--rojo);font-weight:700}[data-ok]{display:none;color:#1d7a4a;font-weight:700}
+.ft{background:var(--mar2);color:#b9cbd8;padding:52px 0 40px;font-size:14.5px}
+.ft .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.ft b{font-family:'Alfa Slab One';font-weight:400;font-size:24px;color:#fff}
+.ft a{color:#fff}
+.dm-f{position:fixed;right:18px;bottom:18px;z-index:60;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 30% 110%,#fdbf4b,#e1306c 50%,#833ab4);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25);font-size:26px;text-decoration:none}
+[data-in]{opacity:0;transform:translateY(24px);transition:.8s}
+[data-in].vis{opacity:1;transform:none}
+@media(max-width:980px){.hero .w,.ruta,.reserva{grid-template-columns:1fr}.ventajas{grid-template-columns:1fr}.reserva{padding:34px 22px}}
+@media(max-width:520px){.reserva .dos{grid-template-columns:1fr}section.s{padding:70px 0}.sello{width:80px;right:-6px}}
+</style>
+</head>
+<body class=" pg-ruta">
+<div class="demo-note" role="note">Página de muestra · Propuesta de diseño para Hostal Mar del Plata, hecha por Jaredbro0o. No es la página oficial.</div>
+<div class="cinta-postal" aria-hidden="true"></div><header class="top"><div class="w"><a class="logo" href="index.html"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#123a5a"/><path d="M24 10 v24 M16 16 h16 M12 28 q12 14 24 0" fill="none" stroke="#f4ead6" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="9" r="3" fill="none" stroke="#f4ead6" stroke-width="2.5"/></svg><span><b>Hostal Mar del Plata</b><small>CENTRO · GUAYAQUIL</small></span></a>
+<button class="hb" data-navbtn aria-expanded="false" aria-label="Menú">☰</button>
+<nav class="nav" data-navlinks><a href="index.html#hostal">El hostal</a><a href="ruta.html" aria-current=page>Rutas a pie</a><a href="postal.html">Tu postal</a><a class="cta" href="index.html#reservar">Reservar</a></nav></div></header><main><section class="s" style="padding-top:56px"><div class="w"><span class="matasello">RUTAS A PIE</span><h1 class="tit" style="margin-top:16px;font-size:clamp(42px,5.6vw,72px)">El centro se recorre caminando</h1><p class="sub">Seis paseos que salen de nuestra puerta. Elige uno y sigue la línea roja.</p>
+<div class="ruta"><div class="mapa"><svg viewBox="0 0 800 560" role="img" aria-label="Croquis del centro de Guayaquil con rutas a pie desde el hostal"><rect width="800" height="560" fill="#f7efdf"/><path d="M700 0 C 660 120 690 260 650 400 C 630 470 660 520 640 560 L800 560 L800 0Z" fill="#cfe2e6"/><g class="ola" stroke="#fff" stroke-width="3" fill="none" opacity=".7"><path d="M700 220 q12 -8 24 0 t24 0"/><path d="M690 380 q12 -8 24 0 t24 0"/><path d="M720 480 q12 -8 24 0 t24 0"/></g><text x="748" y="300" font-family="Courier Prime" font-weight="700" font-size="16" fill="#4b7a90" transform="rotate(84 748 300)">RÍO GUAYAS</text><path d="M560 20 Q600 10 640 40 Q660 90 640 120 Q600 130 570 100Z" fill="#c9d9b8"/><g stroke="#e4d6bb" stroke-width="16"><path d="M80 0 V560"/><path d="M180 0 V560"/><path d="M280 0 V560"/><path d="M380 0 V560"/><path d="M480 0 V560"/><path d="M580 0 V560"/><path d="M0 60 H660"/><path d="M0 150 H660"/><path d="M0 240 H660"/><path d="M0 330 H660"/><path d="M0 420 H660"/><path d="M0 510 H660"/></g><path d="M640 130 C 630 250 640 380 620 520" stroke="#b9d3a6" stroke-width="22" fill="none" stroke-linecap="round"/><text x="600" y="520" font-family="Courier Prime" font-weight="700" font-size="13" fill="#4f7a3a" transform="rotate(-82 600 520)">MALECÓN</text><path id="linea" d="" fill="none" stroke="#c8342c" stroke-width="5" stroke-linecap="round"/><g class="spot" data-k="malecon" tabindex="0" role="button" aria-label="Malecón 2000, aprox. 8 minutos a pie"><circle class="c" cx="620" cy="300" r="11" fill="#123a5a" stroke="#fff" stroke-width="4"/><text x="620" y="280" text-anchor="middle" font-family="Karla" font-weight="800" font-size="14" fill="#123a5a">Malecón 2000</text></g><g class="spot" data-k="seminario" tabindex="0" role="button" aria-label="Parque Seminario, aprox. 10 minutos a pie"><circle class="c" cx="470" cy="450" r="11" fill="#123a5a" stroke="#fff" stroke-width="4"/><text x="470" y="430" text-anchor="middle" font-family="Karla" font-weight="800" font-size="14" fill="#123a5a">Parque Seminario</text></g><g class="spot" data-k="penas" tabindex="0" role="button" aria-label="Las Peñas y cerro Santa Ana, aprox. 20 minutos a pie"><circle class="c" cx="600" cy="70" r="11" fill="#123a5a" stroke="#fff" stroke-width="4"/><text x="600" y="50" text-anchor="middle" font-family="Karla" font-weight="800" font-size="14" fill="#123a5a">Las Peñas y cerro Santa Ana</text></g><g class="spot" data-k="puerto" tabindex="0" role="button" aria-label="Puerto Santa Ana, aprox. 22 minutos a pie"><circle class="c" cx="690" cy="110" r="11" fill="#123a5a" stroke="#fff" stroke-width="4"/><text x="690" y="90" text-anchor="middle" font-family="Karla" font-weight="800" font-size="14" fill="#123a5a">Puerto Santa Ana</text></g><g class="spot" data-k="maac" tabindex="0" role="button" aria-label="MAAC, aprox. 15 minutos a pie"><circle class="c" cx="670" cy="190" r="11" fill="#123a5a" stroke="#fff" stroke-width="4"/><text x="670" y="170" text-anchor="middle" font-family="Karla" font-weight="800" font-size="14" fill="#123a5a">MAAC</text></g><g class="spot" data-k="municipio" tabindex="0" role="button" aria-label="Palacio Municipal, aprox. 9 minutos a pie"><circle class="c" cx="560" cy="380" r="11" fill="#123a5a" stroke="#fff" stroke-width="4"/><text x="560" y="360" text-anchor="middle" font-family="Karla" font-weight="800" font-size="14" fill="#123a5a">Palacio Municipal</text></g><g><rect x="320" y="282" width="120" height="36" rx="4" fill="#c8342c"/><text x="380" y="306" text-anchor="middle" font-family="Alfa Slab One" font-size="15" fill="#fff">HOSTAL</text><text x="380" y="338" text-anchor="middle" font-family="Courier Prime" font-weight="700" font-size="13" fill="#123a5a">Junín y Boyacá</text></g><g transform="translate(40 500)"><circle r="26" fill="#fffaf0" stroke="#123a5a" stroke-width="2"/><path d="M0 -20 L5 0 L0 20 L-5 0Z" fill="#c8342c"/><text y="-30" text-anchor="middle" font-family="Courier Prime" font-weight="700" font-size="12" fill="#123a5a">N</text></g></svg></div><div><div class="lista"><button type="button" data-k="malecon" aria-pressed="false">Malecón 2000<span>≈ 8 min</span></button><button type="button" data-k="seminario" aria-pressed="false">Parque Seminario<span>≈ 10 min</span></button><button type="button" data-k="penas" aria-pressed="false">Las Peñas y cerro Santa Ana<span>≈ 20 min</span></button><button type="button" data-k="puerto" aria-pressed="false">Puerto Santa Ana<span>≈ 22 min</span></button><button type="button" data-k="maac" aria-pressed="false">MAAC<span>≈ 15 min</span></button><button type="button" data-k="municipio" aria-pressed="false">Palacio Municipal<span>≈ 9 min</span></button></div><div class="ficha" id="ficha" aria-live="polite"></div>
+<p class="nota">Tiempos aproximados caminando a paso tranquilo. Croquis ilustrativo, no a escala. Lleva agua y bloqueador: en Guayaquil el sol pega fuerte.</p></div></div></div></section></main><footer class="ft"><div class="w"><div><b>Hostal Mar del Plata</b><br>Junín 718 y Boyacá, frente a La Española · Centro de Guayaquil<br>Parqueo privado</div><div>Reservas por DM <a href="https://www.instagram.com/hostalmardelplata/" target="_blank" rel="noopener">@hostalmardelplata</a><br>Teléfono <a href="tel:+59342307610">(04) 230 7610</a></div><div>Propuesta de diseño por Jaredbro0o</div></div></footer>
+<a class="dm-f" href="https://ig.me/m/hostalmardelplata" target="_blank" rel="noopener" aria-label="Escribir por mensaje directo de Instagram">✉</a>
+<script>
+(function(){
+  // Menú móvil: botón con [data-navbtn] alterna la clase nav-open en <body>
+  document.querySelectorAll('[data-navbtn]').forEach(function(b){
+    b.addEventListener('click',function(){var o=document.body.classList.toggle('nav-open');b.setAttribute('aria-expanded',o);});
+  });
+  document.querySelectorAll('[data-navlinks] a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('nav-open');});});
+  // Aparición al hacer scroll (opcional, cada sitio define .vis)
+  var rv=document.querySelectorAll('[data-in]');
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{threshold:.15});
+    rv.forEach(function(el){io.observe(el);});
+  } else rv.forEach(function(el){el.classList.add('vis');});
+  // Formularios -> mensaje de WhatsApp
+  document.querySelectorAll('form[data-wa]').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var err=f.querySelector('[data-err]'),ok=f.querySelector('[data-ok]'),falta=[],l=[f.dataset.intro||'Hola'];
+      f.querySelectorAll('[data-k]').forEach(function(el){
+        if((el.type==='radio'||el.type==='checkbox')&&!el.checked)return;
+        var v=el.value.trim();
+        if(el.required&&!v)falta.push(el.dataset.k.toLowerCase());
+        if(v)l.push(el.dataset.k+': '+v);
+      });
+      if(falta.length){if(err){err.textContent='Falta completar: '+falta.join(', ')+'.';err.style.display='block';}return;}
+      if(err)err.style.display='none';
+      window.sendWA(f.dataset.wa,l.join('\n'));
+      if(ok)ok.style.display='block';
+    });
+  });
+})();
+window.sendWA=function(w,txt){
+  if(w&&w.indexOf('http')===0){if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(function(){});window.open(w,'_blank','noopener');}
+  else if(w){window.open('https://wa.me/'+w+'?text='+encodeURIComponent(txt),'_blank','noopener');}
+};
+
+(function(){
+  var dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  function hm(x){var h=Math.floor(x),m=Math.round((x-h)*60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');}
+  var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Guayaquil'}));
+  var d=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+  document.querySelectorAll('[data-horario]').forEach(function(el){
+    var p=el.dataset.horario.split(','); // lun..dom
+    function rango(dd){var r=p[(dd+6)%7];if(!r||r==='-')return null;var a=r.split('-').map(Number);return a;}
+    var est=el.querySelector('.estado');if(!est)return;
+    var r=rango(d),ab=r&&h>=r[0]&&h<r[1],pr=rango((d+6)%7);
+    if(!ab&&pr&&pr[1]>24&&h<pr[1]-24){el.classList.add('abierto');est.textContent='Abierto ahora · cierra a las '+hm(pr[1]-24);return;}
+    el.classList.toggle('abierto',!!ab);
+    if(ab){est.textContent=(r[0]===0&&r[1]>=24)?'Abierto ahora · las 24 horas':'Abierto ahora · cierra a las '+hm(r[1]%24);return;}
+    if(r&&h<r[0]){est.textContent='Cerrado · abre hoy a las '+hm(r[0]);return;}
+    for(var i=1;i<8;i++){var dd=(d+i)%7,rr=rango(dd);if(rr){est.textContent='Cerrado · abre '+(i===1?'mañana':'el '+dias[dd])+' a las '+hm(rr[0]);return;}}
+  });
+})();
+var L=[["malecon", "Malecón 2000", 8, 620, 300, "El paseo junto al río Guayas: jardines, miradores, la Torre Morisca y la brisa de la tarde."], ["seminario", "Parque Seminario", 10, 470, 450, "El parque de las iguanas, frente a la Catedral. Ideal en la mañana."], ["penas", "Las Peñas y cerro Santa Ana", 20, 600, 70, "Casitas de colores y los escalones que suben hasta el faro, con la mejor vista de la ciudad."], ["puerto", "Puerto Santa Ana", 22, 690, 110, "Paseo moderno junto al río, al pie del cerro. Lindo al atardecer."], ["maac", "MAAC", 15, 670, 190, "Museo Antropológico y de Arte Contemporáneo, en el extremo norte del Malecón."], ["municipio", "Palacio Municipal", 9, 560, 380, "Arquitectura clásica en pleno centro, frente a la Plaza de la Administración."]],H=[380, 300];function camino(x,y){var mx=H[0]+(x-H[0])*.55;return 'M'+H[0]+' '+H[1]+' L'+mx+' '+H[1]+' L'+mx+' '+y+' L'+x+' '+y}
+function sel(k){var p=L.filter(function(l){return l[0]===k})[0];document.getElementById('linea').setAttribute('d',camino(p[3],p[4]));
+ document.querySelectorAll('.spot').forEach(function(s){s.classList.toggle('on',s.dataset.k===k)});document.querySelectorAll('.lista button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===k)});
+ var f=document.getElementById('ficha');if(f)f.innerHTML='<b>'+p[1]+'</b><p>'+p[5]+'</p><p style="margin-top:6px;font-family:Courier Prime;color:#d9952b">≈ '+p[2]+' min a pie desde el hostal</p>'}
+document.querySelectorAll('.spot').forEach(function(s){s.onclick=function(){sel(s.dataset.k)};s.onkeydown=function(e){if(e.key==='Enter'){sel(s.dataset.k)}}});
+document.querySelectorAll('.lista button').forEach(function(b){b.onclick=function(){sel(b.dataset.k)}});sel('malecon');</script>
+</body>
+</html>

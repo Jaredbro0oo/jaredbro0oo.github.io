@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VetZooaquarium · Peces, acuarios y veterinaria para mascotas no tradicionales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --abismo:#05283A;
+    --agua:#0C6A78;
+    --alga:#86C96E;
+    --pez:#FF8B3D;
+    --arena:#EADFC4;
+    --espuma:#E9F7F6;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{font-family:"Outfit",system-ui,sans-serif;color:var(--abismo);background:var(--arena);font-size:18px;line-height:1.6}
+  h1,h2,h3{font-family:"Young Serif",serif;font-weight:400;line-height:1.08}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--pez);outline-offset:3px}
+  .demo{background:#021a26;color:var(--espuma);font-size:14px;text-align:center;padding:8px 16px}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+
+  /* Hero: la pecera */
+  .pecera{position:relative;min-height:88vh;padding-bottom:190px;color:var(--espuma);overflow:hidden;
+    background:linear-gradient(180deg,#0f8090 0%,var(--agua) 25%,#08465a 65%,var(--abismo) 100%)}
+  .pecera nav{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+  .pecera nav b{font-family:"Young Serif";font-weight:400;font-size:24px}
+  .pecera nav a{text-decoration:none;border:1.5px solid #ffffff66;padding:9px 18px;border-radius:999px;font-size:16px}
+  .texto{position:relative;z-index:3;padding:9vh 0 0;max-width:620px}
+  .texto h1{font-size:clamp(44px,6.5vw,82px)}
+  .texto p{font-size:21px;margin:20px 0 30px;color:#cdeeed;max-width:40ch}
+  .btn{display:inline-block;background:var(--pez);color:#2a1300;font-weight:600;padding:15px 26px;border-radius:999px;text-decoration:none}
+  .btn:hover{background:#ffa263}
+
+  .fondo{position:absolute;left:0;bottom:0;width:100%;height:150px;z-index:2;display:block}
+  .pez{position:absolute;z-index:1}
+  .p1{top:26%;width:110px;animation:nada 26s linear infinite}
+  .p2{top:52%;width:70px;animation:nada 34s linear infinite -12s}
+  .p3{top:40%;width:46px;animation:nada 21s linear infinite -6s;opacity:.8}
+  @keyframes nada{from{left:-140px}to{left:110%}}
+  .burbuja{position:absolute;bottom:-20px;border:2px solid #ffffff70;border-radius:50%;animation:sube linear infinite}
+  @keyframes sube{to{transform:translateY(-95vh);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.pez,.burbuja{animation:none}.p1{left:62%}.p2{left:78%}.p3{left:70%}.burbuja{display:none}}
+
+  section{padding:76px 0}
+  .tres{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .tres h2{grid-column:1/-1;font-size:clamp(34px,4.6vw,56px);max-width:18ch}
+  .serv h3{font-size:27px;margin:14px 0 8px}
+  .serv p{color:#2c4a57}
+  .serv .ico{width:64px;height:64px}
+
+  .exoticos{background:var(--abismo);color:var(--espuma)}
+  .exoticos .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .exoticos h2{font-size:clamp(34px,4.6vw,56px)}
+  .exoticos p{color:#bfe0e2;margin-top:16px}
+  .especies{display:flex;flex-wrap:wrap;gap:12px}
+  .especies span{border:1.5px solid var(--alga);color:var(--alga);padding:10px 18px;border-radius:999px}
+
+  .contacto{text-align:center}
+  .contacto h2{font-size:clamp(34px,4.6vw,56px);max-width:20ch;margin:0 auto}
+  .contacto p{margin:16px auto 28px;max-width:46ch;color:#2c4a57}
+  footer{padding:26px 0 40px;text-align:center;font-size:15px;color:#4d6670}
+
+  @media (max-width:800px){
+    .tres,.exoticos .wrap{grid-template-columns:1fr}
+    .pecera{min-height:auto;padding-bottom:180px}
+  }
+</style>
+</head>
+<body>
+<div class="demo" role="note">Página de muestra · Propuesta de diseño para VetZooaquarium, hecha por Jaredbro0o. No es la página oficial.</div>
+
+<header class="pecera">
+  <svg class="pez p1" viewBox="0 0 120 60" aria-hidden="true"><path d="M10 30c20-26 60-26 80 0-20 26-60 26-80 0Z" fill="#FF8B3D"/><path d="M90 30l26-18v36Z" fill="#FF8B3D"/><path d="M40 12c6 10 6 26 0 36" stroke="#fff" stroke-width="5" fill="none"/><circle cx="26" cy="27" r="4" fill="#05283A"/></svg>
+  <svg class="pez p2" viewBox="0 0 120 60" aria-hidden="true"><path d="M10 30c20-26 60-26 80 0-20 26-60 26-80 0Z" fill="#F6D04D"/><path d="M90 30l26-18v36Z" fill="#F6D04D"/><circle cx="26" cy="27" r="4" fill="#05283A"/></svg>
+  <svg class="pez p3" viewBox="0 0 120 60" aria-hidden="true"><path d="M10 30c20-26 60-26 80 0-20 26-60 26-80 0Z" fill="#7FD6E0"/><path d="M90 30l26-18v36Z" fill="#7FD6E0"/><circle cx="26" cy="27" r="4" fill="#05283A"/></svg>
+  <div id="burbujas" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <nav><b>VetZooaquarium</b><a href="#contacto">Escríbenos</a></nav>
+    <div class="texto">
+      <h1>Todo para tu acuario, y un veterinario que sí conoce a tu tortuga.</h1>
+      <p>Peces ornamentales, peceras y accesorios, más consulta veterinaria para mascotas no tradicionales en Guayaquil.</p>
+      <a class="btn" href="https://wa.me/593985708423?text=Hola%2C%20quisiera%20informaci%C3%B3n" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+  </div>
+
+  <svg class="fondo" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M120 150C110 90 140 60 125 10M150 150c5-50-20-70-5-120M980 150c-10-60 25-80 10-135M1010 150c10-40-15-60 0-100" stroke="#86C96E" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M0 110 Q150 80 300 105 T600 100 T900 108 T1200 95 V150 H0Z" fill="#EADFC4"/>
+    <circle cx="420" cy="118" r="9" fill="#cdbf9e"/><circle cx="445" cy="124" r="6" fill="#bfb08e"/><circle cx="760" cy="120" r="10" fill="#cdbf9e"/>
+  </svg>
+</header>
+
+<section>
+  <div class="wrap tres">
+    <h2>Lo que encuentras con nosotros</h2>
+    <article class="serv">
+      <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="52" height="38" rx="6" fill="#0C6A78"/><path d="M6 26h52" stroke="#E9F7F6" stroke-width="3"/><path d="M22 40c6-8 14-8 20 0-6 8-14 8-20 0Z" fill="#FF8B3D"/></svg>
+      <h3>Peces y peceras</h3>
+      <p>Peces ornamentales, peceras y todos los accesorios para montar o mejorar tu acuario, con productos nacionales e importados.</p>
+    </article>
+    <article class="serv">
+      <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="36" rx="22" ry="15" fill="#86C96E"/><path d="M20 30h24M18 38h28M32 22v28" stroke="#05283A" stroke-width="2.5"/><circle cx="56" cy="32" r="6" fill="#86C96E"/></svg>
+      <h3>Consultorio veterinario</h3>
+      <p>Atención para mascotas no tradicionales, esas que no cualquier veterinaria sabe tratar.</p>
+    </article>
+    <article class="serv">
+      <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10c12 10 18 22 0 44-18-22-12-34 0-44Z" fill="#FF8B3D"/><path d="M32 18v30" stroke="#05283A" stroke-width="2.5"/></svg>
+      <h3>Asesoría en nutrición</h3>
+      <p>Te ayudamos a elegir qué y cuánto darle de comer según la especie, para que viva más y mejor.</p>
+    </article>
+  </div>
+</section>
+
+<section class="exoticos">
+  <div class="wrap">
+    <div>
+      <h2>¿Tu mascota no ladra ni maúlla?</h2>
+      <p>Tortugas, aves, peces y otras especies necesitan cuidados distintos. Cuéntanos qué tienes en casa y te orientamos antes de que algo se complique.</p>
+    </div>
+    <div class="especies" aria-label="Especies que atendemos">
+      <span>Peces</span><span>Tortugas</span><span>Aves</span><span>Otras especies: pregúntanos</span>
+    </div>
+  </div>
+</section>
+
+<section class="contacto" id="contacto">
+  <div class="wrap">
+    <h2>Pregunta por tu pez, tu pecera o tu mascota.</h2>
+    <p>Respondemos por WhatsApp. Si nos mandas una foto, mejor.</p>
+    <a class="btn" href="https://wa.me/593985708423?text=Hola%2C%20quisiera%20informaci%C3%B3n" target="_blank" rel="noopener">Escribir al 098 570 8423</a>
+  </div>
+</section>
+<footer>VetZooaquarium · Guayaquil, Ecuador · Propuesta de diseño por Jaredbro0o</footer>
+
+<script>
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const c=document.getElementById('burbujas');
+    for(let i=0;i<14;i++){
+      const b=document.createElement('span'); const s=6+Math.random()*16;
+      b.className='burbuja'; b.style.width=b.style.height=s+'px';
+      b.style.left=(Math.random()*100)+'%';
+      b.style.animationDuration=(8+Math.random()*10)+'s';
+      b.style.animationDelay=(-Math.random()*15)+'s';
+      c.appendChild(b);
+    }
+  }
+</script>
+</body>
+</html>
