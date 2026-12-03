@@ -1098,6 +1098,63 @@ section[id], main[id] { scroll-margin-top: calc(var(--header-alto) + 12px); }
     .item-img { width: 92px; height: 92px; }
 }
 
+
+/* ---------- SECCIONES: MUJER, HOMBRE, NIÑOS Y FÚTBOL ---------- */
+.secciones-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.seccion-tile {
+    position: relative; display: block; aspect-ratio: 3 / 4; border-radius: var(--r-caja); overflow: hidden;
+    background: var(--superficie); isolation: isolate;
+}
+.seccion-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.seccion-tile::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.78) 100%); }
+.seccion-tile:hover img { transform: scale(1.05); }
+.seccion-tile-txt { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 20px 20px; color: #fff; display: flex; flex-direction: column; gap: 2px; }
+.seccion-tile-nombre { font-stretch: 125%; font-weight: 900; font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.05; letter-spacing: -.01em; }
+.seccion-tile-cuenta { font-size: .9rem; font-weight: 600; opacity: .85; }
+.seccion-tile:focus-visible { outline-offset: 4px; }
+.seccion-secciones { padding-bottom: 0; }
+
+.segmento {
+    display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin-bottom: 18px;
+    background: var(--fondo); border: 2px solid var(--linea); border-radius: 999px;
+}
+.segmento-btn {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 18px; border-radius: 999px;
+    font-weight: 700; font-size: .95rem; color: var(--texto-suave); transition: background-color .2s, color .2s;
+}
+.segmento-btn span { font-size: .78rem; font-weight: 700; opacity: .7; }
+.segmento-btn:hover { color: var(--texto); }
+.segmento-btn[aria-pressed="true"] { background: var(--rojo); color: var(--blanco); }
+.segmento-btn[aria-pressed="true"] span { opacity: .85; }
+
+.tarjeta-para {
+    display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; vertical-align: 1px;
+    font-size: .7rem; font-weight: 700; color: var(--rojo); background: color-mix(in srgb, var(--rojo) 10%, transparent);
+}
+:root[data-theme="dark"] .tarjeta-para { color: #ff5c5c; background: rgba(255, 92, 92, .14); }
+.precio-consultar { font-size: .92rem; font-weight: 800; }
+
+.futbol-tipos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px; }
+.futbol-tipo { display: flex; flex-direction: column; gap: 2px; padding: 16px 18px; border-radius: var(--r-tarjeta); background: var(--superficie); border-left: 4px solid var(--rojo); }
+.futbol-tipo strong { font-stretch: 112%; font-weight: 800; font-size: 1.1rem; }
+.futbol-tipo span { color: var(--texto-suave); font-size: .95rem; }
+.seccion-futbol .aviso-pedido { margin-top: 28px; }
+
+/* Ventana del zapato: modelos con precio a consultar y de niños */
+.modal.sin-precio #m-agregar, .modal.sin-precio .m-caja { display: none; }
+.modal.sin-precio .m-acciones { grid-template-columns: 1fr; }
+.modal.es-ninos .m-guia { display: none; }
+
+@media (max-width: 900px) {
+    .secciones-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .seccion-tile { aspect-ratio: 4 / 5; }
+}
+@media (max-width: 560px) {
+    .segmento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-radius: 16px; width: 100%; }
+    .segmento-btn { justify-content: center; padding: 0 6px; font-size: .9rem; border-radius: 12px; }
+    .segmento-btn span { display: none; }
+    .futbol-tipos { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body data-pagina="inicio">
@@ -1113,7 +1170,7 @@ section[id], main[id] { scroll-margin-top: calc(var(--header-alto) + 12px); }
             <div class="wrap portada-grid">
                 <h1 class="portada-logo" id="portada-logo">PRIME JS, pasión en cada paso</h1>
                 <div class="portada-texto">
-                    <p class="portada-sub">Zapatillas Nike, Jordan, Adidas, New Balance, Vans y Converse en tallas 36 a 41. Eliges tu par, lo pides por WhatsApp y te lo llevamos.</p>
+                    <p class="portada-sub">Zapatillas Nike, Jordan, Adidas, New Balance, Vans y Converse para mujer, hombre y niños, y pupos y pupillos para la cancha. Eliges tu par, lo pides por WhatsApp y te lo llevamos.</p>
                     <div class="portada-acciones">
                         <a class="btn btn-rojo" href="#catalogo">Ver catálogo</a>
                         <a class="btn btn-borde" href="#pedido-especial">Pedir un modelo</a>
@@ -1132,6 +1189,17 @@ section[id], main[id] { scroll-margin-top: calc(var(--header-alto) + 12px); }
                 <li><i class="fa-solid fa-arrow-right-arrow-left"></i><span><span data-config="dias"></span> para cambios</span></li>
                 <li><i class="fa-solid fa-magnifying-glass"></i><span>Te conseguimos el modelo que buscas</span></li>
             </ul>
+        </section>
+
+        <!-- COMPRA POR SECCIÓN -->
+        <section class="seccion seccion-secciones" id="secciones">
+            <div class="wrap">
+                <div class="seccion-cabeza">
+                    <h2 class="seccion-titulo">Compra por sección</h2>
+                    <p class="seccion-nota">Zapatillas para toda la familia y pupos para la cancha.</p>
+                </div>
+                <div class="secciones-grid" id="secciones-grid"></div>
+            </div>
         </section>
 
         <!-- MARCAS -->
@@ -1180,6 +1248,7 @@ section[id], main[id] { scroll-margin-top: calc(var(--header-alto) + 12px); }
                     <h2 class="seccion-titulo">Catálogo completo</h2>
                     <p class="seccion-nota" id="catalogo-cuenta"></p>
                 </div>
+                <div class="segmento" id="catalogo-para" role="group" aria-label="Ver zapatos para"></div>
                 <div class="barra">
                     <div class="chips" id="catalogo-chips" role="group" aria-label="Filtrar por marca"></div>
                     <label class="orden">
@@ -1200,6 +1269,40 @@ section[id], main[id] { scroll-margin-top: calc(var(--header-alto) + 12px); }
                     <span>
                         <strong>¿No ves el zapato que buscas?</strong>
                         Cuéntanos cuál quieres y te lo conseguimos.
+                    </span>
+                    <span class="aviso-pedido-flecha"><i class="fa-solid fa-arrow-down"></i></span>
+                </a>
+            </div>
+        </section>
+
+        <!-- PUPOS Y PUPILLOS -->
+        <section class="seccion seccion-futbol" id="pupos">
+            <div class="wrap">
+                <div class="seccion-cabeza">
+                    <h2 class="seccion-titulo">Pupos y pupillos</h2>
+                    <p class="seccion-nota">Para jugar en cualquier cancha. Precio y tallas por WhatsApp.</p>
+                </div>
+                <div class="futbol-tipos">
+                    <div class="futbol-tipo">
+                        <strong>Pupos</strong>
+                        <span>Con taches, para cancha de césped natural.</span>
+                    </div>
+                    <div class="futbol-tipo">
+                        <strong>Pupillos</strong>
+                        <span>Suela con tachitos de goma o plana, para cancha sintética e indoor.</span>
+                    </div>
+                </div>
+                <div class="barra">
+                    <div class="chips" id="pupos-chips" role="group" aria-label="Filtrar pupos y pupillos"></div>
+                </div>
+                <div class="grid-compacta" id="pupos-grid"></div>
+                <div class="ver-mas-caja">
+                    <button type="button" class="btn btn-borde" id="pupos-mas" hidden>Ver más modelos</button>
+                </div>
+                <a class="aviso-pedido" href="?tipo=pupos#pedido-especial">
+                    <span>
+                        <strong>¿Buscas otro modelo o una talla de niño?</strong>
+                        Dinos cuál y te lo conseguimos.
                     </span>
                     <span class="aviso-pedido-flecha"><i class="fa-solid fa-arrow-down"></i></span>
                 </a>
@@ -1227,6 +1330,26 @@ section[id], main[id] { scroll-margin-top: calc(var(--header-alto) + 12px); }
                     </div>
                     <div class="campo-fila">
                         <div class="campo">
+                            <label for="fp-para">¿Para quién?</label>
+                            <select id="fp-para" name="para">
+                                <option value="">Elige</option>
+                                <option>Mujer</option>
+                                <option>Hombre</option>
+                                <option>Niña</option>
+                                <option>Niño</option>
+                            </select>
+                        </div>
+                        <div class="campo">
+                            <label for="fp-tipo">Tipo</label>
+                            <select id="fp-tipo" name="tipo">
+                                <option>Zapatillas</option>
+                                <option>Pupos (césped)</option>
+                                <option>Pupillos (sintética o indoor)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="campo-fila">
+                        <div class="campo">
                             <label for="fp-marca">Marca</label>
                             <select id="fp-marca" name="marca">
                                 <option value="">Cualquier marca</option>
@@ -1244,9 +1367,15 @@ section[id], main[id] { scroll-margin-top: calc(var(--header-alto) + 12px); }
                             <label for="fp-talla">Talla</label>
                             <select id="fp-talla" name="talla" required>
                                 <option value="">Elige</option>
+                                <optgroup label="Niños">
+                                <option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option>
+                                <option>28</option><option>29</option><option>30</option><option>31</option><option>32</option><option>33</option>
+                                </optgroup>
+                                <optgroup label="Adultos">
                                 <option>34</option><option>35</option><option>36</option><option>37</option>
                                 <option>38</option><option>39</option><option>40</option><option>41</option>
                                 <option>42</option><option>43</option><option>44</option><option>45</option>
+                                </optgroup>
                             </select>
                         </div>
                     </div>
@@ -1490,7 +1619,8 @@ const MARCAS_EXTRA = [
     { id: "puma",        nombre: "Puma" },
     { id: "reebok",      nombre: "Reebok" },
     { id: "boss",        nombre: "BOSS" },
-    { id: "underarmour", nombre: "Under Armour" }
+    { id: "underarmour", nombre: "Under Armour" },
+    { id: "varias",      nombre: "Varias marcas" }   // modelos sin marca a la vista (niños, pupillos…)
 ];
 
 const TODAS = [36, 37, 38, 39, 40, 41];
@@ -1960,6 +2090,137 @@ const PRODUCTOS = [
 ];
 
 /* =========================================================
+   SECCIONES: MUJER, HOMBRE, NIÑOS Y FÚTBOL
+   ---------------------------------------------------------
+   - para: "mujer" | "hombre" | "unisex" (sale en Mujer y en Hombre)
+           "nina" | "nino" | "ninos" (sale en Niños)
+     Si un zapato no dice "para", es unisex. Las listas de abajo
+     marcan los que son solo de mujer o solo de hombre.
+   - tipo: "pupo"    -> pupos (taches) para cancha de césped
+           "pupillo" -> pupillos para cancha sintética o indoor
+     Los de fútbol salen en su propia sección, no en el catálogo.
+   - precio: null    -> sale "Consultar precio" y se pide por
+                        WhatsApp. Cuando tengan precio, se pone aquí.
+   ========================================================= */
+const TALLAS_NINOS = [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35];
+
+const SOLO_MUJER = [
+    "nike-v2k-run", "nike-air-zoom-pegasus-blanco-y-lila", "nike-free-metcon-blanco-y-celeste",
+    "nike-air-force-1-pastel", "nike-air-jordan-1-high-rosa", "adidas-samba-rosa-con-verde",
+    "adidas-stan-smith-rosa", "newbalance-x-90-rosa-y-gris", "newbalance-574-lila",
+    "newbalance-retro-running-blanco-y-rosa", "newbalance-990-gris-y-morado", "vans-old-skool-rosa",
+    "converse-chuck-70-hi-negro-con-corazon"
+];
+const SOLO_HOMBRE = [
+    "nike-air-monarch-iv", "nike-m2k-tekno", "nike-training-negro-total", "nike-air-max-running",
+    "nike-running-negro-y-blanco", "nike-zoom-negro-y-blanco", "nike-lunar-roam-negro-y-crema",
+    "adidas-max-run-negro", "adidas-running-negro-y-rojo", "adidas-running-negro-y-turquesa",
+    "newbalance-fresh-foam-negro", "newbalance-fresh-foam-negro-y-naranja", "reebok-running-negro",
+    "puma-180-negro", "boss-runner-negro", "underarmour-camuflaje", "on-cloud-trail-negro-y-gris"
+];
+PRODUCTOS.forEach(p => {
+    if (!p.para) p.para = SOLO_MUJER.includes(p.id) ? "mujer" : SOLO_HOMBRE.includes(p.id) ? "hombre" : "unisex";
+});
+
+PRODUCTOS.push(
+    /* ---------------- MÁS PARA MUJER ---------------- */
+    { id: "nike-air-max-90-rosa", marca: "nike", nombre: "Air Max 90 rosa", precio: 75, tallas: TODAS, para: "mujer", nuevo: true,
+      colores: [
+        { nombre: "Rosa y blanco", fotos: [U("1603036050823-498a09efbe1b")] },
+        { nombre: "Blanco, rosa y azul", fotos: [U("1584432383613-82c341c2b84d")] }
+      ],
+      desc: "El Air Max 90 en tonos rosa, con la cámara de aire a la vista. Cómodo para todo el día." },
+    { id: "nike-running-negro-y-rosa", marca: "nike", nombre: "Running negro y rosa", precio: 65, tallas: TODAS, para: "mujer",
+      img: U("1603036051295-debb6ea4fcd9"),
+      desc: "Zapatilla ligera para caminar, correr o ir al gym, en negro con detalles rosa." },
+    { id: "nike-running-blanco-y-morado", marca: "nike", nombre: "Running blanco y morado", precio: 65, tallas: TODAS, para: "mujer",
+      img: U("1584432383664-1b4b84483eb9"),
+      desc: "Blanca con detalles morados, suave y liviana. Va con todo." },
+    { id: "converse-chuck-taylor-hi-rosa", marca: "converse", nombre: "Chuck Taylor Hi rosa", precio: 60, tallas: TODAS, para: "mujer",
+      img: U("1644387026226-b34e6bc0a891"), fotos: [U("1645740369993-c266df18eec1")],
+      desc: "La bota de lona clásica en rosa. Combina con jean, falda o short." },
+    { id: "tommy-clasico-blanco", marca: "tommy", nombre: "Clásico blanco", precio: 75, tallas: TODAS, para: "mujer",
+      img: U("1689357642277-65228ee23680"),
+      desc: "Zapatilla blanca con la bandera de Tommy Hilfiger al costado. Elegante y fácil de combinar." },
+    { id: "varias-retro-rosa", marca: "varias", nombre: "Retro rosa", precio: 60, tallas: TODAS, para: "mujer",
+      colores: [
+        { nombre: "Rosa", fotos: [U("1744812441866-80ff6acfebdf"), U("1744812441887-8084826a2b04")] },
+        { nombre: "Fucsia", fotos: [U("1744812441747-12b5ac61d9f6")] }
+      ],
+      desc: "Estilo retro de gamuza con suela clara. Tu mamá te confirma la marca disponible al pedir." },
+    { id: "converse-chuck-taylor-low-rojo", marca: "converse", nombre: "Chuck Taylor Low rojo", precio: 60, tallas: TODAS,
+      img: U("1650320079970-b4ee8f0dae33"),
+      desc: "Lona roja de caña baja, cómoda para todos los días." },
+
+    /* ---------------- NIÑOS Y NIÑAS (tallas 22 a 35, precio a consultar) ---------------- */
+    { id: "ninos-velcro-turquesa", marca: "varias", nombre: "Velcro turquesa con brillos", precio: null, tallas: TALLAS_NINOS, para: "nina",
+      img: U("1678192568478-9488ee55def6"), fotos: [U("1678192569393-c7aff066e5bd")],
+      desc: "Con velcro para ponérselos sin ayuda y brillos que les encantan." },
+    { id: "ninos-rosa-brillos", marca: "varias", nombre: "Rosa con cordones", precio: null, tallas: TALLAS_NINOS, para: "nina",
+      img: U("1742390671609-9811019fe538"),
+      desc: "Zapatilla rosa para el colegio o para salir." },
+    { id: "ninos-blanco-y-rosa", marca: "varias", nombre: "Blanco y rosa", precio: null, tallas: TALLAS_NINOS, para: "nina",
+      img: U("1766129486324-2d8894484750"),
+      desc: "Blanca con detalles rosa, liviana y fácil de limpiar." },
+    { id: "ninos-celeste-y-rosa", marca: "varias", nombre: "Celeste y rosa", precio: null, tallas: TALLAS_NINOS, para: "nina",
+      img: U("1624958797025-b119e2fa2b53"),
+      desc: "Colores alegres y suela suave para jugar todo el día." },
+    { id: "ninos-negro-y-blanco", marca: "varias", nombre: "Negro y blanco", precio: null, tallas: TALLAS_NINOS, para: "nino",
+      img: U("1636130748629-655be0c60041"),
+      desc: "Clásica negra con blanco, resistente para el colegio y el recreo." },
+    { id: "ninos-beige-y-celeste", marca: "varias", nombre: "Beige y celeste", precio: null, tallas: TALLAS_NINOS, para: "nino",
+      img: U("1742390671657-c8738e123962"),
+      desc: "Combinación beige con celeste, cómoda para salir." },
+    { id: "ninos-slip-on-estrellas", marca: "varias", nombre: "Slip-on azul con estrellas", precio: null, tallas: TALLAS_NINOS, para: "nino",
+      img: U("1764155161021-bab07b550c01"),
+      desc: "Sin cordones: se los ponen solitos." },
+    { id: "ninos-lona-negra-estrellas", marca: "varias", nombre: "Lona negra con estrellas", precio: null, tallas: TALLAS_NINOS, para: "ninos",
+      img: U("1790437794529-a844673b579a"),
+      desc: "Lona negra con estrellas, para niño o niña." },
+    { id: "nike-ninos-blanco-y-rojo", marca: "nike", nombre: "Niños blanco y rojo", precio: null, tallas: TALLAS_NINOS, para: "ninos",
+      img: U("1584564515943-b54cbb61836b"),
+      desc: "Blanca con detalles rojos, para los más pequeños de la casa." },
+
+    /* ---------------- PUPOS (cancha de césped, precio a consultar) ---------------- */
+    { id: "pupos-nike-negro-y-azul", marca: "nike", nombre: "Pupos negro y azul", precio: null, tallas: TODAS, tipo: "pupo",
+      img: U("1768696082282-df2812a4f7d8"), fotos: [U("1768696082140-e042cf8223e7"), U("1768696082264-44f14594ca2c")],
+      desc: "Pupos con taches para cancha de césped. Ajuste firme y buen agarre." },
+    { id: "pupos-nike-blanco-y-rojo", marca: "nike", nombre: "Pupos blanco y rojo", precio: null, tallas: TODAS, tipo: "pupo",
+      img: U("1620650663852-9ff13eb84d8f"),
+      desc: "Pupos blancos con rojo para cancha de césped." },
+    { id: "pupos-nike-amarillo", marca: "nike", nombre: "Pupos amarillo", precio: null, tallas: TODAS, tipo: "pupo",
+      img: U("1664754978480-82ac6ab992c1"),
+      desc: "Pupos livianos en amarillo, para jugadores rápidos." },
+    { id: "pupos-nike-celeste", marca: "nike", nombre: "Pupos celeste", precio: null, tallas: TODAS, tipo: "pupo",
+      img: U("1600679472829-3044539ce8ed"),
+      desc: "Pupos celestes para cancha de césped." },
+    { id: "pupos-adidas-negro", marca: "adidas", nombre: "Pupos negro", precio: null, tallas: TODAS, tipo: "pupo",
+      img: U("1511886929837-354d827aae26"),
+      desc: "Pupos negros con las tres franjas, para cancha de césped." },
+    { id: "pupos-adidas-naranja", marca: "adidas", nombre: "Pupos naranja", precio: null, tallas: TODAS, tipo: "pupo",
+      img: U("1529900748604-07564a03e7a6"),
+      desc: "Pupos naranja que se ven desde lejos en la cancha." },
+    { id: "pupos-newbalance-azul", marca: "newbalance", nombre: "Pupos azul", precio: null, tallas: TODAS, tipo: "pupo",
+      img: U("1511167814253-23b850fcd859"), fotos: [U("1511426463457-0571e247d816")],
+      desc: "Pupos azules para cancha de césped." },
+
+    /* ---------------- PUPILLOS (cancha sintética o indoor, precio a consultar) ---------------- */
+    { id: "pupillo-dorado-y-negro", marca: "varias", nombre: "Pupillo dorado y negro", precio: null, tallas: TODAS, tipo: "pupillo",
+      img: U("1673229745029-a76cc0030e86"), fotos: [U("1673229745042-36d3e41445e5"), U("1673232289425-89e382a9e6c7"), U("1673229745018-144e48abad35")],
+      desc: "Pupillo de suela plana para indoor y cancha sintética." },
+    { id: "pupillo-azul-y-amarillo", marca: "varias", nombre: "Pupillo azul y amarillo", precio: null, tallas: TODAS, tipo: "pupillo",
+      img: U("1609250291996-fdebe6020a8f"),
+      desc: "Pupillo para indoor con suela de goma que no raya la cancha." },
+    { id: "pupillo-verde-neon", marca: "varias", nombre: "Pupillo verde neón", precio: null, tallas: TODAS, tipo: "pupillo",
+      img: U("1696889645027-9b8e5efc1914"),
+      desc: "Pupillo verde neón para cancha sintética." },
+    { id: "pupillo-nike-gris", marca: "nike", nombre: "Pupillo gris", precio: null, tallas: TODAS, tipo: "pupillo",
+      img: U("1697916496926-6d80cae8a741"),
+      desc: "Pupillo con tachitos de goma para cancha sintética." }
+);
+
+
+/* =========================================================
    PRIME SHOES STORE — LÓGICA DEL SITIO
    Los datos (productos, WhatsApp, redes) están en productos.js
    ========================================================= */
@@ -1979,7 +2240,20 @@ const PRODUCTOS = [
     const MARCAS_TODAS = MARCAS.concat(EXTRA);
     const marcaPorId = Object.fromEntries(MARCAS_TODAS.map(m => [m.id, m]));
     const esDestacada = p => !marcaPorId[p.marca].pagina;
-    const DESTACADOS = PRODUCTOS.filter(esDestacada);
+    /* Secciones: fútbol (pupos y pupillos) va aparte; niños sale en su sección */
+    const esFutbol = p => !!p.tipo;
+    const esNinos = p => p.para === 'nina' || p.para === 'nino' || p.para === 'ninos';
+    const ZAPATILLAS = PRODUCTOS.filter(p => !esFutbol(p));
+    const FUTBOL = PRODUCTOS.filter(esFutbol);
+    const PARA = {
+        todos:  { nombre: 'Todos',  prueba: () => true },
+        mujer:  { nombre: 'Mujer',  prueba: p => p.para === 'mujer' || p.para === 'unisex', frase: 'para mujer' },
+        hombre: { nombre: 'Hombre', prueba: p => p.para === 'hombre' || p.para === 'unisex', frase: 'para hombre' },
+        ninos:  { nombre: 'Niños',  prueba: esNinos, frase: 'para niños y niñas' }
+    };
+    const etiquetaPara = p => p.tipo === 'pupo' ? 'Pupos' : p.tipo === 'pupillo' ? 'Pupillos'
+        : ({ mujer: 'Mujer', hombre: 'Hombre', nina: 'Niña', nino: 'Niño', ninos: 'Niños' })[p.para] || '';
+    const DESTACADOS = PRODUCTOS.filter(p => esDestacada(p) && !esFutbol(p) && !esNinos(p) && p.marca !== 'varias');
 
     /* Cada zapato queda con una lista de colores y cada color con sus fotos.
        Una foto es { img, foco?, entera?, estudio? } (o solo la ruta, como texto). */
@@ -2004,6 +2278,8 @@ const PRODUCTOS = [
     };
 
     const dinero = n => '$' + (Number.isInteger(n) ? n : Number(n).toFixed(2));
+    const sinPrecio = p => p.precio == null;
+    const precioTexto = p => sinPrecio(p) ? 'Consultar precio' : dinero(p.precio);
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const sinTildes = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
     /* Versión de un solo archivo (para enviar por WhatsApp): las imágenes vienen
@@ -2162,12 +2438,14 @@ const PRODUCTOS = [
     function pintarEncabezado() {
         const enlaces = [
             ['Inicio', pagina === 'inicio' ? '#inicio' : 'index.html'],
-            ['Marcas', `${INICIO}#marcas`],
-            ['Destacados', `${INICIO}#destacados`],
+            ['Mujer', `${INICIO}#mujer`, 'mujer'],
+            ['Hombre', `${INICIO}#hombre`, 'hombre'],
+            ['Niños', `${INICIO}#ninos`, 'ninos'],
+            ['Pupos', `${INICIO}#pupos`],
             ['Catálogo', `${INICIO}#catalogo`],
+            ['Marcas', `${INICIO}#marcas`],
             ['Pedido especial', `${INICIO}#pedido-especial`],
-            ['Pagos y cambios', `${INICIO}#pagos`],
-            ['Tallas', `${INICIO}#tallas`]
+            ['Pagos', `${INICIO}#pagos`]
         ];
         $('#header').innerHTML = `
             <div class="wrap header-in">
@@ -2175,7 +2453,7 @@ const PRODUCTOS = [
                     ${logoPJS('h', false)}
                 </a>
                 <nav class="nav" id="nav" aria-label="Principal">
-                    ${enlaces.map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}
+                    ${enlaces.map(([t, h, para]) => `<a href="${h}"${para && pagina === 'inicio' ? ` data-ir-para="${para}"` : ''}>${t}</a>`).join('')}
                 </nav>
                 <div class="herramientas">
                     <button class="icono-btn" type="button" data-accion="buscar" aria-label="Buscar zapatos">
@@ -2204,11 +2482,15 @@ const PRODUCTOS = [
                         <a class="footer-logo" href="${pagina === 'inicio' ? '#inicio' : 'index.html'}" aria-label="${esc(CONFIG.tienda)}">
                             ${logoPJS('f', true)}
                         </a>
-                        <p class="footer-lema">Zapatos deportivos réplica 1.1 en tallas ${CONFIG.tallasTienda[0]} a ${CONFIG.tallasTienda[CONFIG.tallasTienda.length - 1]}.</p>
+                        <p class="footer-lema">Zapatos deportivos réplica 1.1 para mujer, hombre y niños, y pupos y pupillos para fútbol.</p>
                     </div>
                     <div>
                         <h3>Tienda</h3>
                         <ul class="footer-lista">
+                            <li><a href="${INICIO}#mujer"${pagina === 'inicio' ? ' data-ir-para="mujer"' : ''}>Mujer</a></li>
+                            <li><a href="${INICIO}#hombre"${pagina === 'inicio' ? ' data-ir-para="hombre"' : ''}>Hombre</a></li>
+                            <li><a href="${INICIO}#ninos"${pagina === 'inicio' ? ' data-ir-para="ninos"' : ''}>Niños y niñas</a></li>
+                            <li><a href="${INICIO}#pupos">Pupos y pupillos</a></li>
                             <li><a href="${INICIO}#populares">Más populares</a></li>
                             <li><a href="${INICIO}#catalogo">Catálogo completo</a></li>
                             <li><a href="${INICIO}#pedido-especial">Pedido especial</a></li>
@@ -2266,6 +2548,7 @@ const PRODUCTOS = [
 
     /* ---------- 4. TARJETAS Y LISTAS ---------- */
     function precioHTML(p) {
+        if (sinPrecio(p)) return '<span class="precio-consultar">Consultar precio</span>';
         return dinero(p.precio) + (p.precioAntes ? ` <s>${dinero(p.precioAntes)}</s>` : '');
     }
     function etiquetaHTML(p) {
@@ -2286,14 +2569,14 @@ const PRODUCTOS = [
         const nCol = p.colores.length;
         return `
             <button type="button" class="tarjeta tarjeta-${tipo}${p.estudio ? ' es-estudio' : ''}" data-producto="${p.id}"
-                aria-label="${esc(m.nombre + ' ' + p.nombre)}, ${dinero(p.precio)}${nCol > 1 ? `, ${nCol} colores` : ''}. Ver detalles">
+                aria-label="${esc(m.nombre + ' ' + p.nombre)}, ${precioTexto(p)}${nCol > 1 ? `, ${nCol} colores` : ''}. Ver detalles">
                 <span class="tarjeta-img">
                     ${etiquetaHTML(p)}
                     <img src="${foto(p, tipo === 'grande' ? 'grande' : 'tarjeta')}" alt="" loading="lazy" decoding="async" data-nombre="${esc(p.nombre)}">
                     ${tipo === 'grande' ? '<span class="ver-detalles">Ver detalles</span>' : ''}
                 </span>
                 <span class="tarjeta-info">
-                    <span class="tarjeta-marca">${esc(m.nombre)}</span>
+                    <span class="tarjeta-marca">${esc(m.nombre)}${etiquetaPara(p) ? `<span class="tarjeta-para">${etiquetaPara(p)}</span>` : ''}</span>
                     <span class="tarjeta-nombre">${esc(p.nombre)}</span>
                     ${nCol > 1 ? `<span class="tarjeta-colores-fila">${coloresTarjeta(p)}<span class="tarjeta-colores-txt">${nCol} colores</span></span>` : ''}
                     <span class="precio">${precioHTML(p)}</span>
@@ -2302,8 +2585,9 @@ const PRODUCTOS = [
     }
     function ordenar(lista, modo) {
         const copia = lista.slice();
-        if (modo === 'precio-asc') copia.sort((a, b) => a.precio - b.precio);
-        else if (modo === 'precio-desc') copia.sort((a, b) => b.precio - a.precio);
+        const v = (p, sinValor) => sinPrecio(p) ? sinValor : p.precio;
+        if (modo === 'precio-asc') copia.sort((a, b) => v(a, 1e9) - v(b, 1e9));
+        else if (modo === 'precio-desc') copia.sort((a, b) => v(b, -1) - v(a, -1));
         else if (modo === 'nombre') copia.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
         else copia.sort((a, b) => (b.popular ? 1 : 0) - (a.popular ? 1 : 0) || (b.real ? 1 : 0) - (a.real ? 1 : 0) || (b.nuevo ? 1 : 0) - (a.nuevo ? 1 : 0));
         return copia;
@@ -2315,7 +2599,7 @@ const PRODUCTOS = [
         if (!grid) return;
         const lista = pagina === 'marca' ? MARCAS.filter(m => m.id !== marcaPagina) : MARCAS;
         grid.innerHTML = lista.map(m => {
-            const total = PRODUCTOS.filter(p => p.marca === m.id).length;
+            const total = ZAPATILLAS.filter(p => p.marca === m.id).length;
             return `
                 <a class="marca-tile" href="${enlaceDeMarca(m)}" data-ver-marca="${m.id}">
                     <span class="marca-logo">${logoMarca(m.id)}</span>
@@ -2390,7 +2674,7 @@ const PRODUCTOS = [
         const pista = $('#vitrina-pista');
         if (!pista) return;
         // Mezcla las marcas: una de cada una por vuelta, primero los más populares
-        const porMarca = MARCAS.map(m => PRODUCTOS.filter(p => p.marca === m.id)).concat([DESTACADOS])
+        const porMarca = MARCAS.map(m => ZAPATILLAS.filter(p => p.marca === m.id && !sinPrecio(p) && !esNinos(p))).concat([DESTACADOS])
             .map(lista => ordenar(lista, 'destacados'));
         const elegidos = [];
         for (let vuelta = 0; vuelta < 4; vuelta++) {
@@ -2435,8 +2719,13 @@ const PRODUCTOS = [
         const chips = $('#catalogo-chips');
         const orden = $('#catalogo-orden');
         const cuenta = $('#catalogo-cuenta');
-        const paginas = listaPaginada($('#catalogo-grid'), $('#catalogo-mas'), () => '');
+        const paginas = listaPaginada($('#catalogo-grid'), $('#catalogo-mas'), () =>
+            `<p class="vacio"><strong>No hay modelos con ese filtro</strong>Prueba con otra marca o pídelo en “Pedido especial”.</p>`);
         let filtro = 'todas';
+        let para = 'todos';
+        const paraBox = $('#catalogo-para');
+        paraBox.innerHTML = Object.entries(PARA).map(([id, x]) =>
+            `<button type="button" class="segmento-btn" data-para="${id}" aria-pressed="${id === para}">${x.nombre}<span>${ZAPATILLAS.filter(x.prueba).length}</span></button>`).join('');
 
         chips.innerHTML =
             `<button type="button" class="chip" data-filtro="todas" aria-pressed="true">Todas</button>` +
@@ -2444,14 +2733,20 @@ const PRODUCTOS = [
             (DESTACADOS.length ? `<button type="button" class="chip" data-filtro="destacados" aria-pressed="false">Destacados</button>` : '');
 
         function pintar() {
-            const lista = ordenar(PRODUCTOS.filter(p => filtro === 'todas' || p.marca === filtro || (filtro === 'destacados' && esDestacada(p))), orden.value);
+            const enPara = ZAPATILLAS.filter(PARA[para].prueba);
+            let lista = ordenar(enPara.filter(p => filtro === 'todas' || p.marca === filtro || (filtro === 'destacados' && esDestacada(p) && p.marca !== 'varias')), orden.value);
+            // En Mujer y Hombre salen primero los modelos solo de esa sección
+            if (orden.value === 'destacados' && (para === 'mujer' || para === 'hombre')) {
+                lista = lista.filter(p => p.para === para).concat(lista.filter(p => p.para !== para));
+            }
             paginas.mostrar(lista);
-            const marcasConZapatos = MARCAS_TODAS.filter(m => PRODUCTOS.some(p => p.marca === m.id)).length;
+            const frase = PARA[para].frase ? ` ${PARA[para].frase}` : '';
+            const marcasConZapatos = MARCAS_TODAS.filter(m => enPara.some(p => p.marca === m.id)).length;
             cuenta.textContent = filtro === 'todas'
-                ? `${cuantos(lista.length)} de ${marcasConZapatos} marcas`
+                ? `${cuantos(lista.length)}${frase} de ${marcasConZapatos} ${marcasConZapatos === 1 ? 'marca' : 'marcas'}`
                 : filtro === 'destacados'
-                    ? `${cuantos(lista.length)} destacados`
-                    : `${cuantos(lista.length)} de ${marcaPorId[filtro].nombre}`;
+                    ? `${cuantos(lista.length)} destacados${frase}`
+                    : `${cuantos(lista.length)} de ${marcaPorId[filtro].nombre}${frase}`;
         }
         chips.addEventListener('click', e => {
             const b = e.target.closest('[data-filtro]');
@@ -2461,9 +2756,70 @@ const PRODUCTOS = [
             pintar();
         });
         orden.addEventListener('change', pintar);
+        paraBox.addEventListener('click', e => {
+            const b = e.target.closest('[data-para]');
+            if (b) elegirPara(b.dataset.para);
+        });
+        /* Elegir sección (Mujer, Hombre, Niños) desde el menú, las tarjetas o la dirección */
+        elegirPara = (id, irAlCatalogo) => {
+            if (!PARA[id]) return;
+            para = id;
+            $$('[data-para]', paraBox).forEach(c => c.setAttribute('aria-pressed', String(c.dataset.para === id)));
+            pintar();
+            if (irAlCatalogo) $('#catalogo').scrollIntoView({ behavior: 'smooth' });
+        };
         pintar();
+        pintarSecciones();
+        pintarFutbol();
         pintarDestacados();
         formularioPedido();
+    }
+
+    let elegirPara = null;
+
+    /* Compra por sección: Mujer, Hombre, Niños y Pupos */
+    function pintarSecciones() {
+        const grid = $('#secciones-grid');
+        if (!grid) return;
+        const fotoDe = id => productoPorId[id] ? foto(productoPorId[id], 'grande') : '';
+        const tiles = [
+            { para: 'mujer', titulo: 'Mujer', foto: 'varias-retro-rosa', total: ZAPATILLAS.filter(PARA.mujer.prueba).length },
+            { para: 'hombre', titulo: 'Hombre', foto: 'boss-runner-negro', total: ZAPATILLAS.filter(PARA.hombre.prueba).length },
+            { para: 'ninos', titulo: 'Niños y niñas', foto: 'ninos-velcro-turquesa', total: ZAPATILLAS.filter(esNinos).length },
+            { ancla: 'pupos', titulo: 'Pupos y pupillos', foto: 'pupos-nike-blanco-y-rojo', total: FUTBOL.length }
+        ];
+        grid.innerHTML = tiles.map(t => `
+            <a class="seccion-tile" href="#${t.para || t.ancla}" ${t.para ? `data-ir-para="${t.para}"` : ''}>
+                <img src="${fotoDe(t.foto)}" alt="" loading="lazy" decoding="async">
+                <span class="seccion-tile-txt">
+                    <span class="seccion-tile-nombre">${t.titulo}</span>
+                    <span class="seccion-tile-cuenta">${cuantos(t.total)}</span>
+                </span>
+            </a>`).join('');
+    }
+
+    /* Pupos y pupillos: sección propia con filtro */
+    function pintarFutbol() {
+        const seccion = $('#pupos');
+        if (!seccion) return;
+        if (!FUTBOL.length) { seccion.hidden = true; return; }
+        const chips = $('#pupos-chips');
+        const paginas = listaPaginada($('#pupos-grid'), $('#pupos-mas'), () => '');
+        let filtro = 'todos';
+        const n = t => FUTBOL.filter(p => p.tipo === t).length;
+        chips.innerHTML =
+            `<button type="button" class="chip" data-filtro="todos" aria-pressed="true">Todos (${FUTBOL.length})</button>` +
+            `<button type="button" class="chip" data-filtro="pupo" aria-pressed="false">Pupos (${n('pupo')})</button>` +
+            `<button type="button" class="chip" data-filtro="pupillo" aria-pressed="false">Pupillos (${n('pupillo')})</button>`;
+        const pintar = () => paginas.mostrar(FUTBOL.filter(p => filtro === 'todos' || p.tipo === filtro));
+        chips.addEventListener('click', e => {
+            const b = e.target.closest('[data-filtro]');
+            if (!b) return;
+            filtro = b.dataset.filtro;
+            $$('.chip', chips).forEach(c => c.setAttribute('aria-pressed', String(c === b)));
+            pintar();
+        });
+        pintar();
     }
 
     /* Destacados: zapatos de marcas que no tienen página propia (On, Tommy, Puma…),
@@ -2500,6 +2856,8 @@ const PRODUCTOS = [
         try {
             const url = new URL(location.href);
             const pedido = url.searchParams.get('pedido');
+            const tipoUrl = url.searchParams.get('tipo');
+            if (tipoUrl) { const o = $$('#fp-tipo option').find(x => x.textContent.toLowerCase().startsWith(tipoUrl)); if (o) o.selected = true; }
             const marca = url.searchParams.get('marca');
             if (pedido) $('#fp-modelo').value = pedido;
             if (marca) {
@@ -2533,6 +2891,8 @@ const PRODUCTOS = [
                 `Hola PRIME JS, no encontré en la página el zapato que busco. Pedido especial:\n\n` +
                 `• Nombre: ${d.nombre.trim()}\n` +
                 `• Zapato: ${d.modelo.trim()}\n` +
+                (d.tipo && d.tipo !== 'Zapatillas' ? `• Tipo: ${d.tipo}\n` : '') +
+                (d.para ? `• Para: ${d.para}\n` : '') +
                 (d.marca ? `• Marca: ${d.marca}\n` : '') +
                 `• Talla: ${d.talla}\n` +
                 `• Ciudad y provincia: ${d.ciudad.trim()}\n` +
@@ -2828,20 +3188,25 @@ const PRODUCTOS = [
         $('#m-talla-elegida').textContent = 'Elige una';
         $('.m-guia').open = false;
 
-        $('#m-tallas').innerHTML = CONFIG.tallasTienda.map(t => {
+        const rango = esNinos(p) ? TALLAS_NINOS : CONFIG.tallasTienda;
+        $('#modal').classList.toggle('sin-precio', sinPrecio(p));
+        $('#modal').classList.toggle('es-ninos', esNinos(p));
+        $('#m-tallas').innerHTML = rango.map(t => {
             const hay = p.tallas.includes(t);
             return `<button type="button" class="talla" data-talla="${t}" aria-pressed="false" ${hay ? '' : 'disabled title="Agotada"'}
                 aria-label="Talla ${t}${hay ? '' : ', agotada'}">${t}</button>`;
         }).join('');
 
-        const otros = (m.pagina ? PRODUCTOS.filter(x => x.marca === p.marca && x.id !== p.id)
+        const grupo2 = esFutbol(p) ? FUTBOL : esNinos(p) ? ZAPATILLAS.filter(esNinos) : null;
+        const otros = (grupo2 ? grupo2.filter(x => x.id !== p.id).sort((a, b) => (b.tipo === p.tipo) - (a.tipo === p.tipo))
+            : m.pagina ? ZAPATILLAS.filter(x => x.marca === p.marca && x.id !== p.id && !esNinos(x))
             : DESTACADOS.filter(x => x.id !== p.id).sort((a, b) => (b.marca === p.marca) - (a.marca === p.marca))).slice(0, 3);
-        $('#m-rel-titulo').textContent = m.pagina ? `Más de ${m.nombre}` : 'Más destacados';
+        $('#m-rel-titulo').textContent = esFutbol(p) ? 'Más pupos y pupillos' : esNinos(p) ? 'Más para niños' : m.pagina ? `Más de ${m.nombre}` : 'Más destacados';
         $('#m-rel').innerHTML = otros.map(x => `
             <button type="button" class="rel" data-producto="${x.id}">
                 <span><img src="${foto(x, 'mini')}" alt="" loading="lazy" data-nombre="${esc(x.nombre)}"></span>
                 <span>${esc(x.nombre)}</span>
-                <span class="precio" style="font-size:.9rem;margin:0">${dinero(x.precio)}</span>
+                <span class="precio" style="font-size:.9rem;margin:0">${precioTexto(x)}</span>
             </button>`).join('');
         $('.m-relacionados').hidden = !otros.length;
 
@@ -2965,6 +3330,16 @@ const PRODUCTOS = [
             const m = marcaPorId[p.marca];
             const color = variosColores(p) ? colorActual().nombre : null;
             const conCaja = $('#m-caja').checked;
+            if (sinPrecio(p)) {
+                const tipoTxt = p.tipo === 'pupo' ? ' (pupos)' : p.tipo === 'pupillo' ? ' (pupillos)' : esNinos(p) ? ' (niños)' : '';
+                window.open(enlaceWhatsApp(
+                    `Hola PRIME JS, me interesa este modelo${tipoTxt}:\n\n` +
+                    `• ${m.nombre === 'Varias marcas' ? '' : m.nombre + ' '}${p.nombre}\n` +
+                    (color ? `  Color: ${color}\n` : '') +
+                    `  Talla ${estadoModal.talla}, cantidad ${estadoModal.cant}\n\n` +
+                    `¿Qué precio tiene y está disponible?`), '_blank', 'noopener');
+                return;
+            }
             const total = (p.precio + (conCaja ? CONFIG.caja : 0)) * estadoModal.cant;
             const texto =
                 `Hola PRIME JS, quiero pedir este modelo:\n\n` +
@@ -3236,7 +3611,7 @@ const PRODUCTOS = [
                     <span class="resultado-nombre">${resaltar(p.nombre, palabras)}</span><br>
                     <span class="resultado-marca">${resaltar(m.nombre, palabras)}${variosColores(p) ? ` · ${p.colores.length} colores` : ''}</span>
                 </span>
-                <span class="precio">${dinero(p.precio)}</span>
+                <span class="precio">${precioTexto(p)}</span>
             </button>`;
     }
     function buscar(q) {
@@ -3248,7 +3623,8 @@ const PRODUCTOS = [
             return;
         }
         const hallados = PRODUCTOS.filter(p => {
-            const texto = sinTildes(`${marcaPorId[p.marca].nombre} ${p.nombre} ${p.marca} ${p.colores.map(c => c.nombre || '').join(' ')}${esDestacada(p) ? ' destacados' : ''}`);
+            const seccionTxt = p.tipo ? ' futbol pupos pupillos chimpunes taches' : esNinos(p) ? ' ninos ninas nino nina infantil' : p.para === 'mujer' ? ' mujer dama' : p.para === 'hombre' ? ' hombre caballero' : ' mujer hombre';
+            const texto = sinTildes(`${marcaPorId[p.marca].nombre} ${p.nombre} ${p.marca} ${p.colores.map(c => c.nombre || '').join(' ')}${esDestacada(p) ? ' destacados' : ''}${seccionTxt}`);
             return palabras.every(w => texto.includes(w));
         });
         res.innerHTML = hallados.length
@@ -3284,10 +3660,19 @@ const PRODUCTOS = [
         if (verMarca) {
             e.preventDefault();
             if (!$('#modal').hidden) cerrarCapa($('#modal'));
+            if (elegirPara) elegirPara('todos');
             const chip = $(`#catalogo-chips [data-filtro="${verMarca.dataset.verMarca}"]`);
             if (chip) chip.click();
             alternarMenu(false);
             $('#catalogo').scrollIntoView({ behavior: 'smooth' });
+            return;
+        }
+        const irPara = e.target.closest('[data-ir-para]');
+        if (irPara && elegirPara) {
+            e.preventDefault();
+            alternarMenu(false);
+            elegirPara(irPara.dataset.irPara, true);
+            try { history.replaceState(null, '', '#' + irPara.dataset.irPara); } catch (err) {}   // la vista previa del chat no deja cambiar la dirección
             return;
         }
         const acc = e.target.closest('[data-accion]');
@@ -3330,8 +3715,16 @@ const PRODUCTOS = [
                 enlaces.forEach(a => { if (a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'page'); });
             });
         }, { rootMargin: '-45% 0px -50% 0px' });
-        ['inicio', 'marcas', 'destacados', 'populares', 'catalogo', 'pedido-especial', 'pagos', 'como-comprar', 'tallas'].forEach(id => { const s = document.getElementById(id); if (s) obs.observe(s); });
+        ['inicio', 'secciones', 'marcas', 'destacados', 'populares', 'catalogo', 'pupos', 'pedido-especial', 'pagos', 'como-comprar', 'tallas'].forEach(id => { const s = document.getElementById(id); if (s) obs.observe(s); });
     }
+
+    // #mujer, #hombre o #ninos en la dirección: abre el catálogo en esa sección
+    function paraDesdeDireccion() {
+        const h = location.hash.replace('#', '');
+        if (elegirPara && PARA[h] && h !== 'todos') setTimeout(() => elegirPara(h, true), 60);
+    }
+    paraDesdeDireccion();
+    window.addEventListener('hashchange', paraDesdeDireccion);
 
     // Si la dirección trae ?p=modelo, abre ese zapato (enlaces compartidos)
     try {
