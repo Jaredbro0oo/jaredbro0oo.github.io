@@ -1145,6 +1145,11 @@ section[id], main[id] { scroll-margin-top: calc(var(--header-alto) + 12px); }
 .modal.sin-precio .m-acciones { grid-template-columns: 1fr; }
 .modal.es-ninos .m-guia { display: none; }
 
+.nav a { white-space: nowrap; }
+@media (min-width: 901px) and (max-width: 1180px) {
+    .nav a { padding: 8px 8px; font-size: .9rem; }
+    .nav a[href$="#marcas"], .nav a[href$="#pagos"] { display: none; }
+}
 @media (max-width: 900px) {
     .secciones-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .seccion-tile { aspect-ratio: 4 / 5; }
