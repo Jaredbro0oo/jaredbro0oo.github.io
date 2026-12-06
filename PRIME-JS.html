@@ -959,6 +959,9 @@ section[id], main[id] { scroll-margin-top: calc(var(--header-alto) + 12px); }
 
 .bolsa-ciudad { display: grid; gap: 6px; font-weight: 700; font-size: .9rem; }
 .bolsa-ciudad input { min-height: 44px; font-weight: 500; }
+.bolsa-ciudad em { font-style: normal; }
+.bolsa-ciudad input[type="date"] { font-family: inherit; color: var(--texto); }
+.bolsa-nota-envio { font-size: .82rem; font-weight: 500; color: var(--texto-suave); }
 .sin-resultados .btn { margin-top: 14px; }
 
 @media (max-width: 900px) {
@@ -1114,6 +1117,11 @@ section[id], main[id] { scroll-margin-top: calc(var(--header-alto) + 12px); }
 .seccion-tile-nombre { font-stretch: 125%; font-weight: 900; font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.05; letter-spacing: -.01em; }
 .seccion-tile-cuenta { font-size: .9rem; font-weight: 600; opacity: .85; }
 .seccion-tile:focus-visible { outline-offset: 4px; }
+.seccion-pronto { cursor: default; }
+.seccion-pronto img { filter: grayscale(1) brightness(.75); }
+.seccion-pronto:hover img { transform: none; }
+.seccion-pronto .seccion-tile-cuenta { align-self: flex-start; margin-top: 6px; padding: 3px 10px; border-radius: 999px; background: var(--rojo); opacity: 1; font-weight: 800; }
+.segmento-btn:disabled { cursor: not-allowed; opacity: .55; }
 .seccion-secciones { padding-bottom: 0; }
 
 .segmento {
@@ -1177,7 +1185,7 @@ section[id], main[id] { scroll-margin-top: calc(var(--header-alto) + 12px); }
             <div class="wrap portada-grid">
                 <h1 class="portada-logo" id="portada-logo">PRIME JS, pasión en cada paso</h1>
                 <div class="portada-texto">
-                    <p class="portada-sub">Zapatillas Nike, Jordan, Adidas, New Balance, Vans y Converse para mujer, hombre y niños, y pupos y pupillos para la cancha. Eliges tu par, lo pides por WhatsApp y te lo llevamos.</p>
+                    <p class="portada-sub">Zapatos Nike, Jordan, Adidas, New Balance, Vans y Converse para mujer y hombre, y pupos y pupillos para la cancha. Eliges tu par, lo pides por WhatsApp y te lo llevamos.</p>
                     <div class="portada-acciones">
                         <a class="btn btn-rojo" href="#catalogo">Ver catálogo</a>
                         <a class="btn btn-borde" href="#pedido-especial">Pedir un modelo</a>
@@ -1203,7 +1211,7 @@ section[id], main[id] { scroll-margin-top: calc(var(--header-alto) + 12px); }
             <div class="wrap">
                 <div class="seccion-cabeza">
                     <h2 class="seccion-titulo">Compra por sección</h2>
-                    <p class="seccion-nota">Zapatillas para toda la familia y pupos para la cancha.</p>
+                    <p class="seccion-nota">Zapatos para mujer y hombre, y pupos para la cancha.</p>
                 </div>
                 <div class="secciones-grid" id="secciones-grid"></div>
             </div>
@@ -1331,9 +1339,15 @@ section[id], main[id] { scroll-margin-top: calc(var(--header-alto) + 12px); }
                 </div>
 
                 <form class="formulario" id="form-pedido" novalidate>
-                    <div class="campo">
-                        <label for="fp-nombre">Tu nombre</label>
-                        <input id="fp-nombre" name="nombre" type="text" autocomplete="name" required placeholder="Ej.: Andrea">
+                    <div class="campo-fila">
+                        <div class="campo">
+                            <label for="fp-nombre">Nombres y apellidos</label>
+                            <input id="fp-nombre" name="nombre" type="text" autocomplete="name" required placeholder="Ej.: María José Pérez López">
+                        </div>
+                        <div class="campo">
+                            <label for="fp-cedula">Cédula</label>
+                            <input id="fp-cedula" name="cedula" type="text" inputmode="numeric" maxlength="13" required placeholder="10 números">
+                        </div>
                     </div>
                     <div class="campo-fila">
                         <div class="campo">
@@ -1342,14 +1356,14 @@ section[id], main[id] { scroll-margin-top: calc(var(--header-alto) + 12px); }
                                 <option value="">Elige</option>
                                 <option>Mujer</option>
                                 <option>Hombre</option>
-                                <option>Niña</option>
-                                <option>Niño</option>
+                                <option disabled>Niña (próximamente)</option>
+                                <option disabled>Niño (próximamente)</option>
                             </select>
                         </div>
                         <div class="campo">
                             <label for="fp-tipo">Tipo</label>
                             <select id="fp-tipo" name="tipo">
-                                <option>Zapatillas</option>
+                                <option>Zapatos</option>
                                 <option>Pupos (césped)</option>
                                 <option>Pupillos (sintética o indoor)</option>
                             </select>
@@ -1374,7 +1388,7 @@ section[id], main[id] { scroll-margin-top: calc(var(--header-alto) + 12px); }
                             <label for="fp-talla">Talla</label>
                             <select id="fp-talla" name="talla" required>
                                 <option value="">Elige</option>
-                                <optgroup label="Niños">
+                                <optgroup label="Niños (próximamente)" disabled>
                                 <option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option>
                                 <option>28</option><option>29</option><option>30</option><option>31</option><option>32</option><option>33</option>
                                 </optgroup>
@@ -1392,8 +1406,8 @@ section[id], main[id] { scroll-margin-top: calc(var(--header-alto) + 12px); }
                     </div>
                     <div class="campo-fila">
                         <div class="campo">
-                            <label for="fp-ciudad">Ciudad y provincia</label>
-                            <input id="fp-ciudad" name="ciudad" type="text" autocomplete="address-level2" required placeholder="Ej.: Durán, Guayas">
+                            <label for="fp-ciudad">Ciudad, sector y provincia</label>
+                            <input id="fp-ciudad" name="ciudad" type="text" autocomplete="address-level2" required placeholder="Ej.: Guayaquil, Urdesa, Guayas">
                         </div>
                         <div class="campo">
                             <label for="fp-presupuesto">Presupuesto <span class="opcional">(opcional)</span></label>
@@ -1601,12 +1615,19 @@ const CONFIG = {
     costoOtrosBancos: 0.41,             // costo de la transferencia desde otros bancos
     efectivo: true,                     // también se acepta efectivo
 
+    /* Entrega en Guayaquil, Samborondón o Durán: depende del sector */
+    envioLocalDesde: 1.5,
+    envioLocalHasta: 4,
+
     /* Envíos por Servientrega (por pedido) */
     envioProvincia: 6.5,                // otras provincias lejos de Guayaquil
     envioGalapagos: 13,
 
     /* Caja de los zapatos (opcional, la elige el cliente) */
-    caja: 3                             // costo adicional por caja (se suma al total)
+    caja: 3,                            // costo adicional por caja (se suma al total)
+
+    /* Niños y niñas: mientras sea true, la sección sale como "Próximamente" */
+    ninosProximamente: true
 };
 
 /* Cada marca tiene su logo en negro (modo claro) y en blanco (modo oscuro) */
@@ -1955,7 +1976,7 @@ const PRODUCTOS = [
     { id: "newbalance-327-naranja", marca: "newbalance", nombre: "327 naranja", precio: 65, img: U("1593169158019-e33d5a325c4c"), tallas: TODAS,
       desc: "Logo N grande y suela que sube por el talón. Retro con toque moderno." },
     { id: "newbalance-ct302-blanco-y-azul", marca: "newbalance", nombre: "CT302 blanco y azul", precio: 65, img: U("1542272604-78d13c1f741a"), tallas: TODAS,
-      desc: "Zapatilla urbana de perfil bajo con suela alta. Limpia y fácil de combinar." },
+      desc: "Zapato urbano de perfil bajo con suela alta. Limpia y fácil de combinar." },
     { id: "newbalance-574-lila", marca: "newbalance", nombre: "574 lila", precio: 65, img: U("1662569147974-e1d38128cc02"), tallas: TODAS,
       desc: "Forma redonda, gamuza y malla. El modelo más reconocido de la marca." },
     { id: "newbalance-327-azul-y-blanco", marca: "newbalance", nombre: "327 azul y blanco", precio: 65, img: U("1680204101489-2c1319c872b2"), entera: true, tallas: TODAS,
@@ -1971,7 +1992,7 @@ const PRODUCTOS = [
     { id: "newbalance-retro-running-blanco-y-azul", marca: "newbalance", nombre: "Retro running blanco y azul", precio: 65, img: U("1778854096758-b787fdc26581"), tallas: TODAS,
       desc: "Estilo running retro con malla transpirable y suela acolchada." },
     { id: "newbalance-court-blanco-y-negro", marca: "newbalance", nombre: "Court blanco y negro", precio: 60, img: U("1582076197780-20fab84bc271"), entera: true, tallas: TODAS,
-      desc: "Zapatilla de cancha de perfil bajo, limpia y versátil." },
+      desc: "Zapato de cancha de perfil bajo, limpio y versátil." },
 
     /* ---------------- VANS ---------------- */
     /* Con fotos reales de la tienda */
@@ -2140,7 +2161,7 @@ PRODUCTOS.push(
       desc: "El Air Max 90 en tonos rosa, con la cámara de aire a la vista. Cómodo para todo el día." },
     { id: "nike-running-negro-y-rosa", marca: "nike", nombre: "Running negro y rosa", precio: 65, tallas: TODAS, para: "mujer",
       img: U("1603036051295-debb6ea4fcd9"),
-      desc: "Zapatilla ligera para caminar, correr o ir al gym, en negro con detalles rosa." },
+      desc: "Zapato ligero para caminar, correr o ir al gym, en negro con detalles rosa." },
     { id: "nike-running-blanco-y-morado", marca: "nike", nombre: "Running blanco y morado", precio: 65, tallas: TODAS, para: "mujer",
       img: U("1584432383664-1b4b84483eb9"),
       desc: "Blanca con detalles morados, suave y liviana. Va con todo." },
@@ -2149,7 +2170,7 @@ PRODUCTOS.push(
       desc: "La bota de lona clásica en rosa. Combina con jean, falda o short." },
     { id: "tommy-clasico-blanco", marca: "tommy", nombre: "Clásico blanco", precio: 75, tallas: TODAS, para: "mujer",
       img: U("1689357642277-65228ee23680"),
-      desc: "Zapatilla blanca con la bandera de Tommy Hilfiger al costado. Elegante y fácil de combinar." },
+      desc: "Zapato blanco con la bandera de Tommy Hilfiger al costado. Elegante y fácil de combinar." },
     { id: "varias-retro-rosa", marca: "varias", nombre: "Retro rosa", precio: 60, tallas: TODAS, para: "mujer",
       colores: [
         { nombre: "Rosa", fotos: [U("1744812441866-80ff6acfebdf"), U("1744812441887-8084826a2b04")] },
@@ -2166,7 +2187,7 @@ PRODUCTOS.push(
       desc: "Con velcro para ponérselos sin ayuda y brillos que les encantan." },
     { id: "ninos-rosa-brillos", marca: "varias", nombre: "Rosa con cordones", precio: null, tallas: TALLAS_NINOS, para: "nina",
       img: U("1742390671609-9811019fe538"),
-      desc: "Zapatilla rosa para el colegio o para salir." },
+      desc: "Zapato rosa para el colegio o para salir." },
     { id: "ninos-blanco-y-rosa", marca: "varias", nombre: "Blanco y rosa", precio: null, tallas: TALLAS_NINOS, para: "nina",
       img: U("1766129486324-2d8894484750"),
       desc: "Blanca con detalles rosa, liviana y fácil de limpiar." },
@@ -2251,6 +2272,10 @@ PRODUCTOS.push(
     /* Secciones: fútbol (pupos y pupillos) va aparte; niños sale en su sección */
     const esFutbol = p => !!p.tipo;
     const esNinos = p => p.para === 'nina' || p.para === 'nino' || p.para === 'ninos';
+    /* Niños "Próximamente": sus zapatos se guardan aparte y no salen en la página */
+    const NINOS_PRONTO = !!CONFIG.ninosProximamente;
+    const NINOS_GUARDADOS = PRODUCTOS.filter(esNinos);
+    if (NINOS_PRONTO) for (let i = PRODUCTOS.length - 1; i >= 0; i--) if (esNinos(PRODUCTOS[i])) PRODUCTOS.splice(i, 1);
     const ZAPATILLAS = PRODUCTOS.filter(p => !esFutbol(p));
     const FUTBOL = PRODUCTOS.filter(esFutbol);
     const PARA = {
@@ -2326,8 +2351,15 @@ PRODUCTOS.push(
         const b = CONFIG.bancos || [];
         return b.length > 1 ? `${b.slice(0, -1).join(', ')} y ${b[b.length - 1]}` : (b[0] || '');
     };
+    /* Datos del cliente: nombres y apellidos completos, y cédula (10) o RUC (13) */
+    const limpiarNombre = t => String(t || '').trim().replace(/\s+/g, ' ');
+    const nombreCompleto = t => limpiarNombre(t).split(' ').filter(x => x.length > 1).length >= 3;
+    const soloNumeros = t => String(t || '').replace(/\D/g, '');
+    const cedulaValida = t => [10, 13].includes(soloNumeros(t).length);
+    const montoCorto = n => Number.isInteger(Number(n)) ? '$' + Number(n) : centavos(n);
+    const ENVIO_LOCAL = `de ${montoCorto(CONFIG.envioLocalDesde ?? 1.5)} a ${montoCorto(CONFIG.envioLocalHasta ?? 4)}`;
     const ENVIOS = [
-        { id: 'local', texto: 'Guayaquil o Durán (entrega a coordinar)', costo: 0 },
+        { id: 'local', texto: `Guayaquil, Samborondón o Durán (${ENVIO_LOCAL.replace('de ', '')})`, costo: 0 },
         { id: 'provincia', texto: `Otra provincia, por Servientrega (+${dinero(CONFIG.envioProvincia)})`, costo: CONFIG.envioProvincia, corto: `Servientrega a otra provincia` },
         { id: 'galapagos', texto: `Galápagos, por Servientrega (+${dinero(CONFIG.envioGalapagos)})`, costo: CONFIG.envioGalapagos, corto: `Servientrega a Galápagos` }
     ];
@@ -2336,6 +2368,11 @@ PRODUCTOS.push(
         { id: 'otro-banco', texto: `Transferencia de otro banco (costo de ${centavos(CONFIG.costoOtrosBancos)})` }
     ].concat(CONFIG.efectivo ? [{ id: 'efectivo', texto: 'Efectivo' }] : []);
     const diasTexto = () => `${CONFIG.diasCambio} ${CONFIG.diasCambio === 1 ? 'día' : 'días'}`;
+    const hoyISO = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+    const fechaLarga = iso => {
+        const [a, m, d] = iso.split('-').map(Number);
+        return new Date(a, m - 1, d).toLocaleDateString('es-EC', { weekday: 'long', day: 'numeric', month: 'long' });
+    };
     const logoMarca = (id, clase = '') =>
         `<img class="logo-n ${clase}" src="${recurso(`IMG/marcas/${id}-negro.png`)}" alt="">` +
         `<img class="logo-b ${clase}" src="${recurso(`IMG/marcas/${id}-blanco.png`)}" alt="">`;
@@ -2448,7 +2485,7 @@ PRODUCTOS.push(
             ['Inicio', pagina === 'inicio' ? '#inicio' : 'index.html'],
             ['Mujer', `${INICIO}#mujer`, 'mujer'],
             ['Hombre', `${INICIO}#hombre`, 'hombre'],
-            ['Niños', `${INICIO}#ninos`, 'ninos'],
+            ...(CONFIG.ninosProximamente ? [] : [['Niños', `${INICIO}#ninos`, 'ninos']]),
             ['Pupos', `${INICIO}#pupos`],
             ['Catálogo', `${INICIO}#catalogo`],
             ['Marcas', `${INICIO}#marcas`],
@@ -2497,7 +2534,7 @@ PRODUCTOS.push(
                         <ul class="footer-lista">
                             <li><a href="${INICIO}#mujer"${pagina === 'inicio' ? ' data-ir-para="mujer"' : ''}>Mujer</a></li>
                             <li><a href="${INICIO}#hombre"${pagina === 'inicio' ? ' data-ir-para="hombre"' : ''}>Hombre</a></li>
-                            <li><a href="${INICIO}#ninos"${pagina === 'inicio' ? ' data-ir-para="ninos"' : ''}>Niños y niñas</a></li>
+                            ${CONFIG.ninosProximamente ? '' : `<li><a href="${INICIO}#ninos"${pagina === 'inicio' ? ' data-ir-para="ninos"' : ''}>Niños y niñas</a></li>`}
                             <li><a href="${INICIO}#pupos">Pupos y pupillos</a></li>
                             <li><a href="${INICIO}#populares">Más populares</a></li>
                             <li><a href="${INICIO}#catalogo">Catálogo completo</a></li>
@@ -2738,8 +2775,9 @@ PRODUCTOS.push(
         let filtro = 'todas';
         let para = 'todos';
         const paraBox = $('#catalogo-para');
-        paraBox.innerHTML = Object.entries(PARA).map(([id, x]) =>
-            `<button type="button" class="segmento-btn" data-para="${id}" aria-pressed="${id === para}">${x.nombre}<span>${ZAPATILLAS.filter(x.prueba).length}</span></button>`).join('');
+        paraBox.innerHTML = Object.entries(PARA).map(([id, x]) => id === 'ninos' && NINOS_PRONTO
+            ? `<button type="button" class="segmento-btn" disabled aria-disabled="true">${x.nombre}<span>Próximamente</span></button>`
+            : `<button type="button" class="segmento-btn" data-para="${id}" aria-pressed="${id === para}">${x.nombre}<span>${ZAPATILLAS.filter(x.prueba).length}</span></button>`).join('');
 
         chips.innerHTML =
             `<button type="button" class="chip" data-filtro="todas" aria-pressed="true">Todas</button>` +
@@ -2776,7 +2814,7 @@ PRODUCTOS.push(
         });
         /* Elegir sección (Mujer, Hombre, Niños) desde el menú, las tarjetas o la dirección */
         elegirPara = (id, irAlCatalogo) => {
-            if (!PARA[id]) return;
+            if (!PARA[id] || (id === 'ninos' && NINOS_PRONTO)) return;
             para = id;
             $$('[data-para]', paraBox).forEach(c => c.setAttribute('aria-pressed', String(c.dataset.para === id)));
             pintar();
@@ -2795,14 +2833,21 @@ PRODUCTOS.push(
     function pintarSecciones() {
         const grid = $('#secciones-grid');
         if (!grid) return;
-        const fotoDe = id => productoPorId[id] ? foto(productoPorId[id], 'grande') : '';
+        const fotoDe = id => { const p = productoPorId[id] || NINOS_GUARDADOS.find(x => x.id === id); return p ? foto(p, 'grande') : ''; };
         const tiles = [
             { para: 'mujer', titulo: 'Mujer', foto: 'varias-retro-rosa', total: ZAPATILLAS.filter(PARA.mujer.prueba).length },
             { para: 'hombre', titulo: 'Hombre', foto: 'boss-runner-negro', total: ZAPATILLAS.filter(PARA.hombre.prueba).length },
-            { para: 'ninos', titulo: 'Niños y niñas', foto: 'ninos-velcro-turquesa', total: ZAPATILLAS.filter(esNinos).length },
+            { para: 'ninos', titulo: 'Niños y niñas', foto: 'ninos-velcro-turquesa', total: ZAPATILLAS.filter(esNinos).length, pronto: NINOS_PRONTO },
             { ancla: 'pupos', titulo: 'Pupos y pupillos', foto: 'pupos-nike-blanco-y-rojo', total: FUTBOL.length }
         ];
-        grid.innerHTML = tiles.map(t => `
+        grid.innerHTML = tiles.map(t => t.pronto ? `
+            <div class="seccion-tile seccion-pronto" aria-label="${t.titulo}: próximamente">
+                <img src="${fotoDe(t.foto)}" alt="" loading="lazy" decoding="async">
+                <span class="seccion-tile-txt">
+                    <span class="seccion-tile-nombre">${t.titulo}</span>
+                    <span class="seccion-tile-cuenta">Próximamente</span>
+                </span>
+            </div>` : `
             <a class="seccion-tile" href="#${t.para || t.ancla}" ${t.para ? `data-ir-para="${t.para}"` : ''}>
                 <img src="${fotoDe(t.foto)}" alt="" loading="lazy" decoding="async">
                 <span class="seccion-tile-txt">
@@ -2888,14 +2933,15 @@ PRODUCTOS.push(
             e.preventDefault();
             const d = Object.fromEntries(new FormData(form).entries());
             const faltan = [];
-            if (!d.nombre.trim()) faltan.push(['fp-nombre', 'tu nombre']);
+            if (!nombreCompleto(d.nombre)) faltan.push(['fp-nombre', 'tus nombres y apellidos']);
+            if (!cedulaValida(d.cedula)) faltan.push(['fp-cedula', 'tu cédula (10 números)']);
             if (!d.modelo.trim()) faltan.push(['fp-modelo', 'el zapato que buscas']);
             if (!d.talla) faltan.push(['fp-talla', 'tu talla']);
-            if (!d.ciudad.trim()) faltan.push(['fp-ciudad', 'tu ciudad y provincia']);
+            if (!d.ciudad.trim()) faltan.push(['fp-ciudad', 'tu ciudad, sector y provincia']);
             $$('.campo', form).forEach(c => c.classList.remove('con-error'));
             if (faltan.length) {
                 faltan.forEach(([id]) => $('#' + id).closest('.campo').classList.add('con-error'));
-                error.textContent = `Falta ${faltan.map(f => f[1]).join(', ')}.`;
+                error.textContent = `Completa ${faltan.map(f => f[1]).join(', ')}.`;
                 error.hidden = false;
                 $('#' + faltan[0][0]).focus();
                 return;
@@ -2903,13 +2949,14 @@ PRODUCTOS.push(
             error.hidden = true;
             const texto =
                 `Hola PRIME JS, no encontré en la página el zapato que busco. Pedido especial:\n\n` +
-                `• Nombre: ${d.nombre.trim()}\n` +
+                `• Nombre: ${limpiarNombre(d.nombre)}\n` +
+                `• Cédula: ${soloNumeros(d.cedula)}\n` +
                 `• Zapato: ${d.modelo.trim()}\n` +
-                (d.tipo && d.tipo !== 'Zapatillas' ? `• Tipo: ${d.tipo}\n` : '') +
+                (d.tipo && d.tipo !== 'Zapatos' ? `• Tipo: ${d.tipo}\n` : '') +
                 (d.para ? `• Para: ${d.para}\n` : '') +
                 (d.marca ? `• Marca: ${d.marca}\n` : '') +
                 `• Talla: ${d.talla}\n` +
-                `• Ciudad y provincia: ${d.ciudad.trim()}\n` +
+                `• Ciudad, sector y provincia: ${d.ciudad.trim()}\n` +
                 (d.presupuesto.trim() ? `• Presupuesto: ${d.presupuesto.trim()}\n` : '') +
                 (d.notas.trim() ? `• Detalles: ${d.notas.trim()}\n` : '') +
                 `\n¿Me pueden cotizar precio y tiempo de entrega?`;
@@ -3487,18 +3534,35 @@ PRODUCTOS.push(
         items.innerHTML = `
             <div class="bolsa-lista">${zapatos}</div>
             <section class="bolsa-datos" aria-labelledby="bolsa-datos-titulo">
-                <h3 id="bolsa-datos-titulo">Entrega y pago</h3>
+                <h3 id="bolsa-datos-titulo">Tus datos, entrega y pago</h3>
+                <label class="bolsa-ciudad">
+                    <span>Nombres y apellidos</span>
+                    <input type="text" id="bolsa-nombre" data-guardar="prime-nombre" autocomplete="name" placeholder="Ej.: María José Pérez López" value="${esc(guardar.leer('prime-nombre', ''))}">
+                </label>
+                <label class="bolsa-ciudad">
+                    <span>Cédula <em class="opcional">(para tu factura)</em></span>
+                    <input type="text" id="bolsa-cedula" data-guardar="prime-cedula" inputmode="numeric" maxlength="13" placeholder="10 números" value="${esc(guardar.leer('prime-cedula', ''))}">
+                </label>
                 <label class="bolsa-ciudad">
                     <span>¿Dónde lo entregamos?</span>
                     <select id="bolsa-envio">${ENVIOS.map(e => `<option value="${e.id}" ${e.id === envioElegido ? 'selected' : ''}>${esc(e.texto)}</option>`).join('')}</select>
+                    ${envioElegido === 'local' ? `<small class="bolsa-nota-envio">El costo depende del sector, ${ENVIO_LOCAL}. Te lo confirmamos por WhatsApp.</small>` : ''}
                 </label>
                 <label class="bolsa-ciudad">
-                    <span>Ciudad y provincia</span>
-                    <input type="text" id="bolsa-ciudad" autocomplete="address-level2" placeholder="Ej.: Durán, Guayas" value="${esc(guardar.leer('prime-ciudad', ''))}">
+                    <span>Ciudad, sector y provincia</span>
+                    <input type="text" id="bolsa-ciudad" data-guardar="prime-ciudad" autocomplete="address-level2" placeholder="Ej.: Guayaquil, Urdesa, Guayas" value="${esc(guardar.leer('prime-ciudad', ''))}">
                 </label>
                 <label class="bolsa-ciudad">
                     <span>¿Cómo vas a pagar?</span>
                     <select id="bolsa-pago">${PAGOS.map(x => `<option value="${x.id}" ${x.id === pagoElegido ? 'selected' : ''}>${esc(x.texto)}</option>`).join('')}</select>
+                </label>
+                <label class="bolsa-ciudad">
+                    <span>¿Para cuándo lo quieres? <em class="opcional">(opcional)</em></span>
+                    <input type="date" id="bolsa-fecha" data-guardar="prime-fecha" min="${hoyISO()}" value="${esc(guardar.leer('prime-fecha', ''))}">
+                </label>
+                <label class="bolsa-ciudad">
+                    <span>Nota <em class="opcional">(opcional)</em></span>
+                    <input type="text" id="bolsa-nota" data-guardar="prime-nota" placeholder="Ej.: entregar en la tarde, es para regalo" value="${esc(guardar.leer('prime-nota', ''))}">
                 </label>
                 <p class="bolsa-ayuda">Todos los zapatos son bajo pedido: los pedimos a nuestro proveedor y te confirmamos por WhatsApp. Separas con un abono del ${abonoTexto()} y pagas el resto al recibir. Tienes ${diasTexto()} para cambios.</p>
                 <button type="button" class="link-btn bolsa-vaciar" id="bolsa-vaciar">Vaciar bolsa</button>
@@ -3508,7 +3572,7 @@ PRODUCTOS.push(
         // 3) Abajo, siempre a la vista: total con su desglose y el botón de enviar
         const partes = [`Zapatos ${dinero(c.subtotal)}`];
         if (c.cajas) partes.push(`${c.cajas === 1 ? 'Caja' : c.cajas + ' cajas'} ${dinero(c.costoCajas)}`);
-        partes.push(c.envio.costo ? `Envío ${dinero(c.envio.costo)}` : 'Envío a coordinar');
+        partes.push(c.envio.costo ? `Envío ${dinero(c.envio.costo)}` : `Envío según sector (${ENVIO_LOCAL})`);
         pie.innerHTML = `
             <div class="bolsa-total">
                 <span>Total</span>
@@ -3534,22 +3598,30 @@ PRODUCTOS.push(
                 (i.caja ? `\n  Con caja: ${dinero(CONFIG.caja * i.cant)}` : '');
         });
         const c = cuentas();
-        const ciudad = ($('#bolsa-ciudad') && $('#bolsa-ciudad').value.trim()) || '';
+        const valor = id => ($('#' + id) && $('#' + id).value.trim()) || '';
+        const ciudad = valor('bolsa-ciudad');
+        const fecha = valor('bolsa-fecha');
+        const nota = valor('bolsa-nota');
         const pago = PAGOS.find(x => x.id === guardar.leer('prime-pago', 'transferencia')) || PAGOS[0];
-        return `Hola PRIME JS, quiero hacer este pedido:\n\n${lineas.join('\n')}\n\n` +
+        return `Hola PRIME JS, quiero hacer este pedido:\n\n` +
+            `Cliente: ${limpiarNombre(valor('bolsa-nombre'))}\n` +
+            `Cédula: ${soloNumeros(valor('bolsa-cedula'))}\n\n` +
+            `${lineas.join('\n')}\n\n` +
             `Zapatos: ${dinero(c.subtotal)}\n` +
             (c.cajas ? `${c.cajas === 1 ? 'Caja' : `Cajas (${c.cajas})`}: ${dinero(c.costoCajas)}\n` : '') +
-            (c.envio.costo ? `Envío (${c.envio.corto}): ${dinero(c.envio.costo)}\n` : `Envío: entrega en Guayaquil o Durán, a coordinar\n`) +
-            `Total: ${dinero(c.total)}\n` +
+            (c.envio.costo ? `Envío (${c.envio.corto}): ${dinero(c.envio.costo)}\n` : `Envío: Guayaquil, Samborondón o Durán, según el sector (${ENVIO_LOCAL})\n`) +
+            `Total: ${dinero(c.total)}${c.envio.costo ? '' : ' + envío'}\n` +
             (ciudad ? `Entrega en: ${ciudad}\n` : '') +
+            (fecha ? `Para el: ${fechaLarga(fecha)}\n` : '') +
             `Pago: ${pago.texto}` +
+            (nota ? `\nNota: ${nota}` : '') +
             `\n\n¿Me confirman disponibilidad? Quedo atento/a para el abono.`;
     }
     function eventosBolsa() {
         $('#bolsa').addEventListener('input', e => {
-            if (e.target.id === 'bolsa-ciudad') {
+            if (e.target.dataset.guardar) {
                 e.target.closest('.bolsa-ciudad').classList.remove('con-error');
-                guardar.escribir('prime-ciudad', e.target.value);
+                guardar.escribir(e.target.dataset.guardar, e.target.value);
             }
         });
         $('#bolsa').addEventListener('change', e => {
@@ -3582,14 +3654,22 @@ PRODUCTOS.push(
                 return;
             }
             if (e.target.closest('#bolsa-enviar')) {
-                const campo = $('#bolsa-ciudad');
-                if (campo && !campo.value.trim()) {
-                    campo.closest('.bolsa-ciudad').classList.add('con-error');
-                    campo.focus();
-                    avisar('Escribe tu ciudad y provincia para calcular el envío.');
-                    return;
+                // Revisa los datos del cliente antes de abrir WhatsApp
+                const revisar = [
+                    ['bolsa-nombre', nombreCompleto, 'Escribe tus nombres y apellidos completos.'],
+                    ['bolsa-cedula', cedulaValida, 'Escribe tu número de cédula (10 números).'],
+                    ['bolsa-ciudad', t => !!t.trim(), 'Escribe tu ciudad, sector y provincia.']
+                ];
+                for (const [id, ok, msj] of revisar) {
+                    const campo = $('#' + id);
+                    if (campo && !ok(campo.value)) {
+                        campo.closest('.bolsa-ciudad').classList.add('con-error');
+                        campo.focus();
+                        avisar(msj);
+                        return;
+                    }
                 }
-                if (campo) guardar.escribir('prime-ciudad', campo.value.trim());
+                $$('#bolsa [data-guardar]').forEach(c => guardar.escribir(c.dataset.guardar, c.value.trim()));
                 window.open(enlaceWhatsApp(mensajePedido()), '_blank', 'noopener');
                 return;
             }
