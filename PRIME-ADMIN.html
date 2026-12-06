@@ -510,6 +510,8 @@ h3 { font-size: 1.05rem; font-weight: 800; }
 /* Error al cargar el catálogo */
 .carga-error { max-width: 460px; margin: 18vh auto 0; padding: 24px; text-align: center; display: grid; gap: 10px; font-family: var(--fuente); }
 .carga-error button { justify-self: center; min-height: 46px; padding: 0 20px; border-radius: 10px; background: var(--rojo); color: #fff; font-weight: 800; }
+.fila-sector dd select { max-width: 260px; }
+.fila-cobrado dt, .fila-sector dt { padding-left: 14px; color: var(--texto-suave); }
 
 </style>
 </head>
@@ -699,13 +701,17 @@ window.__panelPRIME = function () {
         ? `<img class="${clase}" src="${src}" alt="" data-nombre="${esc(nombre)}" loading="lazy" decoding="async">`
         : `<img class="${clase}" src="${fotoRespaldo(nombre)}" alt="" data-respaldo="1">`;
 
+    /* Entregas: igual que en la página de clientes. "A domicilio" depende del sector
+       y mamá escribe lo que cobró (sale el precio del sector como sugerencia). */
+    const SECTORES = (CONFIG.sectores || []).map((x, n) => Object.assign({ id: 's' + n }, x));
     const ENVIOS = [
-        { id: 'local', nombre: 'Guayaquil o Durán', costo: 0 },
+        { id: 'local', nombre: 'A domicilio', costo: null },
+        { id: 'retiro', nombre: 'Entrega en persona', costo: 0 },
         { id: 'provincia', nombre: 'Otra provincia', costo: CONFIG.envioProvincia },
         { id: 'galapagos', nombre: 'Galápagos', costo: CONFIG.envioGalapagos },
-        { id: 'retiro', nombre: 'Retira en persona', costo: 0 },
         { id: 'otro', nombre: 'Otro valor', costo: null }
     ];
+    const sectorDe = id => SECTORES.find(x => x.id === id) || null;
     const PAGOS = [
         { id: 'transferencia', nombre: 'Transferencia' },
         { id: 'otro-banco', nombre: 'Transferencia de otro banco' },
@@ -1072,7 +1078,7 @@ const PJS_SIN_LEMA = "<svg class=\"logo-pjs\" viewBox=\"0 0 1100 455\" role=\"im
     });
 
     /* ---------- 11. BOLSA (venta en curso, en este equipo) ---------- */
-    const bolsaVacia = () => ({ items: [], envio: 'local', envioOtro: 0, descuento: 0, abono: 0, cliente: { nombre: '', apellido: '', telefono: '', cedula: '', ciudad: '' }, pago: 'transferencia', fecha: hoyISO(), nota: '', editando: null });
+    const bolsaVacia = () => ({ items: [], envio: 'local', envioOtro: 0, sector: '', descuento: 0, abono: 0, cliente: { nombre: '', apellido: '', telefono: '', cedula: '', ciudad: '' }, pago: 'transferencia', fecha: hoyISO(), nota: '', editando: null });
     let bolsa = Object.assign(bolsaVacia(), local.leer('prime-admin-bolsa', {}));
     const guardarBolsa = () => { local.escribir('prime-admin-bolsa', bolsa); pintarContador(); };
     function pintarContador() {
@@ -1088,10 +1094,11 @@ const PJS_SIN_LEMA = "<svg class=\"logo-pjs\" viewBox=\"0 0 1100 455\" role=\"im
         const costoCajas = redondear(cajas * CONFIG.caja);
         const env = ENVIOS.find(e => e.id === v.envio) || ENVIOS[0];
         const envio = redondear(env.costo === null ? numero(v.envioOtro) : env.costo);
+        const sector = env.id === 'local' ? (sectorDe(v.sector) || (v.sectorNombre ? { ciudad: v.sectorCiudad || '', nombre: v.sectorNombre } : null)) : null;
         const descuento = redondear(Math.max(0, numero(v.descuento)));
         const total = redondear(Math.max(0, subtotal + costoCajas + envio - descuento));
         const abono = redondear(Math.min(Math.max(0, numero(v.abono)), total));
-        return { pares, subtotal, cajas, costoCajas, envio, envioNombre: env.nombre, descuento, total, abono, saldo: redondear(total - abono) };
+        return { pares, subtotal, cajas, costoCajas, envio, envioNombre: env.nombre + (sector ? ` · ${sector.nombre}` : ''), descuento, total, abono, saldo: redondear(total - abono) };
     }
     function agregarItem(item) {
         const igual = bolsa.items.find(i => i.productoId && i.productoId === item.productoId && i.color === item.color && i.talla === item.talla && i.precio === item.precio && i.caja === item.caja);
@@ -1385,8 +1392,16 @@ const PJS_SIN_LEMA = "<svg class=\"logo-pjs\" viewBox=\"0 0 1100 455\" role=\"im
                     <dl class="desglose">
                         <div><dt>Zapatos</dt><dd>${dinero(c.subtotal)}</dd></div>
                         <div><dt>Cajas (${c.cajas})</dt><dd>${dinero(c.costoCajas)}</dd></div>
-                        <div><dt><label for="b-envio">Envío</label></dt><dd><select id="b-envio">${ENVIOS.map(e => `<option value="${e.id}" ${bolsa.envio === e.id ? 'selected' : ''}>${esc(e.nombre)}${e.costo ? ` (${dinero(e.costo)})` : ''}</option>`).join('')}</select>
-                            ${bolsa.envio === 'otro' ? `<input id="b-envio-otro" inputmode="decimal" value="${bolsa.envioOtro || ''}" placeholder="$" aria-label="Valor del envío">` : `<b>${dinero(c.envio)}</b>`}</dd></div>
+                        <div><dt><label for="b-envio">Entrega</label></dt><dd><select id="b-envio">${ENVIOS.map(e => `<option value="${e.id}" ${bolsa.envio === e.id ? 'selected' : ''}>${esc(e.nombre)}${e.costo ? ` (${dinero(e.costo)})` : e.costo === 0 ? ' (sin costo)' : ''}</option>`).join('')}</select>
+                            ${bolsa.envio === 'otro' ? `<input id="b-envio-otro" inputmode="decimal" value="${bolsa.envioOtro || ''}" placeholder="$" aria-label="Valor del envío">` : bolsa.envio === 'local' ? '' : `<b>${dinero(c.envio)}</b>`}</dd></div>
+                        ${bolsa.envio === 'local' ? `
+                        <div class="fila-sector"><dt><label for="b-sector">Sector</label></dt><dd><select id="b-sector">
+                            <option value="">Elige el sector</option>
+                            ${[...new Set(SECTORES.map(x => x.ciudad))].map(ci => `<optgroup label="${esc(ci)}">${SECTORES.filter(x => x.ciudad === ci).map(x =>
+                                `<option value="${x.id}" ${bolsa.sector === x.id ? 'selected' : ''}>${esc(x.nombre)} (${dinero(x.costo)})</option>`).join('')}</optgroup>`).join('')}
+                            <option value="otro" ${bolsa.sector === 'otro' ? 'selected' : ''}>Otro sector</option>
+                        </select></dd></div>
+                        <div class="fila-cobrado"><dt><label for="b-envio-otro">Cobró por la entrega</label></dt><dd><input id="b-envio-otro" inputmode="decimal" value="${bolsa.envioOtro ? String(bolsa.envioOtro).replace('.', ',') : ''}" placeholder="$0"></dd></div>` : ''}
                         <div><dt><label for="b-desc">Descuento</label></dt><dd><input id="b-desc" inputmode="decimal" value="${bolsa.descuento || ''}" placeholder="$0"></dd></div>
                     </dl>
                     <div class="total"><span>Total</span><strong id="b-total">${dinero(c.total)}</strong></div>
@@ -1410,7 +1425,7 @@ const PJS_SIN_LEMA = "<svg class=\"logo-pjs\" viewBox=\"0 0 1100 455\" role=\"im
                         </div>
                         <div class="fila-2">
                             <label class="campo"><span>Teléfono</span><input id="c-telefono" inputmode="tel" autocomplete="off" value="${esc(bolsa.cliente.telefono)}" placeholder="09…"></label>
-                            <label class="campo"><span>Cédula o RUC <small>(para factura)</small></span><input id="c-cedula" inputmode="numeric" autocomplete="off" value="${esc(bolsa.cliente.cedula)}"></label>
+                            <label class="campo"><span>Cédula o RUC</span><input id="c-cedula" inputmode="numeric" autocomplete="off" value="${esc(bolsa.cliente.cedula)}"></label>
                         </div>
                         <div class="fila-2">
                             <label class="campo"><span>Ciudad</span><input id="c-ciudad" autocomplete="off" value="${esc(bolsa.cliente.ciudad)}" placeholder="Guayaquil"></label>
@@ -1454,7 +1469,8 @@ const PJS_SIN_LEMA = "<svg class=\"logo-pjs\" viewBox=\"0 0 1100 455\" role=\"im
         v.addEventListener('change', e => {
             const t = e.target;
             if (t.dataset.caja !== undefined) { bolsa.items[+t.dataset.caja].caja = t.checked; guardarBolsa(); refrescarVista(); return; }
-            if (t.id === 'b-envio') { bolsa.envio = t.value; guardarBolsa(); refrescarVista(); return; }
+            if (t.id === 'b-envio') { bolsa.envio = t.value; if (t.value === 'local') { const x = sectorDe(bolsa.sector); bolsa.envioOtro = x ? x.costo : 0; } guardarBolsa(); refrescarVista(); return; }
+            if (t.id === 'b-sector') { bolsa.sector = t.value; const x = sectorDe(t.value); if (x) bolsa.envioOtro = x.costo; guardarBolsa(); refrescarVista(); const f = $('#b-envio-otro'); if (f && !x) f.focus(); return; }
             if (t.closest('#form-venta')) { leerCliente(); guardarBolsa(); }
         });
         v.addEventListener('click', async e => {
@@ -1486,7 +1502,7 @@ const PJS_SIN_LEMA = "<svg class=\"logo-pjs\" viewBox=\"0 0 1100 455\" role=\"im
         const c = cuentas(v);
         const lineas = v.items.map(i => `• ${i.marca ? i.marca + ' ' : ''}${i.nombre}${i.color ? ' (' + i.color + ')' : ''}, talla ${i.talla}, ${i.cant} × ${dinero(i.precio)}${i.caja ? ' + caja' : ''}`);
         return `Hola ${v.cliente.nombre || ''}, este es el resumen de tu pedido en PRIME JS:\n\n${lineas.join('\n')}\n\n` +
-            `Zapatos: ${dinero(c.subtotal)}\n` + (c.cajas ? `Cajas: ${dinero(c.costoCajas)}\n` : '') + (c.envio ? `Envío: ${dinero(c.envio)}\n` : '') + (c.descuento ? `Descuento: -${dinero(c.descuento)}\n` : '') +
+            `Zapatos: ${dinero(c.subtotal)}\n` + (c.cajas ? `Cajas: ${dinero(c.costoCajas)}\n` : '') + (c.envio ? `Entrega (${c.envioNombre}): ${dinero(c.envio)}\n` : v.envio === 'retiro' ? `Entrega en persona, sin costo\n` : '') + (c.descuento ? `Descuento: -${dinero(c.descuento)}\n` : '') +
             `Total: ${dinero(c.total)}\n` + (c.abono ? `Abono recibido: ${dinero(c.abono)}\nSaldo al recibir: ${dinero(c.saldo)}\n` : '') + `\n¡Gracias por tu compra!`;
     }
     function enviarResumenCliente(v) {
@@ -1507,7 +1523,9 @@ const PJS_SIN_LEMA = "<svg class=\"logo-pjs\" viewBox=\"0 0 1100 455\" role=\"im
         const c = cuentas(bolsa);
         const base = {
             fecha: bolsa.fecha || hoyISO(), estado, cliente: Object.assign({}, bolsa.cliente),
-            items: bolsa.items.map(i => Object.assign({}, i)), envio: bolsa.envio, envioOtro: bolsa.envioOtro, descuento: c.descuento, abono: estado === 'vendida' && !c.abono ? 0 : c.abono,
+            items: bolsa.items.map(i => Object.assign({}, i)), envio: bolsa.envio, envioOtro: bolsa.envioOtro,
+            sector: bolsa.envio === 'local' ? bolsa.sector : '', sectorNombre: bolsa.envio === 'local' && sectorDe(bolsa.sector) ? sectorDe(bolsa.sector).nombre : '',
+            sectorCiudad: bolsa.envio === 'local' && sectorDe(bolsa.sector) ? sectorDe(bolsa.sector).ciudad : '', descuento: c.descuento, abono: estado === 'vendida' && !c.abono ? 0 : c.abono,
             pago: bolsa.pago, nota: bolsa.nota
         };
         boton.disabled = true;
@@ -1661,7 +1679,7 @@ const PJS_SIN_LEMA = "<svg class=\"logo-pjs\" viewBox=\"0 0 1100 455\" role=\"im
             if (a === 'wa') { enviarResumenCliente(v); return; }
             if (a === 'editar') {
                 if (bolsa.items.length && !bolsa.editando && !(await confirmar('La bolsa tiene productos', 'Para editar esta venta se reemplaza lo que hay en la bolsa.', 'Reemplazar', true))) return;
-                bolsa = Object.assign(bolsaVacia(), JSON.parse(JSON.stringify({ items: v.items, envio: v.envio, envioOtro: v.envioOtro || 0, descuento: v.descuento || 0, abono: v.abono || 0, cliente: v.cliente, pago: v.pago, fecha: v.fecha, nota: v.nota || '' })), { editando: { id: v.id, n: v.n } });
+                bolsa = Object.assign(bolsaVacia(), JSON.parse(JSON.stringify({ items: v.items, envio: v.envio, envioOtro: v.envioOtro || 0, sector: v.sector || '', descuento: v.descuento || 0, abono: v.abono || 0, cliente: v.cliente, pago: v.pago, fecha: v.fecha, nota: v.nota || '' })), { editando: { id: v.id, n: v.n } });
                 guardarBolsa(); cerrarHoja(true); location.hash = '#/bolsa'; return;
             }
             if (a === 'comprobante') {
