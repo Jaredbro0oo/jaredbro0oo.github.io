@@ -962,6 +962,22 @@ section[id], main[id] { scroll-margin-top: calc(var(--header-alto) + 12px); }
 .bolsa-ciudad em { font-style: normal; }
 .bolsa-ciudad input[type="date"] { font-family: inherit; color: var(--texto); }
 .bolsa-nota-envio { font-size: .82rem; font-weight: 500; color: var(--texto-suave); }
+.entrega { border: 0; padding: 0; margin: 0; display: grid; gap: 6px; min-width: 0; }
+.entrega legend { font-weight: 700; font-size: .9rem; padding: 0; margin-bottom: 6px; }
+.entrega-opciones { display: grid; gap: 8px; }
+.entrega-op { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 12px; padding: 12px 14px;
+    border: 1.5px solid var(--linea); border-radius: 12px; cursor: pointer; transition: border-color .15s, background-color .15s; }
+.entrega-op input { position: absolute; opacity: 0; pointer-events: none; }
+.entrega-op svg, .entrega-op i { width: 20px; height: 20px; color: var(--texto-suave); }
+.entrega-txt { display: grid; gap: 1px; line-height: 1.25; }
+.entrega-txt strong { font-size: .95rem; }
+.entrega-txt small { font-size: .8rem; color: var(--texto-suave); }
+.entrega-precio { font-weight: 800; font-size: .88rem; white-space: nowrap; }
+.entrega-op:hover { border-color: var(--texto-suave); }
+.entrega-op:has(input:checked) { border-color: var(--rojo); background: color-mix(in srgb, var(--rojo) 7%, transparent); }
+.entrega-op:has(input:checked) svg, .entrega-op:has(input:checked) i { color: var(--rojo); }
+.entrega-op:has(input:focus-visible) { outline: 2px solid var(--texto); outline-offset: 2px; }
+.bolsa-ciudad.con-error select { border-color: var(--rojo); }
 .sin-resultados .btn { margin-top: 14px; }
 
 @media (max-width: 900px) {
@@ -1615,9 +1631,23 @@ const CONFIG = {
     costoOtrosBancos: 0.41,             // costo de la transferencia desde otros bancos
     efectivo: true,                     // también se acepta efectivo
 
-    /* Entrega en Guayaquil, Samborondón o Durán: depende del sector */
-    envioLocalDesde: 1.5,
-    envioLocalHasta: 4,
+    /* Entrega a domicilio en Guayaquil, Samborondón o Durán: el costo depende del sector.
+       Para cambiar un precio, cambia el número de ese sector. */
+    sectores: [
+        { ciudad: "Guayaquil", nombre: "Centro", costo: 2 },
+        { ciudad: "Guayaquil", nombre: "Urdesa, Kennedy y Miraflores", costo: 2.5 },
+        { ciudad: "Guayaquil", nombre: "Alborada, Garzota, Sauces y Samanes", costo: 2.5 },
+        { ciudad: "Guayaquil", nombre: "Centenario, Barrio del Seguro y La Floresta", costo: 2.5 },
+        { ciudad: "Guayaquil", nombre: "Guasmo, La Pradera y Los Esteros", costo: 3 },
+        { ciudad: "Guayaquil", nombre: "Mapasingue, Prosperina y Bastión Popular", costo: 3 },
+        { ciudad: "Guayaquil", nombre: "Vía a Daule y Pascuales", costo: 3.5 },
+        { ciudad: "Guayaquil", nombre: "Vía a la Costa y Puerto Azul", costo: 4 },
+        { ciudad: "Samborondón", nombre: "La Puntilla y Entre Ríos", costo: 3 },
+        { ciudad: "Samborondón", nombre: "Ciudad Celeste y km 10 en adelante", costo: 4 },
+        { ciudad: "Durán", nombre: "Centro de Durán", costo: 1.5 },
+        { ciudad: "Durán", nombre: "El Recreo y Abel Gilbert", costo: 2 },
+        { ciudad: "Durán", nombre: "Vía a Yaguachi y Primavera", costo: 3 }
+    ],
 
     /* Envíos por Servientrega (por pedido) */
     envioProvincia: 6.5,                // otras provincias lejos de Guayaquil
@@ -2357,12 +2387,22 @@ PRODUCTOS.push(
     const soloNumeros = t => String(t || '').replace(/\D/g, '');
     const cedulaValida = t => [10, 13].includes(soloNumeros(t).length);
     const montoCorto = n => Number.isInteger(Number(n)) ? '$' + Number(n) : centavos(n);
-    const ENVIO_LOCAL = `de ${montoCorto(CONFIG.envioLocalDesde ?? 1.5)} a ${montoCorto(CONFIG.envioLocalHasta ?? 4)}`;
+    const SECTORES = (CONFIG.sectores || []).map((x, n) => Object.assign({ id: 's' + n }, x));
+    const CIUDADES_LOCALES = [...new Set(SECTORES.map(x => x.ciudad))];
     const ENVIOS = [
-        { id: 'local', texto: `Guayaquil, Samborondón o Durán (${ENVIO_LOCAL.replace('de ', '')})`, costo: 0 },
-        { id: 'provincia', texto: `Otra provincia, por Servientrega (+${dinero(CONFIG.envioProvincia)})`, costo: CONFIG.envioProvincia, corto: `Servientrega a otra provincia` },
-        { id: 'galapagos', texto: `Galápagos, por Servientrega (+${dinero(CONFIG.envioGalapagos)})`, costo: CONFIG.envioGalapagos, corto: `Servientrega a Galápagos` }
+        { id: 'local', icono: 'truck-fast', texto: 'A domicilio', detalle: CIUDADES_LOCALES.join(', ').replace(/, ([^,]*)$/, ' o $1'), precio: 'Según tu sector', corto: 'A domicilio' },
+        { id: 'persona', icono: 'handshake', texto: 'Entrega en persona', detalle: 'Si ya lo acordaste con nosotros', precio: 'Sin costo', costo: 0, corto: 'Entrega en persona' },
+        { id: 'provincia', icono: 'box-open', texto: 'Otra provincia', detalle: 'Por Servientrega', precio: montoCorto(CONFIG.envioProvincia), costo: CONFIG.envioProvincia, corto: 'Servientrega a otra provincia' },
+        { id: 'galapagos', icono: 'box-open', texto: 'Galápagos', detalle: 'Por Servientrega', precio: montoCorto(CONFIG.envioGalapagos), costo: CONFIG.envioGalapagos, corto: 'Servientrega a Galápagos' }
     ];
+    /* Costo de la entrega elegida: a domicilio depende del sector ("otro" = se confirma por chat) */
+    function entregaElegida() {
+        const envio = ENVIOS.find(e => e.id === guardar.leer('prime-envio', 'local')) || ENVIOS[0];
+        if (envio.id !== 'local') return { envio, costo: envio.costo, porConfirmar: false };
+        const idSector = guardar.leer('prime-sector', '');
+        const sector = SECTORES.find(x => x.id === idSector) || null;
+        return { envio, sector, otro: idSector === 'otro', costo: sector ? sector.costo : 0, porConfirmar: !sector };
+    }
     const PAGOS = [
         { id: 'transferencia', texto: `Transferencia (${(CONFIG.bancos || []).map(b => b.replace(/^Banco (del )?/, '')).join(', ')})` },
         { id: 'otro-banco', texto: `Transferencia de otro banco (costo de ${centavos(CONFIG.costoOtrosBancos)})` }
@@ -3487,7 +3527,8 @@ PRODUCTOS.push(
         }
         pie.hidden = false;
         const desplazado = items.scrollTop;
-        const envioElegido = guardar.leer('prime-envio', 'local');
+        const entrega = entregaElegida();
+        const envioElegido = entrega.envio.id;
         const pagoElegido = guardar.leer('prime-pago', 'transferencia');
 
         // 1) Los zapatos: foto grande, color, talla, cantidad y caja
@@ -3540,17 +3581,34 @@ PRODUCTOS.push(
                     <input type="text" id="bolsa-nombre" data-guardar="prime-nombre" autocomplete="name" placeholder="Ej.: María José Pérez López" value="${esc(guardar.leer('prime-nombre', ''))}">
                 </label>
                 <label class="bolsa-ciudad">
-                    <span>Cédula <em class="opcional">(para tu factura)</em></span>
+                    <span>Cédula</span>
                     <input type="text" id="bolsa-cedula" data-guardar="prime-cedula" inputmode="numeric" maxlength="13" placeholder="10 números" value="${esc(guardar.leer('prime-cedula', ''))}">
                 </label>
+                <fieldset class="entrega">
+                    <legend>¿Cómo lo recibes?</legend>
+                    <div class="entrega-opciones">
+                        ${ENVIOS.map(e => `
+                        <label class="entrega-op">
+                            <input type="radio" name="bolsa-envio" value="${e.id}" ${e.id === envioElegido ? 'checked' : ''}>
+                            <i class="fa-solid fa-${e.icono}" aria-hidden="true"></i>
+                            <span class="entrega-txt"><strong>${esc(e.texto)}</strong><small>${esc(e.detalle)}</small></span>
+                            <span class="entrega-precio">${esc(e.precio)}</span>
+                        </label>`).join('')}
+                    </div>
+                </fieldset>
+                ${envioElegido === 'local' ? `
                 <label class="bolsa-ciudad">
-                    <span>¿Dónde lo entregamos?</span>
-                    <select id="bolsa-envio">${ENVIOS.map(e => `<option value="${e.id}" ${e.id === envioElegido ? 'selected' : ''}>${esc(e.texto)}</option>`).join('')}</select>
-                    ${envioElegido === 'local' ? `<small class="bolsa-nota-envio">El costo depende del sector, ${ENVIO_LOCAL}. Te lo confirmamos por WhatsApp.</small>` : ''}
-                </label>
+                    <span>¿En qué sector?</span>
+                    <select id="bolsa-sector">
+                        <option value="">Elige tu sector</option>
+                        ${CIUDADES_LOCALES.map(ci => `<optgroup label="${esc(ci)}">${SECTORES.filter(x => x.ciudad === ci).map(x =>
+                            `<option value="${x.id}" ${x.id === entrega.sector?.id ? 'selected' : ''}>${esc(x.nombre)} · ${montoCorto(x.costo)}</option>`).join('')}</optgroup>`).join('')}
+                        <option value="otro" ${entrega.otro ? 'selected' : ''}>Otro sector (te confirmamos el costo)</option>
+                    </select>
+                </label>` : ''}
                 <label class="bolsa-ciudad">
-                    <span>Ciudad, sector y provincia</span>
-                    <input type="text" id="bolsa-ciudad" data-guardar="prime-ciudad" autocomplete="address-level2" placeholder="Ej.: Guayaquil, Urdesa, Guayas" value="${esc(guardar.leer('prime-ciudad', ''))}">
+                    <span>${envioElegido === 'local' ? 'Dirección o punto de referencia' : envioElegido === 'persona' ? '¿Dónde te lo entregamos? <em class="opcional">(opcional)</em>' : 'Ciudad, sector y provincia'}</span>
+                    <input type="text" id="bolsa-ciudad" data-guardar="prime-ciudad" autocomplete="street-address" placeholder="${envioElegido === 'local' ? 'Ej.: Cdla. Kennedy, junto al parque' : envioElegido === 'persona' ? 'Ej.: en la oficina' : 'Ej.: Cuenca, El Vergel, Azuay'}" value="${esc(guardar.leer('prime-ciudad', ''))}">
                 </label>
                 <label class="bolsa-ciudad">
                     <span>¿Cómo vas a pagar?</span>
@@ -3572,7 +3630,9 @@ PRODUCTOS.push(
         // 3) Abajo, siempre a la vista: total con su desglose y el botón de enviar
         const partes = [`Zapatos ${dinero(c.subtotal)}`];
         if (c.cajas) partes.push(`${c.cajas === 1 ? 'Caja' : c.cajas + ' cajas'} ${dinero(c.costoCajas)}`);
-        partes.push(c.envio.costo ? `Envío ${dinero(c.envio.costo)}` : `Envío según sector (${ENVIO_LOCAL})`);
+        partes.push(c.entrega.envio.id === 'persona' ? 'Entrega en persona sin costo'
+            : c.entrega.porConfirmar ? (c.entrega.otro ? 'Entrega por confirmar' : 'Elige tu sector para sumar la entrega')
+            : `Entrega ${dinero(c.entrega.costo)}`);
         pie.innerHTML = `
             <div class="bolsa-total">
                 <span>Total</span>
@@ -3587,8 +3647,8 @@ PRODUCTOS.push(
         const pares = bolsa.reduce((s, i) => s + i.cant, 0);
         const cajas = bolsa.reduce((s, i) => s + (i.caja ? i.cant : 0), 0);
         const costoCajas = cajas * CONFIG.caja;
-        const envio = ENVIOS.find(e => e.id === guardar.leer('prime-envio', 'local')) || ENVIOS[0];
-        return { subtotal, pares, cajas, costoCajas, envio, total: subtotal + costoCajas + envio.costo };
+        const entrega = entregaElegida();
+        return { subtotal, pares, cajas, costoCajas, entrega, envio: entrega.envio, total: subtotal + costoCajas + entrega.costo };
     }
     function mensajePedido() {
         const lineas = bolsa.map(i => {
@@ -3609,9 +3669,13 @@ PRODUCTOS.push(
             `${lineas.join('\n')}\n\n` +
             `Zapatos: ${dinero(c.subtotal)}\n` +
             (c.cajas ? `${c.cajas === 1 ? 'Caja' : `Cajas (${c.cajas})`}: ${dinero(c.costoCajas)}\n` : '') +
-            (c.envio.costo ? `Envío (${c.envio.corto}): ${dinero(c.envio.costo)}\n` : `Envío: Guayaquil, Samborondón o Durán, según el sector (${ENVIO_LOCAL})\n`) +
-            `Total: ${dinero(c.total)}${c.envio.costo ? '' : ' + envío'}\n` +
-            (ciudad ? `Entrega en: ${ciudad}\n` : '') +
+            (c.envio.id === 'persona' ? `Entrega: en persona, sin costo\n`
+                : c.envio.id === 'local' ? (c.entrega.sector
+                    ? `Entrega a domicilio (${c.entrega.sector.ciudad}, ${c.entrega.sector.nombre}): ${dinero(c.entrega.costo)}\n`
+                    : `Entrega a domicilio: sector por confirmar\n`)
+                : `Envío (${c.envio.corto}): ${dinero(c.entrega.costo)}\n`) +
+            `Total: ${dinero(c.total)}${c.entrega.porConfirmar && c.envio.id === 'local' ? ' + entrega' : ''}\n` +
+            (ciudad ? `${c.envio.id === 'local' ? 'Dirección' : c.envio.id === 'persona' ? 'Lugar' : 'Entrega en'}: ${ciudad}\n` : '') +
             (fecha ? `Para el: ${fechaLarga(fecha)}\n` : '') +
             `Pago: ${pago.texto}` +
             (nota ? `\nNota: ${nota}` : '') +
@@ -3625,7 +3689,8 @@ PRODUCTOS.push(
             }
         });
         $('#bolsa').addEventListener('change', e => {
-            if (e.target.id === 'bolsa-envio') { guardar.escribir('prime-envio', e.target.value); pintarBolsa(); $('#bolsa-envio').focus(); }
+            if (e.target.name === 'bolsa-envio') { guardar.escribir('prime-envio', e.target.value); pintarBolsa(); $(`[name="bolsa-envio"][value="${e.target.value}"]`).focus(); }
+            else if (e.target.id === 'bolsa-sector') { guardar.escribir('prime-sector', e.target.value); pintarBolsa(); $('#bolsa-sector').focus(); }
             else if (e.target.id === 'bolsa-pago') guardar.escribir('prime-pago', e.target.value);
             else if (e.target.dataset.caja !== undefined) {
                 const n = Number(e.target.dataset.caja);
@@ -3658,7 +3723,9 @@ PRODUCTOS.push(
                 const revisar = [
                     ['bolsa-nombre', nombreCompleto, 'Escribe tus nombres y apellidos completos.'],
                     ['bolsa-cedula', cedulaValida, 'Escribe tu número de cédula (10 números).'],
-                    ['bolsa-ciudad', t => !!t.trim(), 'Escribe tu ciudad, sector y provincia.']
+                    ['bolsa-sector', t => !!t, 'Elige tu sector para calcular la entrega.'],
+                    ['bolsa-ciudad', t => entregaElegida().envio.id === 'persona' || !!t.trim(),
+                        entregaElegida().envio.id === 'local' ? 'Escribe tu dirección o un punto de referencia.' : 'Escribe tu ciudad, sector y provincia.']
                 ];
                 for (const [id, ok, msj] of revisar) {
                     const campo = $('#' + id);
