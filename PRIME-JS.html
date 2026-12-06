@@ -978,6 +978,17 @@ section[id], main[id] { scroll-margin-top: calc(var(--header-alto) + 12px); }
 .entrega-op:has(input:checked) svg, .entrega-op:has(input:checked) i { color: var(--rojo); }
 .entrega-op:has(input:focus-visible) { outline: 2px solid var(--texto); outline-offset: 2px; }
 .bolsa-ciudad.con-error select { border-color: var(--rojo); }
+.sector-caja { position: relative; display: grid; }
+.buscador-sector > label { font-weight: 700; font-size: .9rem; }
+.sector-lista { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 5; margin: 0; padding: 6px; list-style: none;
+    background: var(--fondo); border: 1.5px solid var(--texto); border-radius: 12px; box-shadow: 0 12px 28px rgba(0,0,0,.18);
+    max-height: 290px; overflow-y: auto; }
+.sector-lista li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 12px; border-radius: 8px; cursor: pointer; }
+.sector-lista li span { font-size: .8rem; color: var(--texto-suave); white-space: nowrap; }
+.sector-lista li strong { font-weight: 700; }
+.sector-lista li:hover, .sector-lista li[aria-selected="true"] { background: color-mix(in srgb, var(--rojo) 9%, transparent); }
+.sector-lista .sector-nada { cursor: default; font-size: .85rem; color: var(--texto-suave); }
+.sector-lista .sector-nada:hover { background: none; }
 .sin-resultados .btn { margin-top: 14px; }
 
 @media (max-width: 900px) {
@@ -1631,23 +1642,11 @@ const CONFIG = {
     costoOtrosBancos: 0.41,             // costo de la transferencia desde otros bancos
     efectivo: true,                     // también se acepta efectivo
 
-    /* Entrega a domicilio en Guayaquil, Samborondón o Durán: el costo depende del sector.
-       Para cambiar un precio, cambia el número de ese sector. */
-    sectores: [
-        { ciudad: "Guayaquil", nombre: "Centro", costo: 2 },
-        { ciudad: "Guayaquil", nombre: "Urdesa, Kennedy y Miraflores", costo: 2.5 },
-        { ciudad: "Guayaquil", nombre: "Alborada, Garzota, Sauces y Samanes", costo: 2.5 },
-        { ciudad: "Guayaquil", nombre: "Centenario, Barrio del Seguro y La Floresta", costo: 2.5 },
-        { ciudad: "Guayaquil", nombre: "Guasmo, La Pradera y Los Esteros", costo: 3 },
-        { ciudad: "Guayaquil", nombre: "Mapasingue, Prosperina y Bastión Popular", costo: 3 },
-        { ciudad: "Guayaquil", nombre: "Vía a Daule y Pascuales", costo: 3.5 },
-        { ciudad: "Guayaquil", nombre: "Vía a la Costa y Puerto Azul", costo: 4 },
-        { ciudad: "Samborondón", nombre: "La Puntilla y Entre Ríos", costo: 3 },
-        { ciudad: "Samborondón", nombre: "Ciudad Celeste y km 10 en adelante", costo: 4 },
-        { ciudad: "Durán", nombre: "Centro de Durán", costo: 1.5 },
-        { ciudad: "Durán", nombre: "El Recreo y Abel Gilbert", costo: 2 },
-        { ciudad: "Durán", nombre: "Vía a Yaguachi y Primavera", costo: 3 }
-    ],
+    /* Entrega a domicilio en Guayaquil, Samborondón o Durán: el cliente busca su sector
+       y el costo se lo damos por WhatsApp. Para agregar un sector, escríbelo en su ciudad. */
+    zonasEntrega: {"Guayaquil": ["Urdesa Central", "Urdesa Norte", "Lomas de Urdesa", "Miraflores", "Los Ceibos", "Ceibos Norte", "Colinas de los Ceibos", "Bellavista", "Santa Cecilia", "Los Olivos", "Kennedy Norte", "Kennedy Vieja", "Nueva Kennedy", "San Eduardo", "Alborada (1.ª a 14.ª etapa)", "Alborada Este", "Alborada Oeste", "La Garzota", "Guayacanes", "Sauces (1 al 9)", "Samanes (1 al 7)", "Los Álamos", "Acuarela del Río", "Urdenor", "Urdenor 2", "Atarazana", "La FAE", "Simón Bolívar", "Ciudadela Universitaria", "Mapasingue Este", "Mapasingue Oeste", "Prosperina", "Lomas de Prosperina", "Nueva Prosperina", "Juan Montalvo", "Martha de Roldós", "Colinas de la Florida", "La Florida", "El Cóndor", "Quinto Guayas", "Las Orquídeas", "Vergeles", "Monte Bello", "Bastión Popular", "Flor de Bastión", "Paraíso de la Flor", "Monte Sinaí", "Sergio Toral", "Socio Vivienda", "Ciudad Victoria", "Mucho Lote 1", "Mucho Lote 2", "Ciudad Colón", "Ciudad Santiago", "Villa España", "Metrópolis", "Pascuales", "Vía a Daule", "Inmaconsa", "Ciudad del Río", "Puerto Santa Ana", "Ferroviaria", "Paraíso", "Kennedy Plaza", "Plaza Dañín", "Barrio Las Peñas", "Puerto Azul", "Puerto Azul Norte", "Belo Horizonte", "Portofino", "Bosques de la Costa", "Terra Nostra", "Torres del Salado", "Vista al Mar", "Puerto Seymour", "Laguna Club", "Chongón", "Puerto Hondo", "Vía a la Costa", "Centro", "Malecón 2000", "Cerro Santa Ana", "Las Peñas", "Barrio Orellana", "Rocafuerte", "Pedro Carbo", "Roca", "Olmedo", "Ayacucho", "Bolívar", "Sucre", "Nueve de Octubre", "García Moreno", "Urdaneta", "Letamendi", "Tarqui", "Cerro del Carmen", "Barrio del Seguro", "Barrio Garay", "Barrio Cuba", "Barrio Lindo", "Estero Salado", "Febres Cordero", "Batallón del Suburbio", "Puerto Lisa", "La Chala", "Cristo del Consuelo", "El Cisne", "La 18", "Isla Trinitaria", "Centenario", "Barrio Centenario", "La Saiba", "Los Almendros", "Las Acacias", "Los Esteros", "La Pradera 1", "La Pradera 2", "La Pradera 3", "Huancavilca Norte", "Huancavilca Sur", "Sopeña", "Luz del Guayas", "Ximena", "Del Astillero", "Las Américas", "Guangala", "Floresta 1", "Floresta 2", "Guasmo Norte", "Guasmo Central", "Guasmo Sur", "Guasmo Oeste", "Guasmo Este", "Fertisa", "Unión de Bananeros", "Las Malvinas", "Esmeraldas Chiquito", "Solidaridad", "Puerto Marítimo"],
+        "Samborondón": ["La Puntilla", "Entre Ríos", "Ciudad Celeste", "Plaza Lagos", "Isla Mocolí", "Biblos", "Castilla", "Tornero", "Santa María de Casa Grande", "Buijo Histórico", "San Nicolás", "Vía a Samborondón km 1 a 5", "Vía a Samborondón km 5 a 10", "Vía a Samborondón km 10 en adelante", "Samborondón centro (cabecera cantonal)", "Tarifa"],
+        "Durán": ["Durán centro (Eloy Alfaro)", "Eloy Alfaro Norte", "Abel Gilbert 1", "Abel Gilbert 2", "Abel Gilbert 3", "El Recreo 1.ª etapa", "El Recreo 2.ª etapa", "El Recreo 3.ª etapa", "El Recreo 4.ª etapa", "El Recreo 5.ª etapa", "Divino Niño", "Héctor Cobos", "Panorama", "Los Helechos", "La Loma", "Yamile", "Secap", "Una Sola Fuerza", "Rosa Elvira", "Los Ángeles", "Ana María de Olmedo", "Pedro Menéndez", "Cerro Redondo", "Cerro Las Cabras", "Primavera 1", "Primavera 2", "El Arbolito", "28 de Agosto", "Elsa Bucaram", "Santa Rosa", "Hogar y Techo", "Brisas de Procarsa", "Fincas Delia", "La Herradura", "Vía Durán–Tambo", "Vía Durán–Boliche"]},
 
     /* Envíos por Servientrega (por pedido) */
     envioProvincia: 6.5,                // otras provincias lejos de Guayaquil
@@ -2387,10 +2386,19 @@ PRODUCTOS.push(
     const soloNumeros = t => String(t || '').replace(/\D/g, '');
     const cedulaValida = t => [10, 13].includes(soloNumeros(t).length);
     const montoCorto = n => Number.isInteger(Number(n)) ? '$' + Number(n) : centavos(n);
-    const SECTORES = (CONFIG.sectores || []).map((x, n) => Object.assign({ id: 's' + n }, x));
-    const CIUDADES_LOCALES = [...new Set(SECTORES.map(x => x.ciudad))];
+    const ZONAS = CONFIG.zonasEntrega || {};
+    const CIUDADES_LOCALES = Object.keys(ZONAS);
+    const SECTORES = CIUDADES_LOCALES.flatMap(ciudad => ZONAS[ciudad].map(nombre => ({ ciudad, nombre, clave: sinTildes(`${nombre} ${ciudad}`) })));
+    /* Busca sectores: cada palabra escrita tiene que estar en el nombre (sin importar tildes) */
+    function buscarSectores(q) {
+        const palabras = sinTildes(q).replace(/[^a-z0-9ñ ]/g, ' ').trim().split(/\s+/).filter(Boolean);
+        if (!palabras.length) return [];
+        return SECTORES.filter(x => palabras.every(p => x.clave.includes(p)))
+            .sort((a, b) => Number(!sinTildes(a.nombre).startsWith(palabras[0])) - Number(!sinTildes(b.nombre).startsWith(palabras[0])))
+            .slice(0, 8);
+    }
     const ENVIOS = [
-        { id: 'local', icono: 'truck-fast', texto: 'A domicilio', detalle: CIUDADES_LOCALES.join(', ').replace(/, ([^,]*)$/, ' o $1'), precio: 'Según tu sector', corto: 'A domicilio' },
+        { id: 'local', icono: 'truck-fast', texto: 'A domicilio', detalle: CIUDADES_LOCALES.join(', ').replace(/, ([^,]*)$/, ' o $1'), precio: 'Te damos el precio', costo: 0, corto: 'A domicilio' },
         { id: 'persona', icono: 'handshake', texto: 'Entrega en persona', detalle: 'Si ya lo acordaste con nosotros', precio: 'Sin costo', costo: 0, corto: 'Entrega en persona' },
         { id: 'provincia', icono: 'box-open', texto: 'Otra provincia', detalle: 'Por Servientrega', precio: montoCorto(CONFIG.envioProvincia), costo: CONFIG.envioProvincia, corto: 'Servientrega a otra provincia' },
         { id: 'galapagos', icono: 'box-open', texto: 'Galápagos', detalle: 'Por Servientrega', precio: montoCorto(CONFIG.envioGalapagos), costo: CONFIG.envioGalapagos, corto: 'Servientrega a Galápagos' }
@@ -2399,9 +2407,7 @@ PRODUCTOS.push(
     function entregaElegida() {
         const envio = ENVIOS.find(e => e.id === guardar.leer('prime-envio', 'local')) || ENVIOS[0];
         if (envio.id !== 'local') return { envio, costo: envio.costo, porConfirmar: false };
-        const idSector = guardar.leer('prime-sector', '');
-        const sector = SECTORES.find(x => x.id === idSector) || null;
-        return { envio, sector, otro: idSector === 'otro', costo: sector ? sector.costo : 0, porConfirmar: !sector };
+        return { envio, sector: String(guardar.leer('prime-sector', '') || '').trim(), costo: 0, porConfirmar: true };
     }
     const PAGOS = [
         { id: 'transferencia', texto: `Transferencia (${(CONFIG.bancos || []).map(b => b.replace(/^Banco (del )?/, '')).join(', ')})` },
@@ -3597,15 +3603,15 @@ PRODUCTOS.push(
                     </div>
                 </fieldset>
                 ${envioElegido === 'local' ? `
-                <label class="bolsa-ciudad">
-                    <span>¿En qué sector?</span>
-                    <select id="bolsa-sector">
-                        <option value="">Elige tu sector</option>
-                        ${CIUDADES_LOCALES.map(ci => `<optgroup label="${esc(ci)}">${SECTORES.filter(x => x.ciudad === ci).map(x =>
-                            `<option value="${x.id}" ${x.id === entrega.sector?.id ? 'selected' : ''}>${esc(x.nombre)} · ${montoCorto(x.costo)}</option>`).join('')}</optgroup>`).join('')}
-                        <option value="otro" ${entrega.otro ? 'selected' : ''}>Otro sector (te confirmamos el costo)</option>
-                    </select>
-                </label>` : ''}
+                <div class="bolsa-ciudad buscador-sector">
+                    <label for="bolsa-sector">¿En qué sector vives?</label>
+                    <div class="sector-caja">
+                        <input type="text" id="bolsa-sector" data-guardar="prime-sector" role="combobox" aria-autocomplete="list" aria-expanded="false"
+                            aria-controls="sector-lista" autocomplete="off" placeholder="Escribe tu sector, ej.: Urdesa" value="${esc(entrega.sector)}">
+                        <ul id="sector-lista" class="sector-lista" role="listbox" hidden></ul>
+                    </div>
+                    <small class="bolsa-nota-envio">Te damos el costo de la entrega por WhatsApp según tu sector.</small>
+                </div>` : ''}
                 <label class="bolsa-ciudad">
                     <span>${envioElegido === 'local' ? 'Dirección o punto de referencia' : envioElegido === 'persona' ? '¿Dónde te lo entregamos? <em class="opcional">(opcional)</em>' : 'Ciudad, sector y provincia'}</span>
                     <input type="text" id="bolsa-ciudad" data-guardar="prime-ciudad" autocomplete="street-address" placeholder="${envioElegido === 'local' ? 'Ej.: Cdla. Kennedy, junto al parque' : envioElegido === 'persona' ? 'Ej.: en la oficina' : 'Ej.: Cuenca, El Vergel, Azuay'}" value="${esc(guardar.leer('prime-ciudad', ''))}">
@@ -3631,7 +3637,7 @@ PRODUCTOS.push(
         const partes = [`Zapatos ${dinero(c.subtotal)}`];
         if (c.cajas) partes.push(`${c.cajas === 1 ? 'Caja' : c.cajas + ' cajas'} ${dinero(c.costoCajas)}`);
         partes.push(c.entrega.envio.id === 'persona' ? 'Entrega en persona sin costo'
-            : c.entrega.porConfirmar ? (c.entrega.otro ? 'Entrega por confirmar' : 'Elige tu sector para sumar la entrega')
+            : c.entrega.porConfirmar ? 'Entrega a domicilio: te damos el precio'
             : `Entrega ${dinero(c.entrega.costo)}`);
         pie.innerHTML = `
             <div class="bolsa-total">
@@ -3670,9 +3676,7 @@ PRODUCTOS.push(
             `Zapatos: ${dinero(c.subtotal)}\n` +
             (c.cajas ? `${c.cajas === 1 ? 'Caja' : `Cajas (${c.cajas})`}: ${dinero(c.costoCajas)}\n` : '') +
             (c.envio.id === 'persona' ? `Entrega: en persona, sin costo\n`
-                : c.envio.id === 'local' ? (c.entrega.sector
-                    ? `Entrega a domicilio (${c.entrega.sector.ciudad}, ${c.entrega.sector.nombre}): ${dinero(c.entrega.costo)}\n`
-                    : `Entrega a domicilio: sector por confirmar\n`)
+                : c.envio.id === 'local' ? `Entrega a domicilio en ${c.entrega.sector || 'mi sector'}: costo por confirmar\n`
                 : `Envío (${c.envio.corto}): ${dinero(c.entrega.costo)}\n`) +
             `Total: ${dinero(c.total)}${c.entrega.porConfirmar && c.envio.id === 'local' ? ' + entrega' : ''}\n` +
             (ciudad ? `${c.envio.id === 'local' ? 'Dirección' : c.envio.id === 'persona' ? 'Lugar' : 'Entrega en'}: ${ciudad}\n` : '') +
@@ -3687,10 +3691,54 @@ PRODUCTOS.push(
                 e.target.closest('.bolsa-ciudad').classList.remove('con-error');
                 guardar.escribir(e.target.dataset.guardar, e.target.value);
             }
+            if (e.target.id === 'bolsa-sector') sugerirSectores(e.target);
+        });
+        /* Buscador de sectores: sugerencias mientras escribe, con flechas y Enter */
+        let sugerencia = -1;
+        function sugerirSectores(campo) {
+            const lista = $('#sector-lista');
+            const hallados = buscarSectores(campo.value);
+            sugerencia = -1;
+            lista.innerHTML = hallados.map((x, n) => `<li role="option" id="sector-op-${n}" data-sector="${esc(x.nombre)}, ${esc(x.ciudad)}" aria-selected="false">
+                <strong>${esc(x.nombre)}</strong><span>${esc(x.ciudad)}</span></li>`).join('') +
+                (campo.value.trim() && !hallados.length ? `<li class="sector-nada">No lo encontramos. Déjalo así y te lo confirmamos por chat.</li>` : '');
+            lista.hidden = !lista.innerHTML;
+            campo.setAttribute('aria-expanded', String(!lista.hidden));
+        }
+        function elegirSector(li) {
+            const campo = $('#bolsa-sector');
+            campo.value = li.dataset.sector;
+            guardar.escribir('prime-sector', campo.value);
+            campo.closest('.bolsa-ciudad').classList.remove('con-error');
+            $('#sector-lista').hidden = true;
+            campo.setAttribute('aria-expanded', 'false');
+            const sig = $('#bolsa-ciudad'); if (sig) sig.focus();
+        }
+        $('#bolsa').addEventListener('keydown', e => {
+            if (e.target.id !== 'bolsa-sector') return;
+            const ops = $$('#sector-lista [data-sector]');
+            if (!ops.length || $('#sector-lista').hidden) return;
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                sugerencia = (sugerencia + (e.key === 'ArrowDown' ? 1 : -1) + ops.length) % ops.length;
+                ops.forEach((li, n) => li.setAttribute('aria-selected', String(n === sugerencia)));
+                e.target.setAttribute('aria-activedescendant', ops[sugerencia].id);
+            } else if (e.key === 'Enter' && sugerencia >= 0) {
+                e.preventDefault(); elegirSector(ops[sugerencia]);
+            } else if (e.key === 'Escape') {
+                e.stopPropagation(); $('#sector-lista').hidden = true; e.target.setAttribute('aria-expanded', 'false');
+            }
+        });
+        $('#bolsa').addEventListener('mousedown', e => {
+            const li = e.target.closest('#sector-lista [data-sector]');
+            if (li) { e.preventDefault(); elegirSector(li); }
+        });
+        $('#bolsa').addEventListener('focusout', e => {
+            if (e.target.id === 'bolsa-sector') setTimeout(() => { const l = $('#sector-lista'); if (l) l.hidden = true; }, 150);
         });
         $('#bolsa').addEventListener('change', e => {
             if (e.target.name === 'bolsa-envio') { guardar.escribir('prime-envio', e.target.value); pintarBolsa(); $(`[name="bolsa-envio"][value="${e.target.value}"]`).focus(); }
-            else if (e.target.id === 'bolsa-sector') { guardar.escribir('prime-sector', e.target.value); pintarBolsa(); $('#bolsa-sector').focus(); }
+
             else if (e.target.id === 'bolsa-pago') guardar.escribir('prime-pago', e.target.value);
             else if (e.target.dataset.caja !== undefined) {
                 const n = Number(e.target.dataset.caja);
@@ -3723,7 +3771,7 @@ PRODUCTOS.push(
                 const revisar = [
                     ['bolsa-nombre', nombreCompleto, 'Escribe tus nombres y apellidos completos.'],
                     ['bolsa-cedula', cedulaValida, 'Escribe tu número de cédula (10 números).'],
-                    ['bolsa-sector', t => !!t, 'Elige tu sector para calcular la entrega.'],
+                    ['bolsa-sector', t => !!t.trim(), 'Escribe tu sector para coordinar la entrega.'],
                     ['bolsa-ciudad', t => entregaElegida().envio.id === 'persona' || !!t.trim(),
                         entregaElegida().envio.id === 'local' ? 'Escribe tu dirección o un punto de referencia.' : 'Escribe tu ciudad, sector y provincia.']
                 ];
