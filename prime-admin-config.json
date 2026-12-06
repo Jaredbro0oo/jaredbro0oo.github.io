@@ -14,10 +14,9 @@
   },
   "usuarios": {
     "jdelsalto": {
-      "sal": "Pj07fgi7mckAFqh5b+mwaQ==",
-      "iv": "KKYE2Xrz2pmIwxIV",
-      "llave": "NI/Cj7IjMd2x0WMotCos1mP6ZHWdmO7ZbG714n5KaR5fRyeTvt9M3cnPMcraYCmY",
-      "inicial": true
+      "sal": "sH4TSYROo5K+DeJnheIs1Q==",
+      "iv": "+jFjMQpD9G9KMUKp",
+      "llave": "tE7sbaarcupW9CUdxVEBxXHMQTmON/4BowFNij9HBLO1/1xI2bTUERCv5zto973W"
     },
     "jandrade": {
       "sal": "CtMOscurt1gmVcXeWt80dg==",
