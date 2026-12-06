@@ -1,0 +1,39 @@
+{
+  "v": 2,
+  "creado": "2026-12-06T02:42:42.571Z",
+  "repo": {
+    "owner": "jaredbro0oo",
+    "repo": "prime-datos",
+    "branch": "main",
+    "ruta": "ventas/prime-ventas.json"
+  },
+  "sitio": {
+    "owner": "jaredbro0oo",
+    "repo": "jaredbro0oo.github.io",
+    "branch": "main"
+  },
+  "usuarios": {
+    "jdelsalto": {
+      "sal": "Pj07fgi7mckAFqh5b+mwaQ==",
+      "iv": "KKYE2Xrz2pmIwxIV",
+      "llave": "NI/Cj7IjMd2x0WMotCos1mP6ZHWdmO7ZbG714n5KaR5fRyeTvt9M3cnPMcraYCmY",
+      "inicial": true
+    },
+    "jandrade": {
+      "sal": "MS0em36pr2JSpuE1CTEmrw==",
+      "iv": "9XNLKcNpnylIVqqU",
+      "llave": "L9sltQR6CdrNlKgjlX9tkRxWD4YJtmw3C9t4ZDcCWLo3hDNpQNyNQrMcBv+5baqr",
+      "inicial": true
+    },
+    "ccalderon": {
+      "sal": "7rWlhAQ8VynTBpxMlFsFrA==",
+      "iv": "NJQklzuspuvm1hWl",
+      "llave": "Fy/KfiuIaR6asNj6eN/uGDdChd2yDve7L39Gw77ygUfTlpJ3LApFEEroY/G+IwHS",
+      "inicial": true
+    }
+  },
+  "token": {
+    "iv": "xNTSSSlqUWgIrZ5A",
+    "datos": "BuCHpctFfjufQCb0GcNAP2sDQ7gdj9xQK/QXRR0V0CDfeQzeZSeAUEh5IvFKPtSL+azv5NQgo/J7rAvW7WNlBJDpZCdye2HiX+r+o4w53BVn38nI+MDMDfigI9wLflrhx7A6ORGJ+EqLsUP1UQ=="
+  }
+}
