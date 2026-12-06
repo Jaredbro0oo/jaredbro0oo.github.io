@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PRIME JS | Pasión en cada paso</title>
-    <meta name="description" content="Zapatos deportivos calidad 1.1 de Nike, Adidas, New Balance, Vans y Converse en tallas 36 a 41. Elige tu par y pídelo por WhatsApp.">
+    <meta name="description" content="Zapatos deportivos calidad 1.1 de Nike, Adidas, New Balance, Vans y Converse en tallas 36 a 45. Elige tu par y pídelo por WhatsApp.">
     <meta name="theme-color" content="#ffffff">
     <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, Instagram).
          Cuando la página esté publicada, cambia "IMG/prime/vista-previa.jpg"
@@ -13,7 +13,7 @@
     <meta property="og:site_name" content="PRIME JS">
     <meta property="og:locale" content="es_EC">
     <meta property="og:title" content="PRIME JS | Zapatos réplica 1.1">
-    <meta property="og:description" content="Nike, Jordan, Adidas, New Balance, On y más en tallas 36 a 41. Réplicas 1.1 bajo pedido. Separa con abono y paga el resto al recibir. Pide por WhatsApp.">
+    <meta property="og:description" content="Nike, Jordan, Adidas, New Balance, On y más en tallas 36 a 45. Réplicas 1.1 bajo pedido. Separa con abono y paga el resto al recibir. Pide por WhatsApp.">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="PRIME JS: zapatos réplica 1.1, pide por WhatsApp">
@@ -669,6 +669,8 @@ section[id], main[id] { scroll-margin-top: calc(var(--header-alto) + 12px); }
     cursor: not-allowed; color: var(--texto-suave); opacity: .5;
     background: linear-gradient(to top right, transparent calc(50% - 1px), var(--texto-suave) 50%, transparent calc(50% + 1px));
 }
+.talla-otra { font-size: .95rem; }
+.talla-otra[aria-expanded="true"] { border-color: var(--texto); }
 .tallas.error { animation: temblar .4s; }
 .tallas.error .talla:not(:disabled) { border-color: var(--rojo); }
 @keyframes temblar { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
@@ -1587,7 +1589,8 @@ const CONFIG = {
     instagram: "https://www.instagram.com/tu_usuario",
     facebook: "https://www.facebook.com/tu_pagina",
     tiktok: "https://www.tiktok.com/@tu_usuario",
-    tallasTienda: [36, 37, 38, 39, 40, 41],   // rango que maneja la tienda
+    tallasTienda: [36, 37, 38, 39, 40, 41],   // tallas que se ven siempre (las más comerciales)
+    tallasExtra: [42, 43, 44, 45],            // tallas grandes: salen al tocar "Otra" (máximo 45)
     abonoMin: 50,                       // % mínimo de abono para separar
     abonoMax: 75,                       // % máximo de abono
     diasCambio: 4,                      // días para hacer cambios
@@ -2626,12 +2629,18 @@ PRODUCTOS.push(
                 </a>` : '');
     }
 
+    /* Tallas: las comunes se ven siempre; las grandes (42 a 45) salen al tocar "Otra" */
+    const TALLAS_EXTRA = CONFIG.tallasExtra || [];
+    const TALLAS_TODAS = CONFIG.tallasTienda.concat(TALLAS_EXTRA);
+    const RANGO_TALLAS = `${TALLAS_TODAS[0]} a ${TALLAS_TODAS[TALLAS_TODAS.length - 1]}`;
+
     function tablaTallas() {
-        const cm = { 36: '22,5 – 23', 37: '23 – 23,5', 38: '23,5 – 24', 39: '24,5 – 25', 40: '25 – 25,5', 41: '26 – 26,5' };
+        const cm = { 36: '22,5 – 23', 37: '23 – 23,5', 38: '23,5 – 24', 39: '24,5 – 25', 40: '25 – 25,5', 41: '26 – 26,5',
+                     42: '26,5 – 27', 43: '27,5 – 28', 44: '28 – 28,5', 45: '29 – 29,5' };
         return `
             <table class="tabla-tallas">
                 <thead><tr><th scope="col">Talla</th><th scope="col">Largo del pie (cm)</th></tr></thead>
-                <tbody>${CONFIG.tallasTienda.map(t => `<tr><td>${t}</td><td>${cm[t] || '—'}</td></tr>`).join('')}</tbody>
+                <tbody>${TALLAS_TODAS.map(t => `<tr><td>${t}</td><td>${cm[t] || '—'}</td></tr>`).join('')}</tbody>
             </table>`;
     }
 
@@ -2922,7 +2931,7 @@ PRODUCTOS.push(
                     <div class="marca-hero-logo">${logoMarca(m.id)}</div>
                     <div>
                         <h1>${esc(m.nombre)}</h1>
-                        <p>${cuantos(propios.length)} en tallas ${CONFIG.tallasTienda[0]} a ${CONFIG.tallasTienda[CONFIG.tallasTienda.length - 1]}. Toca un zapato para ver detalles y elegir tu talla.</p>
+                        <p>${cuantos(propios.length)} en tallas ${RANGO_TALLAS}. Toca un zapato para ver detalles y elegir tu talla.</p>
                     </div>
                 </div>
             </div>`;
@@ -3200,7 +3209,10 @@ PRODUCTOS.push(
             const hay = p.tallas.includes(t);
             return `<button type="button" class="talla" data-talla="${t}" aria-pressed="false" ${hay ? '' : 'disabled title="Agotada"'}
                 aria-label="Talla ${t}${hay ? '' : ', agotada'}">${t}</button>`;
-        }).join('');
+        }).join('') + (!esNinos(p) && TALLAS_EXTRA.length ? `<button type="button" class="talla talla-otra" data-otra aria-expanded="false"
+                aria-label="Otra talla: ${TALLAS_EXTRA[0]} a ${TALLAS_EXTRA[TALLAS_EXTRA.length - 1]}">Otra</button>` +
+            TALLAS_EXTRA.map(t => `<button type="button" class="talla talla-extra" data-talla="${t}" aria-pressed="false" hidden
+                aria-label="Talla ${t}">${t}</button>`).join('') : '');
 
         const grupo2 = esFutbol(p) ? FUTBOL : esNinos(p) ? ZAPATILLAS.filter(esNinos) : null;
         const otros = (grupo2 ? grupo2.filter(x => x.id !== p.id).sort((a, b) => (b.tipo === p.tipo) - (a.tipo === p.tipo))
@@ -3307,8 +3319,16 @@ PRODUCTOS.push(
         $('#m-tallas').addEventListener('click', e => {
             const b = e.target.closest('.talla');
             if (!b || b.disabled) return;
+            if (b.hasAttribute('data-otra')) {
+                // Muestra u oculta las tallas grandes
+                const abrir = b.getAttribute('aria-expanded') !== 'true';
+                b.setAttribute('aria-expanded', String(abrir));
+                $$('.talla-extra', $('#m-tallas')).forEach(x => { x.hidden = !abrir; });
+                if (abrir) $('.talla-extra', $('#m-tallas')).focus();
+                return;
+            }
             estadoModal.talla = Number(b.dataset.talla);
-            $$('.talla', $('#m-tallas')).forEach(t => t.setAttribute('aria-pressed', String(t === b)));
+            $$('.talla[data-talla]', $('#m-tallas')).forEach(t => t.setAttribute('aria-pressed', String(t === b)));
             $('#m-talla-elegida').textContent = `Elegiste la ${estadoModal.talla}`;
             $('#m-error').hidden = true;
             $('#m-tallas').classList.remove('error');
