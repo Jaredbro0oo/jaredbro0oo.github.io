@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.jaredbro0o.primeadmin",
+    "sha256_cert_fingerprints": ["62:00:A7:4B:2F:00:1B:2E:35:EB:94:18:A5:0A:03:83:F8:82:74:81:E6:DF:34:F9:DA:52:3D:78:4F:1A:5F:72"]
+  }
+}]
