@@ -2305,10 +2305,12 @@ function escena(s, t, dt){
   tmpP.copy(curvaP.getPoint(uc)); tmpT.copy(curvaT.getPoint(uc));
   const w = sm(S_SALA - 0.1, S_SALA + 0.04, s) * (1 - sm(S_SALA + 0.8, S_SALA + 0.94, s));
   if(w > 0){ camSala(s); tmpP.lerp(gP0, w); tmpT.lerp(gT0, w); }
+  const zT = s > tt('torre') - 0.3 && s < tt('torre') + nn('torre') + 0.05 ? zonaTorre() : null;
+  if(zT) camTorre(zT);
   const kEnt = sm(0, 1, (performance.now() - (window.__tEnt || -1e9)) / 2100);
   camP.lerp(tmpP, reducido ? 1 : 0.2 * (0.1 + 0.9 * kEnt)); camT.lerp(tmpT, reducido ? 1 : 0.2 * (0.35 + 0.65 * kEnt));
   // encuadre: el objeto se coloca en el espacio libre que dejan los textos, nunca detrás
-  const enc = encuadre();
+  const enc = zT ? { cx: zT.cx, cy: zT.cy, m: 1 } : encuadre();
   const ke = reducido ? 1 : 0.07;
   encX += (enc.cx - encX) * ke; encY += (enc.cy - encY) * ke; encM += (enc.m - encM) * ke;
   cam.position.copy(camT).addScaledVector(V0.copy(camP).sub(camT), encM);
@@ -2325,6 +2327,29 @@ function escena(s, t, dt){
   scene.fog.far = s > S_SALA - 0.2 && s < S_SALA + 1.5 ? 46 : 36;
   piso.material.color.setRGB(Math.min(1, r*1.25 + .015), Math.min(1, g*1.25 + .012), Math.min(1, b*1.25 + .013)).convertSRGBToLinear();
 }
+
+/* torre del SRI: siempre completa y dentro del hueco que dejan los cuadros */
+const TC = new THREE.Vector3(-9, PISO + BH * 5, -4), TD = new THREE.Vector3(), TR = new THREE.Vector3(), TU = new THREE.Vector3(), TQ = new THREE.Vector3();
+let secT = null;
+function zonaTorre(){
+  secT = secT || document.getElementById('d-conta'); if(!secT) return null;
+  const iz = secT.querySelector('.p-izq'), de = secT.querySelector('.p-der'); if(!iz || !de) return null;
+  const W = innerWidth, H = innerHeight, a = iz.getBoundingClientRect(), b = de.getBoundingClientRect();
+  const top = Math.max(0, navEl.getBoundingClientRect().bottom), dos = b.left > a.right;
+  const x0 = a.right + 22, x1 = dos ? b.left - 22 : W - 22, y0 = top + 22, y1 = H - (dos ? 26 : 100);
+  return x1 - x0 < 130 ? null : { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, hw: (x1 - x0) / 2, hh: (y1 - y0) / 2 };
+}
+function camTorre(z){
+  const yaw = 0.3; TD.set(Math.sin(yaw), 0.1, Math.cos(yaw)).normalize();
+  TR.crossVectors(UP, TD).normalize(); TU.crossVectors(TD, TR);
+  const f = innerHeight / 2 / Math.tan(cam.fov * Math.PI / 360); let d = 6;
+  for(const x of [-1.68, 1.68]) for(const y of [-BH * 5, BH * 5]) for(const q of [-1.25, 1.75]){
+    TQ.set(x, y, q); const p = TQ.dot(TD);
+    d = Math.max(d, f * Math.abs(TQ.dot(TR)) / z.hw + p, f * Math.abs(TQ.dot(TU)) / z.hh + p);
+  }
+  tmpT.copy(TC); tmpP.copy(TC).addScaledVector(TD, d);
+}
+
 const camP = new THREE.Vector3(), camT = new THREE.Vector3();
 let encX = innerWidth / 2, encY = innerHeight / 2, encM = 1;
 const navEl = document.getElementById('nav');
